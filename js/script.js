@@ -178,9 +178,11 @@
     weatherChart: document.getElementById("weatherChart"),
     analyticsUnavailableMsg: document.getElementById("analyticsUnavailableMsg"),
 
+    smartInsights: document.getElementById("smartInsights"),
     smartPlaceholder: document.getElementById("smartPlaceholder"),
     smartGrid: document.getElementById("smartGrid"),
     aqiBadge: document.getElementById("aqiBadge"),
+    aqiGaugeCircle: document.getElementById("aqiGaugeCircle"),
     aqiValue: document.getElementById("aqiValue"),
     aqiCategory: document.getElementById("aqiCategory"),
     pm25Value: document.getElementById("pm25Value"),
@@ -188,11 +190,21 @@
     aqiAdvice: document.getElementById("aqiAdvice"),
     daylightDuration: document.getElementById("daylightDuration"),
     sunArcProgress: document.getElementById("sunArcProgress"),
+    swiSunIndicator: document.getElementById("swiSunIndicator"),
     sunArcDot: document.getElementById("sunArcDot"),
+    swiSkyStopTop: document.getElementById("swiSkyStopTop"),
+    swiSkyStopMid: document.getElementById("swiSkyStopMid"),
+    swiSkyStopBot: document.getElementById("swiSkyStopBot"),
+    swiNightStars: document.getElementById("swiNightStars"),
     sunPathRise: document.getElementById("sunPathRise"),
+    swiSunLocalTime: document.getElementById("swiSunLocalTime"),
     sunPathSet: document.getElementById("sunPathSet"),
     sunPhaseLabel: document.getElementById("sunPhaseLabel"),
+    swiRiseSummary: document.getElementById("swiRiseSummary"),
+    swiDaylightMetric: document.getElementById("swiDaylightMetric"),
+    swiSetSummary: document.getElementById("swiSetSummary"),
     yesterdayBadge: document.getElementById("yesterdayBadge"),
+    swiCompareChip: document.getElementById("swiCompareChip"),
     yesterdayComparison: document.getElementById("yesterdayComparison"),
     insightTipsList: document.getElementById("insightTipsList"),
 
@@ -1720,6 +1732,38 @@
     el.smartGrid.classList.toggle("hidden", !hasData);
   }
 
+  function triggerSmartInsightsEntrance() {
+    if (!el.smartInsights) return;
+    if (el.smartInsights.classList.contains("swi-in-view")) return;
+
+    if (typeof IntersectionObserver !== "function") {
+      el.smartInsights.classList.add("swi-in-view");
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            el.smartInsights?.classList.add("swi-in-view");
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el.smartInsights);
+
+    // Ensure visibility when already scrolled past or when telemetry renders dynamically
+    requestAnimationFrame(() => {
+      const rect = el.smartInsights?.getBoundingClientRect?.();
+      if (!rect || rect.top < window.innerHeight * 1.05) {
+        el.smartInsights?.classList.add("swi-in-view");
+        observer.disconnect();
+      }
+    });
+  }
+
   function renderSmartInsights() {
     const data = state.currentWeather;
     const today = state.sevenDayForecast[0];
@@ -1729,21 +1773,28 @@
     }
 
     setSmartView(true);
+    triggerSmartInsightsEntrance();
     renderAirQualityCard();
     renderSunPathCard(data);
-    renderInsightsComparisonCard(today);
+    renderInsightsComparisonCard(today, data);
   }
 
   function renderAirQualityCard() {
     const aqi = state.airQuality;
+    const circumference = 301.59;
+
     if (!aqi || aqi.usAqi === null) {
       el.aqiValue.textContent = "N/A";
       el.aqiCategory.textContent = "Air quality unavailable";
       el.aqiBadge.textContent = "Unavailable";
-      el.aqiBadge.className = "aqi-badge";
+      el.aqiBadge.className = "aqi-badge swi-pill";
       el.pm25Value.textContent = "N/A";
       el.pm10Value.textContent = "N/A";
       el.aqiAdvice.textContent = "Live particulate readings are not available for this location right now.";
+      if (el.aqiGaugeCircle) {
+        el.aqiGaugeCircle.setAttribute("stroke-dashoffset", String(circumference));
+        el.aqiGaugeCircle.setAttribute("class", "swi-aqi-ring aqi-na");
+      }
       return;
     }
 
@@ -1753,10 +1804,17 @@
     el.aqiValue.textContent = String(score);
     el.aqiCategory.textContent = info.label;
     el.aqiBadge.textContent = info.label;
-    el.aqiBadge.className = `aqi-badge ${info.className}`;
+    el.aqiBadge.className = `aqi-badge swi-pill ${info.className}`;
     el.pm25Value.textContent = aqi.pm25 !== null ? `${aqi.pm25.toFixed(1)} µg/m³` : "N/A";
     el.pm10Value.textContent = aqi.pm10 !== null ? `${aqi.pm10.toFixed(1)} µg/m³` : "N/A";
     el.aqiAdvice.textContent = info.advice;
+
+    if (el.aqiGaugeCircle) {
+      const ratio = Math.min(1, Math.max(0.08, score / 300));
+      const dashOffset = circumference * (1 - ratio);
+      el.aqiGaugeCircle.setAttribute("stroke-dashoffset", dashOffset.toFixed(1));
+      el.aqiGaugeCircle.setAttribute("class", `swi-aqi-ring ${info.className}`);
+    }
   }
 
   function getAqiGuidance(score) {
@@ -1788,6 +1846,34 @@
     };
   }
 
+  function updateSunLandscapeTheme(progress, isDaytime) {
+    let topColor = "#A9D2F5";
+    let midColor = "#D9EAF2";
+    let botColor = "#EAF1FA";
+    let starOpacity = "0";
+
+    if (!isDaytime) {
+      topColor = "#293B56";
+      midColor = "#465880";
+      botColor = "#7B729E";
+      starOpacity = "0.9";
+    } else if (progress < 0.22) {
+      topColor = "#D9EAF2";
+      midColor = "#FFD7A8";
+      botColor = "#F6B66B";
+    } else if (progress > 0.78) {
+      topColor = "#CFC5E8";
+      midColor = "#FFD7A8";
+      botColor = "#F6B66B";
+      starOpacity = "0.25";
+    }
+
+    el.swiSkyStopTop?.setAttribute("stop-color", topColor);
+    el.swiSkyStopMid?.setAttribute("stop-color", midColor);
+    el.swiSkyStopBot?.setAttribute("stop-color", botColor);
+    el.swiNightStars?.setAttribute("opacity", starOpacity);
+  }
+
   function renderSunPathCard(data) {
     const tz = data.timezone || 0;
     const rise = data.sys && data.sys.sunrise ? data.sys.sunrise : null;
@@ -1798,46 +1884,71 @@
       el.sunPathSet.textContent = "N/A";
       el.daylightDuration.textContent = "N/A";
       el.sunPhaseLabel.textContent = "--";
+      if (el.swiSunLocalTime) el.swiSunLocalTime.textContent = "--";
+      if (el.swiRiseSummary) el.swiRiseSummary.textContent = "N/A";
+      if (el.swiDaylightMetric) el.swiDaylightMetric.textContent = "N/A";
+      if (el.swiSetSummary) el.swiSetSummary.textContent = "N/A";
       return;
     }
 
-    el.sunPathRise.textContent = formatCityTimeOnly(rise, tz);
-    el.sunPathSet.textContent = formatCityTimeOnly(set, tz);
+    const riseText = formatCityTimeOnly(rise, tz);
+    const setText = formatCityTimeOnly(set, tz);
+    const nowUnix = Math.floor(Date.now() / 1000);
+    const localTimeText = formatCityTimeOnly(nowUnix, tz);
+
+    el.sunPathRise.textContent = riseText;
+    el.sunPathSet.textContent = setText;
+    if (el.swiRiseSummary) el.swiRiseSummary.textContent = riseText;
+    if (el.swiSetSummary) el.swiSetSummary.textContent = setText;
+    if (el.swiSunLocalTime) el.swiSunLocalTime.textContent = localTimeText;
 
     const daylightSecs = set - rise;
     const hrs = Math.floor(daylightSecs / 3600);
     const mins = Math.round((daylightSecs % 3600) / 60);
-    el.daylightDuration.textContent = `${hrs}h ${mins}m daylight`;
+    const daylightStr = `${hrs}h ${mins}m`;
+    el.daylightDuration.textContent = `${daylightStr} daylight`;
+    if (el.swiDaylightMetric) el.swiDaylightMetric.textContent = daylightStr;
 
-    const nowUnix = Math.floor(Date.now() / 1000);
     let progress = (nowUnix - rise) / daylightSecs;
+    let isDaytime = true;
+
     if (nowUnix < rise) {
       progress = 0;
+      isDaytime = false;
       el.sunPhaseLabel.textContent = "Before Sunrise";
     } else if (nowUnix > set) {
       progress = 1;
+      isDaytime = false;
       el.sunPhaseLabel.textContent = "After Sunset";
     } else {
       el.sunPhaseLabel.textContent = `${Math.round(progress * 100)}% Daylight`;
     }
 
-    const angle = Math.PI * (1 - progress);
-    const dotX = 130 + 102 * Math.cos(angle);
-    const dotY = 104 - 86 * Math.sin(angle);
+    // Quadratic Bezier curve matching M 34 134 Q 160 8 286 134
+    const t = Math.max(0, Math.min(1, progress));
+    const oneMinusT = 1 - t;
+    const dotX = oneMinusT * oneMinusT * 34 + 2 * oneMinusT * t * 160 + t * t * 286;
+    const dotY = oneMinusT * oneMinusT * 134 + 2 * oneMinusT * t * 8 + t * t * 134;
 
-    if (el.sunArcDot) {
+    if (el.swiSunIndicator) {
+      el.swiSunIndicator.setAttribute("transform", `translate(${dotX.toFixed(1)}, ${dotY.toFixed(1)})`);
+    } else if (el.sunArcDot) {
       el.sunArcDot.setAttribute("cx", dotX.toFixed(1));
       el.sunArcDot.setAttribute("cy", dotY.toFixed(1));
     }
 
     if (el.sunArcProgress) {
-      const arcLen = 296;
-      const shown = Math.max(0, Math.min(arcLen, arcLen * progress));
-      el.sunArcProgress.setAttribute("stroke-dasharray", `${shown.toFixed(1)} ${arcLen}`);
+      el.sunArcProgress.setAttribute("stroke-dasharray", `${(t * 100).toFixed(1)} 100`);
     }
+
+    updateSunLandscapeTheme(t, isDaytime);
   }
 
-  function renderInsightsComparisonCard(today) {
+  function renderInsightsComparisonCard(today, currentData) {
+    if (el.swiCompareChip) {
+      el.swiCompareChip.className = "swi-compare-icon";
+    }
+
     if (state.yesterdayWeather) {
       const diffC = today.tempMax - state.yesterdayWeather.tempMax;
       const diffDisplay = state.unit === "F" ? Math.round((diffC * 9) / 5) : Math.round(diffC);
@@ -1845,52 +1956,111 @@
 
       if (absVal === 0) {
         el.yesterdayBadge.textContent = "Same as Yesterday";
-        el.yesterdayComparison.textContent = `Today's high (${formatTemp(today.tempMax)}) matches yesterday's high temperature.`;
+        el.yesterdayComparison.textContent = `Today's high (${formatTemp(today.tempMax)}) matches yesterday's peak temperature.`;
+        el.swiCompareChip?.classList.add("is-neutral");
       } else if (diffDisplay > 0) {
         el.yesterdayBadge.textContent = `+${absVal}°${state.unit} Warmer`;
         el.yesterdayComparison.textContent = `Today's high (${formatTemp(today.tempMax)}) is ${absVal}°${state.unit} warmer than yesterday (${formatTemp(state.yesterdayWeather.tempMax)}).`;
       } else {
         el.yesterdayBadge.textContent = `-${absVal}°${state.unit} Cooler`;
         el.yesterdayComparison.textContent = `Today's high (${formatTemp(today.tempMax)}) is ${absVal}°${state.unit} cooler than yesterday (${formatTemp(state.yesterdayWeather.tempMax)}).`;
+        el.swiCompareChip?.classList.add("is-cooler");
       }
     } else {
       el.yesterdayBadge.textContent = "Today's Outlook";
       el.yesterdayComparison.textContent = `Forecasted high of ${formatTemp(today.tempMax)} and low of ${formatTemp(today.tempMin)}.`;
+      el.swiCompareChip?.classList.add("is-neutral");
     }
 
-    const tips = [];
-    if (today.rainChance >= 40 || today.rainSum >= 0.5) {
-      tips.push(`Umbrella recommended: ${today.rainChance}% chance of rain (${today.rainSum.toFixed(1)} mm expected).`);
-    } else {
-      tips.push(`Low rain risk today (${today.rainChance}% probability)—no umbrella needed.`);
+    const insightCards = [];
+
+    if (typeof today.rainChance === "number") {
+      if (today.rainChance >= 40 || today.rainSum >= 0.5) {
+        insightCards.push({
+          title: "Rain Probability",
+          text: `${today.rainChance}% chance of rain (${today.rainSum.toFixed(1)} mm expected)—carry an umbrella.`,
+          variant: "swi-tip-rain",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7"></path></svg>'
+        });
+      } else {
+        insightCards.push({
+          title: "Rain Probability",
+          text: `Low ${today.rainChance}% precipitation risk today—clear travel conditions ahead.`,
+          variant: "swi-tip-rain",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>'
+        });
+      }
     }
 
-    if (today.tempMax >= 27) {
-      tips.push("Hydration alert: warm temperatures ahead—carry water and wear breathable fabrics.");
+    const humidity = currentData?.main?.humidity;
+    if (today.tempMax >= 27 || (typeof humidity === "number" && humidity <= 35)) {
+      insightCards.push({
+        title: "Hydration Reminder",
+        text: `Warm peaks near ${formatTemp(today.tempMax)}—drink plenty of water and wear breathable layers.`,
+        variant: "swi-tip-hydrate",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>'
+      });
     } else if (today.tempMin <= 6) {
-      tips.push("Chilly lows expected: dress in warm layers for morning and evening hours.");
+      insightCards.push({
+        title: "Layering & Hydration",
+        text: `Chilly lows around ${formatTemp(today.tempMin)}—dress in warm layers and stay hydrated.`,
+        variant: "swi-tip-chill",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 7.5l14.14 9M19.07 7.5L4.93 16.5"></path></svg>'
+      });
     } else {
-      tips.push("Comfortable temperatures expected throughout the day.");
+      insightCards.push({
+        title: "Comfort & Hydration",
+        text: `Balanced ${formatTemp(today.tempMin)}–${formatTemp(today.tempMax)} range—keep water handy for outdoor walks.`,
+        variant: "swi-tip-comfort",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 12l2 2 4-4"></path></svg>'
+      });
     }
 
-    const uvPeak = today.uvMax !== null ? today.uvMax : (state.uvIndexNow || 0);
-    if (uvPeak >= 6) {
-      tips.push(`Sun protection advised: peak UV index reaches ${uvPeak.toFixed(1)}—use SPF 30+ and sunglasses.`);
-    } else if (uvPeak >= 3) {
-      tips.push(`Moderate UV (peak ${uvPeak.toFixed(1)}): sunglasses or light sun protection helps at midday.`);
-    } else {
-      tips.push(`Low UV exposure today (peak ${uvPeak.toFixed(1)}).`);
+    const uvPeak = today.uvMax !== null ? today.uvMax : state.uvIndexNow;
+    if (typeof uvPeak === "number") {
+      if (uvPeak >= 6) {
+        insightCards.push({
+          title: "UV Protection",
+          text: `High peak UV (${uvPeak.toFixed(1)})—apply SPF 30+ sunscreen and wear sunglasses midday.`,
+          variant: "swi-tip-uv",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path></svg>'
+        });
+      } else if (uvPeak >= 3) {
+        insightCards.push({
+          title: "UV Protection",
+          text: `Moderate peak UV (${uvPeak.toFixed(1)})—sunglasses and shade help during peak noon hours.`,
+          variant: "swi-tip-uv",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2"></path></svg>'
+        });
+      } else {
+        insightCards.push({
+          title: "UV Protection",
+          text: `Low UV exposure today (peak ${uvPeak.toFixed(1)})—minimal sun protection needed.`,
+          variant: "swi-tip-uv",
+          icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>'
+        });
+      }
     }
 
     el.insightTipsList.innerHTML = "";
-    tips.forEach((text) => {
+    insightCards.forEach((item) => {
       const li = document.createElement("li");
-      li.className = "insight-tip-item";
-      const dot = document.createElement("span");
-      dot.className = "insight-tip-dot";
+      li.className = "swi-tip-card";
+
+      const iconWrap = document.createElement("span");
+      iconWrap.className = `swi-tip-icon ${item.variant}`;
+      iconWrap.setAttribute("aria-hidden", "true");
+      iconWrap.innerHTML = item.icon;
+
+      const copy = document.createElement("div");
+      copy.className = "swi-tip-copy";
+      const strong = document.createElement("strong");
+      strong.textContent = item.title;
       const span = document.createElement("span");
-      span.textContent = text;
-      li.append(dot, span);
+      span.textContent = item.text;
+      copy.append(strong, span);
+
+      li.append(iconWrap, copy);
       el.insightTipsList.appendChild(li);
     });
   }

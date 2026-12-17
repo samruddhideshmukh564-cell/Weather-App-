@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
 </head>
 <body class="weather-bg-default">
   <!-- First-Time Animated Welcome Overlay -->
@@ -757,92 +757,260 @@
         </div>
       </section>
 
-      <!-- Smart Weather Insights Trio: Air Quality, Sunrise/Sunset Arc, Weather Insights -->
-      <section id="smartInsights" class="smart-section" aria-live="polite">
+      <!-- Smart Weather Insights Trio: Air Quality, Sunrise/Sunset Landscape, Daily Insights -->
+      <section id="smartInsights" class="smart-section swi-section" aria-live="polite">
         <div class="container">
           <div class="section-header">
             <div>
               <h2 class="section-title">Smart Weather Insights</h2>
-              <p class="section-subtitle">Live air quality, solar timeline, and day-over-day meteorological guidance.</p>
+              <p class="section-subtitle">Live air quality gauge, dynamic solar landscape, and real-time daily guidance.</p>
             </div>
           </div>
 
-          <div id="smartPlaceholder" class="card forecast-empty empty-with-icon">
+          <div id="smartPlaceholder" class="card forecast-empty empty-with-icon swi-empty">
             <img src="assets/images/cloudy.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
             <p>Load a city to view Air Quality (AQI, PM2.5, PM10), Sunrise/Sunset path, and Weather Insights.</p>
           </div>
 
-          <div id="smartGrid" class="smart-grid hidden">
-            <!-- A. Air Quality Card -->
-            <article id="airQualityCard" class="card smart-card">
-              <div class="smart-card-header">
-                <h3>Air Quality Index</h3>
-                <span id="aqiBadge" class="aqi-badge">--</span>
+          <div id="smartGrid" class="smart-grid swi-grid hidden">
+            <!-- A. Air Quality Index Card -->
+            <article id="airQualityCard" class="card smart-card swi-card swi-card-aqi">
+              <div class="smart-card-header swi-card-head">
+                <div class="swi-title-group">
+                  <span class="swi-head-icon swi-head-icon-aqi" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+                      <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+                      <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+                    </svg>
+                  </span>
+                  <h3>Air Quality Index</h3>
+                </div>
+                <span id="aqiBadge" class="aqi-badge swi-pill">--</span>
               </div>
-              <div class="aqi-main">
-                <span id="aqiValue" class="aqi-number">--</span>
-                <div>
-                  <p id="aqiCategory" class="aqi-category">--</p>
-                  <p class="aqi-scale">US AQI Standard</p>
+
+              <div class="swi-aqi-hero">
+                <div class="swi-aqi-gauge-wrap" aria-hidden="true">
+                  <svg class="swi-aqi-gauge-svg" viewBox="0 0 120 120">
+                    <circle class="swi-aqi-track" cx="60" cy="60" r="48" fill="none" stroke-width="10"></circle>
+                    <circle
+                      id="aqiGaugeCircle"
+                      class="swi-aqi-ring"
+                      cx="60"
+                      cy="60"
+                      r="48"
+                      fill="none"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      stroke-dasharray="301.59"
+                      stroke-dashoffset="301.59"
+                      transform="rotate(-90 60 60)"
+                    ></circle>
+                  </svg>
+                  <div class="swi-aqi-center">
+                    <span id="aqiValue" class="aqi-number swi-aqi-score">--</span>
+                    <span class="swi-aqi-sub">US AQI</span>
+                  </div>
+                </div>
+
+                <div class="swi-aqi-status">
+                  <p id="aqiCategory" class="aqi-category swi-aqi-cat">--</p>
+                  <p class="aqi-scale swi-aqi-scale">Live atmospheric particulate index</p>
+                  <div class="swi-aqi-scale-bar" aria-hidden="true">
+                    <span class="swi-bar-seg swi-seg-good"></span>
+                    <span class="swi-bar-seg swi-seg-mod"></span>
+                    <span class="swi-bar-seg swi-seg-sens"></span>
+                    <span class="swi-bar-seg swi-seg-bad"></span>
+                  </div>
                 </div>
               </div>
-              <div class="aqi-pollutants">
-                <div class="pollutant-box">
-                  <span>PM2.5</span>
+
+              <div class="aqi-pollutants swi-pollutants">
+                <div class="pollutant-box swi-mini-stat">
+                  <span class="swi-mini-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="8" cy="12" r="2.5"></circle>
+                      <circle cx="16" cy="9" r="2"></circle>
+                      <circle cx="15" cy="16" r="2.5"></circle>
+                    </svg>
+                    PM2.5
+                  </span>
                   <strong id="pm25Value">--</strong>
                 </div>
-                <div class="pollutant-box">
-                  <span>PM10</span>
+                <div class="pollutant-box swi-mini-stat">
+                  <span class="swi-mini-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="9" cy="9" r="3"></circle>
+                      <circle cx="16" cy="15" r="3"></circle>
+                    </svg>
+                    PM10
+                  </span>
                   <strong id="pm10Value">--</strong>
                 </div>
               </div>
-              <p id="aqiAdvice" class="smart-guidance">--</p>
+
+              <div class="swi-aqi-advice-box">
+                <p id="aqiAdvice" class="smart-guidance">--</p>
+              </div>
             </article>
 
-            <!-- B. Sunrise & Sunset Curved Sun-Position Timeline -->
-            <article id="sunPathCard" class="card smart-card">
-              <div class="smart-card-header">
-                <h3>Sunrise &amp; Sunset Path</h3>
-                <span id="daylightDuration" class="daylight-pill">--</span>
+            <!-- B. Sunrise & Sunset Path – Featured Custom Landscape Card -->
+            <article id="sunPathCard" class="card smart-card swi-card swi-card-sun">
+              <div class="smart-card-header swi-card-head">
+                <div class="swi-title-group">
+                  <span class="swi-head-icon swi-head-icon-sun" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2v3M4.93 7.93l2.12 2.12M19.07 7.93l-2.12 2.12"></path>
+                      <path d="M17 17a5 5 0 0 0-10 0"></path>
+                      <line x1="2" y1="17" x2="22" y2="17"></line>
+                      <line x1="6" y1="21" x2="18" y2="21"></line>
+                    </svg>
+                  </span>
+                  <h3>Sunrise &amp; Sunset Path</h3>
+                </div>
+                <span id="daylightDuration" class="daylight-pill swi-sun-pill">--</span>
               </div>
-              <div class="sun-arc-wrap" aria-hidden="true">
-                <svg class="sun-arc-svg" viewBox="0 0 260 128" fill="none">
+
+              <div class="swi-landscape-wrap" aria-hidden="true">
+                <svg class="swi-landscape-svg" viewBox="0 0 320 176" preserveAspectRatio="xMidYMid meet" fill="none">
                   <defs>
-                    <linearGradient id="sunArcGrad" x1="20" y1="104" x2="240" y2="104" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#76BDEB"/>
-                      <stop offset="50%" stop-color="#FFDDBD"/>
-                      <stop offset="100%" stop-color="#F59E0B"/>
+                    <linearGradient id="swiSkyGrad" x1="160" y1="0" x2="160" y2="145" gradientUnits="userSpaceOnUse">
+                      <stop id="swiSkyStopTop" offset="0%" stop-color="#D9EAF2"/>
+                      <stop id="swiSkyStopMid" offset="58%" stop-color="#EAF1FA"/>
+                      <stop id="swiSkyStopBot" offset="100%" stop-color="#FFD7A8"/>
                     </linearGradient>
+                    <linearGradient id="swiPathGrad" x1="34" y1="134" x2="286" y2="134" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFD7A8"/>
+                      <stop offset="50%" stop-color="#F6B66B"/>
+                      <stop offset="100%" stop-color="#EA8C55"/>
+                    </linearGradient>
+                    <radialGradient id="swiSunGlowGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFF7DF" stop-opacity="1"/>
+                      <stop offset="45%" stop-color="#F6B66B" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#FFD7A8" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="swiCloudGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                      <stop offset="100%" stop-color="#E9E5F5" stop-opacity="0.72"/>
+                    </linearGradient>
+                    <linearGradient id="swiHillBack" x1="0" y1="112" x2="0" y2="176" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#A6B7D4" stop-opacity="0.55"/>
+                      <stop offset="100%" stop-color="#8A9CBE" stop-opacity="0.7"/>
+                    </linearGradient>
+                    <linearGradient id="swiHillFront" x1="0" y1="126" x2="0" y2="176" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#53688D" stop-opacity="0.88"/>
+                      <stop offset="100%" stop-color="#293B56" stop-opacity="0.96"/>
+                    </linearGradient>
+                    <clipPath id="swiSkyClip">
+                      <rect x="0" y="0" width="320" height="176" rx="16"></rect>
+                    </clipPath>
                   </defs>
-                  <line x1="16" y1="104" x2="244" y2="104" stroke="currentColor" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M 28 104 A 102 86 0 0 1 232 104" stroke="currentColor" stroke-opacity="0.16" stroke-width="4" stroke-dasharray="5 5" stroke-linecap="round"/>
-                  <path id="sunArcProgress" d="M 28 104 A 102 86 0 0 1 232 104" stroke="url(#sunArcGrad)" stroke-width="4.5" stroke-linecap="round"/>
-                  <circle id="sunArcDot" cx="130" cy="18" r="9" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+
+                  <g clip-path="url(#swiSkyClip)">
+                    <!-- Dynamic Atmospheric Sky -->
+                    <rect x="0" y="0" width="320" height="176" fill="url(#swiSkyGrad)"/>
+
+                    <!-- Subtle Twinkling Stars (visible at dawn/dusk/night) -->
+                    <g id="swiNightStars" opacity="0">
+                      <circle cx="54" cy="30" r="1.4" fill="#FFFFFF"/>
+                      <circle cx="108" cy="20" r="1.1" fill="#EAF1FA"/>
+                      <circle cx="212" cy="24" r="1.3" fill="#FFFFFF"/>
+                      <circle cx="268" cy="36" r="1.5" fill="#EAF1FA"/>
+                      <circle cx="152" cy="34" r="1" fill="#FFFFFF"/>
+                    </g>
+
+                    <!-- Soft Drifting Pastel Clouds -->
+                    <g class="swi-cloud swi-cloud-a">
+                      <path d="M52 54h46a9 9 0 0 0 0-18 13 13 0 0 0-24-4 10 10 0 0 0-18 5 8 8 0 0 0-4 17z" fill="url(#swiCloudGrad)"/>
+                    </g>
+                    <g class="swi-cloud swi-cloud-b">
+                      <path d="M210 66h42a8 8 0 0 0 0-16 12 12 0 0 0-22-3 9 9 0 0 0-16 4 7.5 7.5 0 0 0-4 15z" fill="url(#swiCloudGrad)"/>
+                    </g>
+
+                    <!-- Back Horizon Ridge Silhouette -->
+                    <path d="M0 136 Q 55 108 118 128 T 232 120 Q 280 112 320 128 L320 176 L0 176 Z" fill="url(#swiHillBack)"/>
+
+                    <!-- Horizon Baseline & Solar Arc Tracks -->
+                    <line x1="22" y1="134" x2="298" y2="134" stroke="#FFFFFF" stroke-opacity="0.62" stroke-width="1.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+                    <path d="M 34 134 Q 160 8 286 134" stroke="#293B56" stroke-opacity="0.18" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
+                    <path id="sunArcProgress" d="M 34 134 Q 160 8 286 134" pathLength="100" stroke="url(#swiPathGrad)" stroke-width="4.2" stroke-dasharray="0 100" stroke-linecap="round"/>
+
+                    <!-- Sunrise / Sunset Horizon Anchor Dots -->
+                    <circle cx="34" cy="134" r="4" fill="#FFD7A8" stroke="#FFFFFF" stroke-width="1.6"/>
+                    <circle cx="286" cy="134" r="4" fill="#F6B66B" stroke="#FFFFFF" stroke-width="1.6"/>
+
+                    <!-- Foreground Silhouette Hills -->
+                    <path d="M0 144 Q 68 124 142 138 T 264 134 Q 294 130 320 140 L320 176 L0 176 Z" fill="url(#swiHillFront)"/>
+
+                    <!-- Glowing Sun Position Indicator -->
+                    <g id="swiSunIndicator" transform="translate(160, 71)">
+                      <circle id="swiSunHalo" cx="0" cy="0" r="22" fill="url(#swiSunGlowGrad)" class="swi-sun-halo"/>
+                      <circle id="swiSunGlowRing" cx="0" cy="0" r="11.5" fill="#FFD7A8" fill-opacity="0.55"/>
+                      <circle id="sunArcDot" cx="0" cy="0" r="7.5" fill="#F6B66B" stroke="#FFFFFF" stroke-width="2.4"/>
+                    </g>
+                  </g>
                 </svg>
               </div>
-              <div class="sun-times-row">
-                <div>
-                  <span class="sun-label">Sunrise</span>
-                  <strong id="sunPathRise">--</strong>
+
+              <!-- Three Solar Stages: Sunrise, Current Position & Time, Sunset -->
+              <div class="swi-sun-stages">
+                <div class="swi-sun-stage">
+                  <span class="sun-label swi-stage-label">Sunrise</span>
+                  <strong id="sunPathRise" class="swi-stage-time">--</strong>
                 </div>
-                <div class="sun-status-center">
-                  <span id="sunPhaseLabel" class="sun-phase-pill">--</span>
+                <div class="swi-sun-stage swi-sun-stage-center">
+                  <span class="swi-stage-label">Local Solar</span>
+                  <strong id="swiSunLocalTime" class="swi-stage-local">--</strong>
+                  <span id="sunPhaseLabel" class="sun-phase-pill swi-phase-pill">--</span>
                 </div>
-                <div class="sun-right">
-                  <span class="sun-label">Sunset</span>
-                  <strong id="sunPathSet">--</strong>
+                <div class="swi-sun-stage swi-sun-stage-right">
+                  <span class="sun-label swi-stage-label">Sunset</span>
+                  <strong id="sunPathSet" class="swi-stage-time">--</strong>
+                </div>
+              </div>
+
+              <!-- Bottom Summary Strip -->
+              <div class="swi-sun-summary">
+                <div class="swi-sun-stat">
+                  <span>Rise</span>
+                  <strong id="swiRiseSummary">--</strong>
+                </div>
+                <div class="swi-sun-stat">
+                  <span>Daylight</span>
+                  <strong id="swiDaylightMetric">--</strong>
+                </div>
+                <div class="swi-sun-stat">
+                  <span>Set</span>
+                  <strong id="swiSetSummary">--</strong>
                 </div>
               </div>
             </article>
 
-            <!-- C. Weather Insights Card -->
-            <article id="weatherInsightsCard" class="card smart-card">
-              <div class="smart-card-header">
-                <h3>Daily Weather Insights</h3>
-                <span id="yesterdayBadge" class="insight-delta-badge">--</span>
+            <!-- C. Daily Weather Insights Card -->
+            <article id="weatherInsightsCard" class="card smart-card swi-card swi-card-daily">
+              <div class="smart-card-header swi-card-head">
+                <div class="swi-title-group">
+                  <span class="swi-head-icon swi-head-icon-daily" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                      <circle cx="12" cy="12" r="4"></circle>
+                    </svg>
+                  </span>
+                  <h3>Daily Weather Insights</h3>
+                </div>
+                <span id="yesterdayBadge" class="insight-delta-badge swi-delta-pill">--</span>
               </div>
-              <p id="yesterdayComparison" class="insight-summary">--</p>
-              <ul id="insightTipsList" class="insight-tips-list"></ul>
+
+              <div class="swi-compare-box">
+                <span id="swiCompareChip" class="swi-compare-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                  </svg>
+                </span>
+                <p id="yesterdayComparison" class="insight-summary swi-compare-text">--</p>
+              </div>
+
+              <ul id="insightTipsList" class="insight-tips-list swi-tips-list"></ul>
             </article>
           </div>
         </div>
@@ -927,6 +1095,6 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="js/script.js?v=8"></script>
+  <script src="js/script.js?v=9"></script>
 </body>
 </html>
