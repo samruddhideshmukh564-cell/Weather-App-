@@ -13,7 +13,7 @@
    * Get a free key at: https://openweathermap.org/api
    * ------------------------------------------------------------------------
    */
-  const OPENWEATHER_API_KEY = "YOUR_OPENWEATHERMAP_API_KEY";
+  const OPENWEATHER_API_KEY = "5ff959da58bc9af475bb72c8e3c382c0";
 
   const API_ENDPOINTS = {
     GEO_DIRECT: "https://api.openweathermap.org/geo/1.0/direct",
