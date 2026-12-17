@@ -121,23 +121,6 @@
     extraGust: document.getElementById("extraGust"),
     extraCoords: document.getElementById("extraCoords"),
 
-    feelsLike: document.getElementById("feelsLike"),
-    feelsLikeNote: document.getElementById("feelsLikeNote"),
-    humidity: document.getElementById("humidity"),
-    humidityNote: document.getElementById("humidityNote"),
-    windSpeed: document.getElementById("windSpeed"),
-    windSpeedNote: document.getElementById("windSpeedNote"),
-    windDirection: document.getElementById("windDirection"),
-    windDirNote: document.getElementById("windDirNote"),
-    pressure: document.getElementById("pressure"),
-    pressureNote: document.getElementById("pressureNote"),
-    visibility: document.getElementById("visibility"),
-    visibilityNote: document.getElementById("visibilityNote"),
-    uvIndex: document.getElementById("uvIndex"),
-    uvNote: document.getElementById("uvNote"),
-    sunrise: document.getElementById("sunrise"),
-    sunset: document.getElementById("sunset"),
-
     favoritesSection: document.getElementById("favoritesSection"),
     favoritesEmpty: document.getElementById("favoritesEmpty"),
     favoritesGrid: document.getElementById("favoritesGrid"),
@@ -342,11 +325,13 @@
 
     if (el.favoritesShortcutBtn) {
       el.favoritesShortcutBtn.addEventListener("click", () => {
+        if (state.favorites.length === 0) {
+          showToast("No favorite cities saved yet. Search a city and tap Save to pin it here.");
+          el.cityInput?.focus();
+          return;
+        }
         if (el.favoritesSection && typeof el.favoritesSection.scrollIntoView === "function") {
           el.favoritesSection.scrollIntoView({ behavior: "smooth" });
-        }
-        if (state.favorites.length === 0) {
-          showToast("No favorite cities saved yet. Tap Save on any city card.");
         }
       });
     }
@@ -1120,7 +1105,7 @@
   }
 
   /* ========================================================================
-     Rendering Main Weather Dashboard (Hero + 9 Metric Cards)
+     Rendering Main Weather Dashboard (Expanded Overview Hero Card)
      ======================================================================== */
   function renderWeatherDashboard() {
     const data = state.currentWeather;
@@ -1173,54 +1158,6 @@
     if (el.extraCoords) {
       el.extraCoords.textContent = `${loc.lat.toFixed(2)}, ${loc.lon.toFixed(2)}`;
     }
-
-    // 9 Compact Weather Information Cards
-    el.feelsLike.textContent = formatTemp(data.main.feels_like);
-    if (el.feelsLikeNote) {
-      const diff = Math.round(data.main.feels_like - data.main.temp);
-      el.feelsLikeNote.textContent = diff > 1 ? "Feels warmer" : diff < -1 ? "Feels cooler" : "Close to actual";
-    }
-
-    el.humidity.textContent = `${data.main.humidity}%`;
-    if (el.humidityNote) {
-      el.humidityNote.textContent = data.main.humidity < 35 ? "Dry air" : data.main.humidity > 70 ? "Humid air" : "Comfortable";
-    }
-
-    const windMs = data.wind ? data.wind.speed : 0;
-    el.windSpeed.textContent = formatWindSpeed(windMs);
-    if (el.windSpeedNote) {
-      el.windSpeedNote.textContent = windMs < 2 ? "Calm" : windMs < 6 ? "Light breeze" : windMs < 11 ? "Breezy" : "Strong wind";
-    }
-
-    const windDeg = data.wind && typeof data.wind.deg === "number" ? data.wind.deg : null;
-    if (el.windDirection) {
-      el.windDirection.textContent = windDeg !== null ? `${degToCompass(windDeg)} (${Math.round(windDeg)}°)` : "N/A";
-    }
-    if (el.windDirNote) {
-      el.windDirNote.textContent = windDeg !== null ? `Blowing from ${degToCompassName(windDeg)}` : "Direction unavailable";
-    }
-
-    el.pressure.textContent = `${data.main.pressure} hPa`;
-    if (el.pressureNote) {
-      el.pressureNote.textContent = data.main.pressure < 1008 ? "Low system" : data.main.pressure > 1020 ? "High pressure" : "Steady normal";
-    }
-
-    const visKm = typeof data.visibility === "number" ? data.visibility / 1000 : null;
-    el.visibility.textContent = visKm !== null ? `${visKm.toFixed(1)} km` : "N/A";
-    if (el.visibilityNote) {
-      el.visibilityNote.textContent = visKm === null ? "Unavailable" : visKm >= 8 ? "Clear sight" : visKm >= 3 ? "Moderate haze" : "Low visibility";
-    }
-
-    if (el.uvIndex) {
-      el.uvIndex.textContent = state.uvIndexNow !== null ? state.uvIndexNow.toFixed(1) : "--";
-    }
-    if (el.uvNote) {
-      el.uvNote.textContent = state.uvIndexNow !== null ? getUvCategory(state.uvIndexNow) : "Loading UV...";
-    }
-
-    const tz = data.timezone || 0;
-    el.sunrise.textContent = data.sys && data.sys.sunrise ? formatCityTimeOnly(data.sys.sunrise, tz) : "N/A";
-    el.sunset.textContent = data.sys && data.sys.sunset ? formatCityTimeOnly(data.sys.sunset, tz) : "N/A";
 
     updateFavoriteButtonUI();
   }
@@ -2197,7 +2134,8 @@
     }
 
     const hasFavs = state.favorites.length > 0;
-    el.favoritesEmpty.classList.toggle("hidden", hasFavs);
+    el.favoritesSection?.classList.toggle("hidden", !hasFavs);
+    el.favoritesEmpty?.classList.add("hidden");
     el.favoritesGrid.classList.toggle("hidden", !hasFavs);
     if (!hasFavs) {
       el.favoritesGrid.innerHTML = "";

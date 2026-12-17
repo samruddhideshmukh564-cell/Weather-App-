@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=11" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
 </head>
 <body class="weather-bg-default">
   <!-- First-Time Animated Welcome Overlay -->
@@ -311,14 +311,6 @@
             </div>
             <div class="skeleton-line skeleton-w-80"></div>
           </div>
-          <div class="skeleton-metrics">
-            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
-            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
-            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
-            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
-            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
-            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
-          </div>
         </div>
         <div class="loading-caption">
           <div class="spinner spinner-sm" aria-hidden="true"></div>
@@ -351,19 +343,21 @@
         </div>
       </section>
 
-      <!-- Main Weather Dashboard -->
+      <!-- Main Weather Dashboard (Expanded Full-Width Overview Card) -->
       <section id="weatherDashboard" class="dashboard-section hidden" aria-live="polite">
         <div class="container">
-          <div class="dashboard-grid bento-dashboard-grid">
-            <!-- Prominent Hero Current Weather Card -->
+          <div class="dashboard-grid">
+            <!-- Prominent Full-Width Hero Current Weather Card -->
             <article class="card current-hero-card">
               <div class="current-top">
-                <div>
+                <div class="hero-location-block">
                   <div class="location-row">
-                    <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
+                    <span class="pin-badge" aria-hidden="true">
+                      <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                    </span>
                     <h2 id="cityName" class="city-heading">--</h2>
                   </div>
                   <p id="cityLocalTime" class="local-time">--</p>
@@ -386,189 +380,83 @@
 
               <div class="current-main">
                 <div class="temp-showcase">
-                  <span id="currentTemp" class="current-temp">--°</span>
-                  <div class="condition-stack">
-                    <span id="weatherCondition" class="condition-badge">--</span>
-                    <p id="weatherDescription" class="condition-desc">--</p>
+                  <div class="temp-hero-row">
+                    <span id="currentTemp" class="current-temp">--°</span>
+                    <div class="condition-stack">
+                      <span id="weatherCondition" class="condition-badge">--</span>
+                      <p id="weatherDescription" class="condition-desc">--</p>
+                    </div>
                   </div>
                   <div class="hero-quick-meta">
-                    <span class="hero-pill">Feels like <strong id="heroFeelsLike">--</strong></span>
-                    <span class="hero-pill">H/L <strong id="heroTempMinMax">--</strong></span>
+                    <span class="hero-pill">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 19V5M5 12l7-7 7 7"></path>
+                      </svg>
+                      High / Low <strong id="heroTempMinMax">--</strong>
+                    </span>
+                    <span class="hero-pill">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                      </svg>
+                      Feels like <strong id="heroFeelsLike">--</strong>
+                    </span>
                   </div>
                 </div>
 
                 <div class="weather-visual">
                   <div class="weather-visual-orb">
-                    <img id="currentIcon" src="assets/images/sunny.svg" alt="Current weather condition icon" class="current-weather-icon" width="116" height="116" />
+                    <img id="currentIcon" src="assets/images/sunny.svg" alt="Current weather condition icon" class="current-weather-icon" width="132" height="132" />
                   </div>
                 </div>
               </div>
 
-              <div class="tip-box" role="note">
-                <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9 18h6"></path>
-                  <path d="M10 22h4"></path>
-                  <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
-                </svg>
-                <p id="weatherTip" class="tip-text">--</p>
-              </div>
-
-              <!-- Weather Details Expansion Control -->
-              <div class="hero-expand-wrap">
-                <button
-                  type="button"
-                  id="toggleHeroDetailsBtn"
-                  class="hero-expand-btn"
-                  aria-expanded="false"
-                  aria-controls="heroExtraDetails"
-                >
-                  <span>More Live Conditions</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="6 9 12 15 18 9"></polyline>
+              <div class="hero-bottom-bar">
+                <div class="tip-box" role="note">
+                  <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18h6"></path>
+                    <path d="M10 22h4"></path>
+                    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
                   </svg>
-                </button>
-                <div id="heroExtraDetails" class="hero-extra-details hidden">
-                  <div class="extra-stat">
-                    <span>Cloud Cover</span>
-                    <strong id="extraClouds">--</strong>
-                  </div>
-                  <div class="extra-stat">
-                    <span>Wind Gust</span>
-                    <strong id="extraGust">--</strong>
-                  </div>
-                  <div class="extra-stat">
-                    <span>Coordinates</span>
-                    <strong id="extraCoords">--</strong>
+                  <p id="weatherTip" class="tip-text">--</p>
+                </div>
+
+                <!-- Weather Details Expansion Control -->
+                <div class="hero-expand-wrap">
+                  <button
+                    type="button"
+                    id="toggleHeroDetailsBtn"
+                    class="hero-expand-btn"
+                    aria-expanded="false"
+                    aria-controls="heroExtraDetails"
+                  >
+                    <span>More Live Conditions</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div id="heroExtraDetails" class="hero-extra-details hidden">
+                    <div class="extra-stat">
+                      <span>Cloud Cover</span>
+                      <strong id="extraClouds">--</strong>
+                    </div>
+                    <div class="extra-stat">
+                      <span>Wind Gust</span>
+                      <strong id="extraGust">--</strong>
+                    </div>
+                    <div class="extra-stat">
+                      <span>Coordinates</span>
+                      <strong id="extraCoords">--</strong>
+                    </div>
                   </div>
                 </div>
               </div>
             </article>
-
-            <!-- 9 Weather Information Cards -->
-            <div class="metrics-grid" aria-label="Current Weather Details">
-              <article class="card metric-card" data-tooltip="Perceived temperature factoring humidity and wind" title="Perceived temperature factoring humidity and wind">
-                <div class="metric-header">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
-                  </svg>
-                  <span>Feels Like</span>
-                </div>
-                <p id="feelsLike" class="metric-value">--</p>
-                <span id="feelsLikeNote" class="metric-note">--</span>
-              </article>
-
-              <article class="card metric-card" data-tooltip="Relative moisture in the air" title="Relative moisture in the air">
-                <div class="metric-header">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                  </svg>
-                  <span>Humidity</span>
-                </div>
-                <p id="humidity" class="metric-value">--</p>
-                <span id="humidityNote" class="metric-note">--</span>
-              </article>
-
-              <article class="card metric-card" data-tooltip="Current surface wind speed" title="Current surface wind speed">
-                <div class="metric-header">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
-                  </svg>
-                  <span>Wind Speed</span>
-                </div>
-                <p id="windSpeed" class="metric-value">--</p>
-                <span id="windSpeedNote" class="metric-note">--</span>
-              </article>
-
-              <article class="card metric-card" data-tooltip="Compass bearing the wind is blowing from" title="Compass bearing the wind is blowing from">
-                <div class="metric-header">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-                  </svg>
-                  <span>Wind Direction</span>
-                </div>
-                <p id="windDirection" class="metric-value">--</p>
-                <span id="windDirNote" class="metric-note">--</span>
-              </article>
-
-              <article class="card metric-card" data-tooltip="Sea-level barometric pressure in hPa" title="Sea-level barometric pressure in hPa">
-                <div class="metric-header">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M12 6v6l4 2"></path>
-                  </svg>
-                  <span>Pressure</span>
-                </div>
-                <p id="pressure" class="metric-value">--</p>
-                <span id="pressureNote" class="metric-note">--</span>
-              </article>
-
-              <article class="card metric-card" data-tooltip="Horizontal sight distance" title="Horizontal sight distance">
-                <div class="metric-header">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                  <span>Visibility</span>
-                </div>
-                <p id="visibility" class="metric-value">--</p>
-                <span id="visibilityNote" class="metric-note">--</span>
-              </article>
-
-              <article class="card metric-card" data-tooltip="Current solar ultraviolet radiation index" title="Current solar ultraviolet radiation index">
-                <div class="metric-header">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4"></circle>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                  </svg>
-                  <span>UV Index</span>
-                </div>
-                <p id="uvIndex" class="metric-value">--</p>
-                <span id="uvNote" class="metric-note">--</span>
-              </article>
-
-              <article class="card metric-card" data-tooltip="Local sunrise time at selected city" title="Local sunrise time at selected city">
-                <div class="metric-header">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M17 18a5 5 0 0 0-10 0"></path>
-                    <line x1="12" y1="2" x2="12" y2="9"></line>
-                    <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
-                    <line x1="1" y1="18" x2="3" y2="18"></line>
-                    <line x1="21" y1="18" x2="23" y2="18"></line>
-                    <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
-                    <line x1="23" y1="22" x2="1" y2="22"></line>
-                    <polyline points="8 6 12 2 16 6"></polyline>
-                  </svg>
-                  <span>Sunrise</span>
-                </div>
-                <p id="sunrise" class="metric-value">--</p>
-                <span class="metric-note">City local time</span>
-              </article>
-
-              <article class="card metric-card" data-tooltip="Local sunset time at selected city" title="Local sunset time at selected city">
-                <div class="metric-header">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M17 18a5 5 0 0 0-10 0"></path>
-                    <line x1="12" y1="9" x2="12" y2="2"></line>
-                    <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
-                    <line x1="1" y1="18" x2="3" y2="18"></line>
-                    <line x1="21" y1="18" x2="23" y2="18"></line>
-                    <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
-                    <line x1="23" y1="22" x2="1" y2="22"></line>
-                    <polyline points="16 5 12 9 8 5"></polyline>
-                  </svg>
-                  <span>Sunset</span>
-                </div>
-                <p id="sunset" class="metric-value">--</p>
-                <span class="metric-note">City local time</span>
-              </article>
-            </div>
           </div>
         </div>
       </section>
 
-      <!-- Favorite Cities Live Preview Cards -->
-      <section id="favoritesSection" class="favorites-section" aria-live="polite">
+      <!-- Favorite Cities Live Preview Cards (hidden until at least 1 city is saved) -->
+      <section id="favoritesSection" class="favorites-section hidden" aria-live="polite">
         <div class="container">
           <div class="section-header section-header-row">
             <div>
@@ -577,7 +465,7 @@
             </div>
           </div>
 
-          <div id="favoritesEmpty" class="card forecast-empty empty-with-icon">
+          <div id="favoritesEmpty" class="card forecast-empty empty-with-icon hidden">
             <img src="assets/images/sunny.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
             <p>Click <strong>Save</strong> on any city dashboard to pin quick-switch weather cards here.</p>
           </div>
@@ -1095,6 +983,6 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="js/script.js?v=9"></script>
+  <script src="js/script.js?v=11"></script>
 </body>
 </html>
