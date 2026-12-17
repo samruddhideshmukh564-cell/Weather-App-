@@ -223,6 +223,8 @@
         fetchWeatherByCity(state.lastRequest.city);
       } else if (state.lastRequest.type === "coords") {
         fetchWeatherByCoords(state.lastRequest.lat, state.lastRequest.lon, state.lastRequest.label);
+      } else if (state.lastRequest.type === "geo") {
+        handleGeolocation();
       }
     });
 
@@ -444,9 +446,43 @@
   }
 
   /* ========================================================================
-     Browser Geolocation
+     Browser Geolocation (with IP Geolocation Fallback on Timeout/Unavailable)
      ======================================================================== */
+  async function fetchApproximateIpLocation() {
+    const providers = [
+      {
+        url: "https://ipwho.is/",
+        parse: (d) => (d && d.success !== false && typeof d.latitude === "number" && typeof d.longitude === "number")
+          ? { lat: d.latitude, lon: d.longitude, name: d.city, country: d.country_code }
+          : null
+      },
+      {
+        url: "https://get.geojs.io/v1/ip/geo.json",
+        parse: (d) => {
+          const lat = parseFloat(d && d.latitude);
+          const lon = parseFloat(d && d.longitude);
+          return (!Number.isNaN(lat) && !Number.isNaN(lon))
+            ? { lat, lon, name: d.city, country: d.country_code }
+            : null;
+        }
+      }
+    ];
+
+    for (const provider of providers) {
+      try {
+        const data = await fetchJson(provider.url);
+        const parsed = provider.parse(data);
+        if (parsed) return parsed;
+      } catch {
+        // Try next fallback provider
+      }
+    }
+    return null;
+  }
+
   function handleGeolocation() {
+    state.lastRequest = { type: "geo" };
+
     if (!navigator.geolocation) {
       showError(
         "Geolocation Unsupported",
@@ -462,18 +498,35 @@
         const { latitude, longitude } = position.coords;
         fetchWeatherByCoords(latitude, longitude);
       },
-      (geoError) => {
-        let message = "Unable to access your current location. Please search for a city manually.";
+      async (geoError) => {
         if (geoError.code === geoError.PERMISSION_DENIED) {
-          message = "Location access was denied. Enable location permissions in your browser or search by city name.";
-        } else if (geoError.code === geoError.POSITION_UNAVAILABLE) {
-          message = "Location information is unavailable right now. Please search by city name.";
+          const fileHint = window.location.protocol === "file:"
+            ? " Note: opening via file:// can block location access—serve via localhost or allow location in browser settings."
+            : "";
+          showError(
+            "Location Permission Denied",
+            `Location access was denied. Enable location permissions in your browser/Windows settings or search by city name.${fileHint}`
+          );
+          return;
+        }
+
+        // On desktop/Windows laptops, GPS often times out or is unavailable; try IP-based fallback
+        const ipLoc = await fetchApproximateIpLocation();
+        if (ipLoc) {
+          const label = ipLoc.name ? { name: ipLoc.name, country: ipLoc.country || "" } : null;
+          fetchWeatherByCoords(ipLoc.lat, ipLoc.lon, label);
+          return;
+        }
+
+        let message = "Unable to access your current location. Please search for a city manually.";
+        if (geoError.code === geoError.POSITION_UNAVAILABLE) {
+          message = "Location information is unavailable right now. Please turn on Windows Location Services or search by city name.";
         } else if (geoError.code === geoError.TIMEOUT) {
-          message = "Location lookup timed out. Please try again or search by city name.";
+          message = "Location lookup timed out. Please enable Windows Location Services, try again, or search by city name.";
         }
         showError("Location Unavailable", message);
       },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 }
     );
   }
 
