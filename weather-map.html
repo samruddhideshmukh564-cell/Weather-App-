@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WeatherWise Weather Map – Interactive global weather map with live temperature, clouds, rain, wind, and pressure layers." />
+  <title>Weather Map – WeatherWise</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/weather-map.css?v=1" />
+</head>
+<body class="wm-body">
+  <a class="wm-skip-link" href="#wmMain">Skip to weather map</a>
+
+  <!-- Standalone Weather Map Header -->
+  <header id="wmHeader" class="wm-header">
+    <div class="wm-header-inner">
+      <div class="wm-brand-group">
+        <a href="index.html" class="wm-brand" aria-label="WeatherWise Home">
+          <img src="assets/images/logo.svg" alt="" width="34" height="34" />
+          <span class="wm-brand-text">Weather<span class="wm-brand-accent">Wise</span></span>
+        </a>
+        <span class="wm-page-badge" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+            <line x1="8" y1="2" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="22"></line>
+          </svg>
+          <span>Weather Map</span>
+        </span>
+      </div>
+
+      <div class="wm-header-actions">
+        <a href="index.html" class="wm-back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Home</span>
+        </a>
+
+        <div class="wm-unit-switch" role="group" aria-label="Temperature unit">
+          <button type="button" id="wmUnitC" class="wm-unit-btn active" aria-pressed="true">°C</button>
+          <button type="button" id="wmUnitF" class="wm-unit-btn" aria-pressed="false">°F</button>
+        </div>
+
+        <button type="button" id="wmThemeToggle" class="wm-icon-btn" aria-label="Toggle dark mode" title="Switch Light / Dark Mode">
+          <svg class="wm-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="wm-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="wm-theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="wmMain" class="wm-main">
+    <!-- Top Search & Quick Map Toolbar -->
+    <section class="wm-search-bar-wrap" aria-label="Search map location">
+      <form id="wmSearchForm" class="wm-search-form" role="search" novalidate>
+        <div class="wm-input-box">
+          <svg class="wm-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <label for="wmCityInput" class="wm-sr-only">Search any city worldwide</label>
+          <input
+            type="search"
+            id="wmCityInput"
+            class="wm-search-input"
+            placeholder="Search any city worldwide on the map (or click anywhere on the map)..."
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            aria-autocomplete="list"
+            aria-controls="wmSuggestions"
+            aria-expanded="false"
+          />
+          <button type="button" id="wmClearBtn" class="wm-clear-btn hidden" aria-label="Clear search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <ul id="wmSuggestions" class="wm-suggestions hidden" role="listbox" aria-label="Matching cities"></ul>
+        </div>
+
+        <div class="wm-toolbar-btns">
+          <button type="submit" id="wmSearchBtn" class="wm-btn wm-btn-primary">Search</button>
+          <button type="button" id="wmLocateBtn" class="wm-btn wm-btn-secondary" title="Center map on your location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <span>My Location</span>
+          </button>
+          <button type="button" id="wmResetBtn" class="wm-btn wm-btn-secondary" title="Reset global map view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span class="wm-hide-xs">Reset</span>
+          </button>
+          <button type="button" id="wmFullscreenBtn" class="wm-btn wm-btn-secondary" title="Toggle fullscreen map">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span class="wm-hide-xs">Fullscreen</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- API Key Setup Prompt (shown only if no key is stored) -->
+      <div id="wmApiNotice" class="wm-api-notice hidden" role="region" aria-label="OpenWeatherMap API key setup">
+        <p>
+          Enter your OpenWeatherMap API key to load live weather overlays and click-to-inspect weather data (stored locally in your browser).
+        </p>
+        <form id="wmApiForm" class="wm-api-form">
+          <label for="wmApiKeyInput" class="wm-sr-only">OpenWeatherMap API Key</label>
+          <input type="password" id="wmApiKeyInput" class="wm-api-input" placeholder="Paste OpenWeatherMap API key..." autocomplete="off" />
+          <button type="submit" class="wm-btn wm-btn-primary">Save Key</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main Interactive Map Workspace -->
+    <section id="wmWorkspace" class="wm-workspace">
+      <!-- Side Layer Selection Panel (Collapsible Drawer on Mobile) -->
+      <aside id="wmLayerPanel" class="wm-layer-panel" aria-label="Weather map layers and legend">
+        <div class="wm-panel-mobile-bar">
+          <div class="wm-panel-heading-group">
+            <h2>Weather Layers</h2>
+            <span id="wmActiveLayerChip" class="wm-active-chip">Temperature</span>
+          </div>
+          <button
+            type="button"
+            id="wmLayerToggleBtn"
+            class="wm-layer-toggle-btn"
+            aria-expanded="false"
+            aria-controls="wmLayerDrawerBody"
+          >
+            <span>Layers</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div id="wmLayerDrawerBody" class="wm-drawer-body">
+          <div class="wm-overlay-toggle-row">
+            <span class="wm-overlay-label">Weather Overlay</span>
+            <button type="button" id="wmOverlaySwitch" class="wm-switch on" role="switch" aria-checked="true" aria-label="Toggle weather overlay">
+              <span class="wm-switch-knob"></span>
+            </button>
+          </div>
+
+          <div id="wmLayerList" class="wm-layer-list" role="radiogroup" aria-label="Select weather map layer">
+            <button type="button" class="wm-layer-btn active" role="radio" aria-checked="true" data-layer="temp_new">
+              <span class="wm-layer-icon wm-icon-temp" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                </svg>
+              </span>
+              <span class="wm-layer-copy">
+                <strong>Temperature</strong>
+                <small>Surface air temperature</small>
+              </span>
+              <span class="wm-layer-dot" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="wm-layer-btn" role="radio" aria-checked="false" data-layer="clouds_new">
+              <span class="wm-layer-icon wm-icon-clouds" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                </svg>
+              </span>
+              <span class="wm-layer-copy">
+                <strong>Clouds</strong>
+                <small>Global cloud coverage</small>
+              </span>
+              <span class="wm-layer-dot" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="wm-layer-btn" role="radio" aria-checked="false" data-layer="precipitation_new">
+              <span class="wm-layer-icon wm-icon-rain" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="16" y1="13" x2="16" y2="21"></line>
+                  <line x1="8" y1="13" x2="8" y2="21"></line>
+                  <line x1="12" y1="15" x2="12" y2="23"></line>
+                  <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+                </svg>
+              </span>
+              <span class="wm-layer-copy">
+                <strong>Rain</strong>
+                <small>Precipitation intensity</small>
+              </span>
+              <span class="wm-layer-dot" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="wm-layer-btn" role="radio" aria-checked="false" data-layer="wind_new">
+              <span class="wm-layer-icon wm-icon-wind" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+              </span>
+              <span class="wm-layer-copy">
+                <strong>Wind</strong>
+                <small>Wind speed contours</small>
+              </span>
+              <span class="wm-layer-dot" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="wm-layer-btn" role="radio" aria-checked="false" data-layer="pressure_new">
+              <span class="wm-layer-icon wm-icon-pressure" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 6v6l4 2"></path>
+                </svg>
+              </span>
+              <span class="wm-layer-copy">
+                <strong>Pressure</strong>
+                <small>Sea-level pressure (hPa)</small>
+              </span>
+              <span class="wm-layer-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Dynamic Map Legend -->
+          <div id="wmLegend" class="wm-legend">
+            <div class="wm-legend-head">
+              <strong id="wmLegendTitle">Temperature (°C)</strong>
+              <span id="wmLegendUnit">°C</span>
+            </div>
+            <div id="wmLegendBar" class="wm-legend-bar"></div>
+            <div id="wmLegendStops" class="wm-legend-stops">
+              <span>-30°</span>
+              <span>0°</span>
+              <span>20°</span>
+              <span>40°+</span>
+            </div>
+            <p id="wmLegendDesc" class="wm-legend-desc">Blue indicates freezing air; yellow and red highlight warm regions.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Leaflet Map Stage -->
+      <div id="wmMapStage" class="wm-map-stage">
+        <div id="weatherLeafletMap" class="wm-leaflet-map" aria-label="Interactive global weather map"></div>
+
+        <!-- Custom Zoom Controls -->
+        <div class="wm-zoom-controls" aria-label="Map zoom controls">
+          <button type="button" id="wmZoomInBtn" class="wm-zoom-btn" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" id="wmZoomOutBtn" class="wm-zoom-btn" aria-label="Zoom out" title="Zoom out">−</button>
+        </div>
+
+        <!-- Subtle Click Hint -->
+        <div id="wmMapHint" class="wm-map-hint">Click anywhere on the map or search a city to inspect live weather</div>
+
+        <!-- Loading Indicator -->
+        <div id="wmMapLoading" class="wm-map-loading hidden" role="status" aria-live="polite">
+          <div class="wm-spinner" aria-hidden="true"></div>
+          <span>Loading location weather...</span>
+        </div>
+
+        <!-- Selected Location Floating Weather Card -->
+        <article id="wmWeatherCard" class="wm-weather-card hidden" aria-live="polite" aria-label="Selected location weather">
+          <button type="button" id="wmCloseCardBtn" class="wm-card-close" aria-label="Close weather card" title="Close">×</button>
+
+          <div class="wm-card-top">
+            <div>
+              <h2 id="wmCardCity" class="wm-card-city">--</h2>
+              <p id="wmCardCoords" class="wm-card-coords">--</p>
+            </div>
+            <img id="wmCardIcon" src="assets/images/sunny.svg" alt="" class="wm-card-icon" width="58" height="58" />
+          </div>
+
+          <div class="wm-card-temp-row">
+            <span id="wmCardTemp" class="wm-card-temp">--°</span>
+            <div>
+              <span id="wmCardCond" class="wm-card-cond">--</span>
+              <p class="wm-card-feels">Feels like <strong id="wmCardFeels">--</strong></p>
+            </div>
+          </div>
+
+          <div class="wm-card-metrics">
+            <div class="wm-card-metric">
+              <span>Humidity</span>
+              <strong id="wmCardHumidity">--</strong>
+            </div>
+            <div class="wm-card-metric">
+              <span>Wind Speed</span>
+              <strong id="wmCardWind">--</strong>
+            </div>
+            <div class="wm-card-metric">
+              <span>Pressure</span>
+              <strong id="wmCardPressure">--</strong>
+            </div>
+            <div class="wm-card-metric">
+              <span>Visibility</span>
+              <strong id="wmCardVisibility">--</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="wmToastContainer" class="wm-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/weather-map.js?v=1"></script>
+</body>
+</html>

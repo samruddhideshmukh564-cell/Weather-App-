@@ -435,6 +435,21 @@ html[data-theme="dark"] .icon-moon {
   background: var(--accent-soft);
 }
 
+.nav-map-link {
+  gap: 0.4rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-map-link:hover {
+  transform: translateY(-1px);
+}
+
+.nav-map-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+}
+
 /* ==========================================================================
    Main Content & Banners
    ========================================================================== */

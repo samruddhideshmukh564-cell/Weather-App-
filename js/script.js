@@ -230,6 +230,12 @@
       return;
     }
 
+    try {
+      sessionStorage.setItem("weatherwise_active_key", apiKey);
+    } catch {
+      // Ignore storage errors
+    }
+
     if (state.recent.length > 0) {
       const latest = state.recent[0];
       fetchWeatherByCoords(latest.lat, latest.lon, {
@@ -546,7 +552,7 @@
   }
 
   function updateActiveNavOnScroll() {
-    const sections = ["home", "sevenDayForecast", "weatherMap", "about"];
+    const sections = ["home", "sevenDayForecast", "about"];
     let activeId = "home";
     const offset = window.scrollY + 140;
 

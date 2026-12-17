@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=9" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
 </head>
 <body class="weather-bg-default">
   <!-- First-Time Animated Welcome Overlay -->
@@ -106,7 +106,16 @@
           <ul class="nav-list">
             <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
             <li><a href="#sevenDayForecast" class="nav-link" data-section="sevenDayForecast">Forecast</a></li>
-            <li><a href="#weatherMap" class="nav-link" data-section="weatherMap">Weather Map</a></li>
+            <li>
+              <a href="weather-map.html" class="nav-link nav-map-link">
+                <svg class="nav-map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                  <line x1="8" y1="2" x2="8" y2="18"></line>
+                  <line x1="16" y1="6" x2="16" y2="22"></line>
+                </svg>
+                <span>Weather Map</span>
+              </a>
+            </li>
             <li><a href="#about" class="nav-link" data-section="about">About</a></li>
           </ul>
         </nav>
@@ -839,49 +848,6 @@
         </div>
       </section>
 
-      <!-- Interactive Weather Map -->
-      <section id="weatherMap" class="map-section" aria-live="polite">
-        <div class="container">
-          <div class="section-header section-header-row">
-            <div>
-              <h2 class="section-title">Interactive Weather Map</h2>
-              <p class="section-subtitle">Live OpenWeatherMap meteorological layers centered on your selected city.</p>
-            </div>
-            <div id="mapLayerTabs" class="chart-tabs" role="tablist" aria-label="Weather map layer">
-              <button type="button" class="chart-tab active" role="tab" aria-selected="true" data-layer="temp_new">Temperature</button>
-              <button type="button" class="chart-tab" role="tab" aria-selected="false" data-layer="precipitation_new">Rain</button>
-              <button type="button" class="chart-tab" role="tab" aria-selected="false" data-layer="clouds_new">Clouds</button>
-              <button type="button" class="chart-tab" role="tab" aria-selected="false" data-layer="wind_new">Wind</button>
-            </div>
-          </div>
-
-          <div class="card map-card">
-            <div class="map-toolbar">
-              <span id="mapCityLabel" class="map-city-label">Select a city to center the live weather map</span>
-              <div class="map-controls">
-                <button type="button" id="mapZoomOutBtn" class="map-ctrl-btn" aria-label="Zoom out map" title="Zoom out">−</button>
-                <button type="button" id="mapZoomInBtn" class="map-ctrl-btn" aria-label="Zoom in map" title="Zoom in">+</button>
-                <button type="button" id="mapCenterBtn" class="btn btn-secondary map-center-btn">Re-center</button>
-              </div>
-            </div>
-
-            <div id="weatherMapViewport" class="map-viewport">
-              <div id="mapTileGrid" class="map-tile-grid" aria-hidden="true"></div>
-              <div id="mapPin" class="map-pin hidden" aria-hidden="true">
-                <span class="map-pin-pulse"></span>
-                <span class="map-pin-dot"></span>
-                <span id="mapPinLabel" class="map-pin-label">--</span>
-              </div>
-              <div id="mapEmptyOverlay" class="map-empty-overlay">
-                <img src="assets/images/about-globe.svg" alt="" width="64" height="64" />
-                <p>Search any city to inspect live temperature, rain, cloud, and wind layers.</p>
-              </div>
-            </div>
-            <p class="map-attribution">Base map © OpenStreetMap contributors • Weather layers by OpenWeatherMap</p>
-          </div>
-        </div>
-      </section>
-
       <!-- About Section -->
       <section id="about" class="about-section">
         <div class="container">
@@ -961,6 +927,6 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="js/script.js?v=7"></script>
+  <script src="js/script.js?v=8"></script>
 </body>
 </html>
