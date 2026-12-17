@@ -9,9 +9,95 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
 </head>
 <body class="weather-bg-default">
+  <!-- First-Time Animated Welcome Overlay -->
+  <section id="introWelcome" class="intro-welcome hidden" aria-label="Welcome to WeatherWise">
+    <div class="welcome-bg-effects" aria-hidden="true">
+      <svg class="welcome-bg-cloud welcome-bg-cloud-1" viewBox="0 0 180 80" fill="none">
+        <path d="M28 66h120a20 20 0 0 0 3-39.8A28 28 0 0 0 98 18a22 22 0 0 0-38 11A19 19 0 0 0 28 66Z" fill="currentColor"/>
+      </svg>
+      <svg class="welcome-bg-cloud welcome-bg-cloud-2" viewBox="0 0 180 80" fill="none">
+        <path d="M28 66h120a20 20 0 0 0 3-39.8A28 28 0 0 0 98 18a22 22 0 0 0-38 11A19 19 0 0 0 28 66Z" fill="currentColor"/>
+      </svg>
+      <svg class="welcome-bg-cloud welcome-bg-cloud-3" viewBox="0 0 180 80" fill="none">
+        <path d="M28 66h120a20 20 0 0 0 3-39.8A28 28 0 0 0 98 18a22 22 0 0 0-38 11A19 19 0 0 0 28 66Z" fill="currentColor"/>
+      </svg>
+      <span class="welcome-float-dot welcome-float-dot-1"></span>
+      <span class="welcome-float-dot welcome-float-dot-2"></span>
+      <span class="welcome-float-dot welcome-float-dot-3"></span>
+    </div>
+
+    <div class="welcome-stage">
+      <!-- 1. WeatherWise Logo -->
+      <div class="welcome-logo-row">
+        <img src="assets/images/logo.svg" alt="WeatherWise logo" class="welcome-logo-img" width="46" height="46" />
+        <span class="welcome-logo-text">Weather<span class="brand-accent">Wise</span></span>
+      </div>
+
+      <!-- 2. Animated 3D Sun & Cloud Illustration -->
+      <div class="welcome-illustration-box" aria-hidden="true">
+        <svg class="welcome-hero-svg" viewBox="0 0 200 150" fill="none">
+          <defs>
+            <radialGradient id="introSunGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFDDBD" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#FFDDBD" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="introSun" cx="35%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#FFF4E0"/>
+              <stop offset="55%" stop-color="#FFDDBD"/>
+              <stop offset="100%" stop-color="#F59E0B"/>
+            </radialGradient>
+            <linearGradient id="introCloudBack" x1="36" y1="54" x2="128" y2="108" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#E9E3FA"/>
+            </linearGradient>
+            <linearGradient id="introCloudFront" x1="56" y1="68" x2="168" y2="124" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#DCEBFA"/>
+            </linearGradient>
+            <filter id="introDrop" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#263653" flood-opacity="0.16"/>
+            </filter>
+          </defs>
+
+          <circle class="hero-sun-glow" cx="106" cy="54" r="48" fill="url(#introSunGlow)"/>
+          <g class="hero-sun-orb" filter="url(#introDrop)">
+            <circle cx="106" cy="54" r="28" fill="url(#introSun)"/>
+            <ellipse cx="97" cy="43" rx="9" ry="5" transform="rotate(-25 97 43)" fill="#FFFFFF" opacity="0.48"/>
+          </g>
+
+          <g class="hero-cloud-back" filter="url(#introDrop)">
+            <path d="M40 104h74a15 15 0 0 0 2.2-29.8A20 20 0 0 0 77 67.5a16.5 16.5 0 0 0-37 36.5Z" fill="url(#introCloudBack)"/>
+          </g>
+
+          <g class="hero-cloud-front" filter="url(#introDrop)">
+            <path d="M68 120h88a18 18 0 0 0 2.6-35.8A24 24 0 0 0 112 75.5a19.5 19.5 0 0 0-44 44.5Z" fill="url(#introCloudFront)" stroke="#76BDEB" stroke-opacity="0.45" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 3. Main Heading -->
+      <h1 class="welcome-heading">Weather, Made Smarter.</h1>
+
+      <!-- 4. Description -->
+      <p class="welcome-description">
+        Live global forecasts, hourly trends, and 7-day outlooks crafted in a calm Soft Sky &amp; Lavender experience.
+      </p>
+
+      <!-- 5. Visit Website CTA -->
+      <button type="button" id="visitWebsiteBtn" class="welcome-cta-btn">
+        <span>Visit Website</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell">
   <!-- Accessibility Skip Link -->
   <a class="skip-link" href="#mainContent">Skip to main content</a>
 
@@ -597,7 +683,8 @@
       <p class="footer-note">Live weather data provided by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a>.</p>
     </div>
   </footer>
+  </div>
 
-  <script src="js/script.js?v=5"></script>
+  <script src="js/script.js?v=6"></script>
 </body>
 </html>

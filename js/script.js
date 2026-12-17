@@ -27,7 +27,8 @@
     UNIT: "weatherwise_unit",
     FAVORITES: "weatherwise_favorites",
     RECENT: "weatherwise_recent",
-    API_KEY: "weatherwise_api_key"
+    API_KEY: "weatherwise_api_key",
+    WELCOME_SESSION: "weatherwise_welcomed"
   };
 
   const MAX_RECENT_CITIES = 6;
@@ -52,6 +53,9 @@
   const el = {
     html: document.documentElement,
     body: document.body,
+    introWelcome: document.getElementById("introWelcome"),
+    appShell: document.getElementById("appShell"),
+    visitWebsiteBtn: document.getElementById("visitWebsiteBtn"),
     themeToggle: document.getElementById("themeToggle"),
     themeLabel: document.querySelector(".theme-label"),
     navToggle: document.getElementById("navToggle"),
@@ -139,6 +143,7 @@
      ======================================================================== */
   function init() {
     applyTheme(state.theme);
+    initIntroWelcome();
     applyUnitButtons();
     updateOnlineStatus();
     renderSavedLists();
@@ -160,6 +165,64 @@
       });
     } else {
       showViewState("welcome");
+    }
+  }
+
+  function initIntroWelcome() {
+    if (!el.introWelcome || !el.appShell || !el.visitWebsiteBtn) return;
+
+    if (isWelcomeSeen()) {
+      el.introWelcome.classList.add("hidden");
+      el.appShell.classList.remove("intro-hidden");
+      el.body.classList.remove("intro-open");
+      return;
+    }
+
+    el.body.classList.add("intro-open");
+    el.appShell.classList.add("intro-hidden");
+    el.introWelcome.classList.remove("hidden");
+
+    el.visitWebsiteBtn.addEventListener("click", dismissIntroWelcome, { once: true });
+  }
+
+  function dismissIntroWelcome() {
+    markWelcomeSeen();
+    el.visitWebsiteBtn.classList.add("is-clicked");
+
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const revealDelay = prefersReducedMotion ? 10 : 120;
+    const hideDelay = prefersReducedMotion ? 20 : 460;
+
+    setTimeout(() => {
+      el.introWelcome.classList.add("is-exiting");
+      el.body.classList.remove("intro-open");
+      el.appShell.classList.remove("intro-hidden");
+      el.appShell.classList.add("is-entering");
+
+      setTimeout(() => {
+        el.introWelcome.classList.add("hidden");
+        el.introWelcome.classList.remove("is-exiting");
+        el.visitWebsiteBtn.classList.remove("is-clicked");
+      }, hideDelay);
+    }, revealDelay);
+  }
+
+  function isWelcomeSeen() {
+    try {
+      return sessionStorage.getItem(STORAGE_KEYS.WELCOME_SESSION) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function markWelcomeSeen() {
+    try {
+      sessionStorage.setItem(STORAGE_KEYS.WELCOME_SESSION, "1");
+    } catch {
+      // Ignore storage restriction errors gracefully
     }
   }
 

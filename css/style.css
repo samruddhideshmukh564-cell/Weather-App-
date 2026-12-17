@@ -1830,8 +1830,407 @@ html[data-theme="dark"] .about-card-peach {
 }
 
 /* ==========================================================================
+   First-Time Animated Welcome Experience & App Shell
+   ========================================================================== */
+body.intro-open {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  flex: 1;
+}
+
+.app-shell.intro-hidden {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+.app-shell.is-entering {
+  animation: appShellEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: linear-gradient(125deg, #DCEBFA 0%, #E9E3FA 45%, #FFDDBD 82%, #DCEBFA 100%);
+  background-size: 240% 240%;
+  animation: welcomeGradientDrift 14s ease infinite;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] .intro-welcome {
+  background: linear-gradient(125deg, #17243B 0%, #292943 50%, #203457 85%, #17243B 100%);
+  background-size: 240% 240%;
+}
+
+.intro-welcome.is-exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.welcome-bg-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.welcome-bg-cloud {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.55);
+  filter: blur(0.5px);
+}
+
+html[data-theme="dark"] .welcome-bg-cloud {
+  color: rgba(140, 203, 250, 0.09);
+}
+
+.welcome-bg-cloud-1 {
+  top: 10%;
+  left: -12%;
+  width: clamp(140px, 22vw, 240px);
+  animation: cloudDriftSlow 34s linear infinite;
+}
+
+.welcome-bg-cloud-2 {
+  top: 26%;
+  right: -14%;
+  width: clamp(120px, 18vw, 200px);
+  opacity: 0.75;
+  animation: cloudDriftReverse 42s linear infinite;
+}
+
+.welcome-bg-cloud-3 {
+  bottom: 10%;
+  left: 10%;
+  width: clamp(160px, 25vw, 260px);
+  opacity: 0.6;
+  animation: cloudDriftSlow 48s linear infinite;
+}
+
+.welcome-float-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 221, 189, 0.65) 0%, rgba(118, 189, 235, 0.15) 70%, transparent 100%);
+  animation: orbFloat 8s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .welcome-float-dot {
+  background: radial-gradient(circle, rgba(140, 203, 250, 0.28) 0%, rgba(41, 41, 67, 0.1) 70%, transparent 100%);
+}
+
+.welcome-float-dot-1 {
+  top: 18%;
+  right: 22%;
+  width: 68px;
+  height: 68px;
+}
+
+.welcome-float-dot-2 {
+  bottom: 22%;
+  left: 16%;
+  width: 92px;
+  height: 92px;
+  animation-delay: 1.8s;
+}
+
+.welcome-float-dot-3 {
+  top: 56%;
+  right: 14%;
+  width: 54px;
+  height: 54px;
+  animation-delay: 3.4s;
+}
+
+.welcome-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 540px;
+  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 24px 60px rgba(38, 54, 83, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+html[data-theme="dark"] .welcome-stage {
+  background: rgba(23, 36, 59, 0.78);
+  border-color: rgba(140, 203, 250, 0.24);
+  box-shadow: 0 24px 60px rgba(5, 8, 18, 0.55);
+}
+
+/* 1. Logo: Fade + Slight Zoom */
+.welcome-logo-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  animation: welcomeLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.welcome-logo-img {
+  width: 44px;
+  height: 44px;
+}
+
+.welcome-logo-text {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* 2. 3D Sun & Cloud Illustration */
+.welcome-illustration-box {
+  width: clamp(160px, 34vw, 205px);
+  animation: welcomeIllustrationIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.welcome-hero-svg {
+  width: 100%;
+  height: auto;
+  animation: floatIcon 4.4s ease-in-out infinite;
+}
+
+.hero-sun-glow {
+  transform-origin: 106px 54px;
+  animation: sunPulse 3.6s ease-in-out infinite;
+}
+
+.hero-cloud-back {
+  animation: cloudSwayLeft 6s ease-in-out infinite;
+}
+
+.hero-cloud-front {
+  animation: cloudSwayRight 5.2s ease-in-out infinite;
+}
+
+/* 3. Main Heading: Smooth Slide-Up */
+.welcome-heading {
+  margin: 0;
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  animation: welcomeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+/* 4. Description: Gradual Fade-In */
+.welcome-description {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(0.95rem, 2.2vw, 1.06rem);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  animation: welcomeFadeIn 0.65s ease 0.68s both;
+}
+
+/* 5. Visit Website Button: Scale-Up + Glowing Hover + Click Feedback */
+.welcome-cta-btn {
+  margin-top: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 52px;
+  padding: 0.8rem 1.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--accent-primary) 0%, #98CEF2 55%, var(--accent-peach) 100%);
+  color: var(--accent-on-primary);
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: 0 10px 26px rgba(118, 189, 235, 0.36);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+  animation: welcomeButtonIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.88s backwards;
+}
+
+.welcome-cta-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .welcome-cta-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 14px 34px rgba(118, 189, 235, 0.55), 0 0 24px rgba(255, 221, 189, 0.58);
+    filter: brightness(1.03);
+  }
+
+  .welcome-cta-btn:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.welcome-cta-btn:active,
+.welcome-cta-btn.is-clicked {
+  transform: scale(0.95);
+  box-shadow: 0 6px 14px rgba(118, 189, 235, 0.3);
+  transition-duration: 0.12s;
+}
+
+/* ==========================================================================
    Animations
    ========================================================================== */
+@keyframes welcomeGradientDrift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translateX(-15vw);
+  }
+  100% {
+    transform: translateX(125vw);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translateX(15vw);
+  }
+  100% {
+    transform: translateX(-125vw);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-14px) scale(1.06);
+  }
+}
+
+@keyframes sunPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes cloudSwayLeft {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes cloudSwayRight {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes welcomeLogoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes welcomeIllustrationIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes welcomeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcomeFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes welcomeButtonIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes appShellEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
