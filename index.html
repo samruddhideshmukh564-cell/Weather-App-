@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WeatherWise – Smart Weather Forecast. Real-time global weather dashboard, 5-day forecast, geolocation, and smart weather insights powered by OpenWeatherMap." />
+  <meta name="description" content="WeatherWise – Smart Weather Forecast. Real-time global weather dashboard, hourly outlook, 7-day forecast, geolocation, and smart weather insights." />
   <title>WeatherWise – Smart Weather Forecast</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body class="weather-bg-default">
   <!-- Accessibility Skip Link -->
@@ -205,21 +205,20 @@
     <!-- Loading State -->
     <section id="loadingState" class="container state-section hidden" aria-live="polite" aria-busy="true">
       <div class="card state-card">
-        <div class="spinner" aria-hidden="true"></div>
+        <div class="loading-illustration-wrap" aria-hidden="true">
+          <img src="assets/images/sunny.svg" alt="" class="state-illustration floating-soft" width="56" height="56" />
+          <div class="spinner"></div>
+        </div>
         <p class="state-title">Fetching Live Weather...</p>
-        <p class="state-desc">Connecting to OpenWeatherMap for current conditions and 5-day forecast.</p>
+        <p class="state-desc">Connecting for real-time conditions, hourly outlook, and 7-day forecast.</p>
       </div>
     </section>
 
     <!-- Error State -->
     <section id="errorState" class="container state-section hidden" role="alert" aria-live="assertive">
       <div class="card state-card error-card">
-        <div class="error-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
+        <div class="error-illustration-wrap" aria-hidden="true">
+          <img src="assets/images/stormy.svg" alt="" class="state-illustration" width="54" height="54" />
         </div>
         <h2 id="errorTitle" class="state-title">Unable to Fetch Weather</h2>
         <p id="errorMessage" class="state-desc">Please check the city name and try again.</p>
@@ -232,9 +231,11 @@
     <!-- Initial Welcome Prompt (Shown before first search if no cached city) -->
     <section id="welcomeState" class="container state-section hidden">
       <div class="card state-card welcome-card">
-        <img src="assets/images/partly-cloudy.svg" alt="WeatherWise forecast illustration" class="welcome-img" width="76" height="76" />
+        <div class="welcome-orb" aria-hidden="true">
+          <img src="assets/images/partly-cloudy.svg" alt="WeatherWise forecast illustration" class="welcome-img" width="76" height="76" />
+        </div>
         <h2 class="state-title">Ready to Check the Skies?</h2>
-        <p class="state-desc">Enter any city above or tap <strong>My Location</strong> to load live weather and your 5-day forecast.</p>
+        <p class="state-desc">Enter any city above or tap <strong>My Location</strong> to load live weather, hourly trends, and your 7-day forecast.</p>
       </div>
     </section>
 
@@ -281,7 +282,9 @@
               </div>
 
               <div class="weather-visual">
-                <img id="currentIcon" src="assets/images/sunny.svg" alt="Current weather condition icon" class="current-weather-icon" width="112" height="112" />
+                <div class="weather-visual-orb">
+                  <img id="currentIcon" src="assets/images/sunny.svg" alt="Current weather condition icon" class="current-weather-icon" width="116" height="116" />
+                </div>
               </div>
             </div>
 
@@ -399,6 +402,41 @@
       </div>
     </section>
 
+    <!-- Hourly Forecast Section -->
+    <section id="hourlyForecast" class="hourly-section" aria-live="polite">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Hourly Forecast</h2>
+            <p class="section-subtitle">Next 24 hours of live temperature changes, weather conditions, and rain probability.</p>
+          </div>
+        </div>
+
+        <div id="hourlyPlaceholder" class="card forecast-empty empty-with-icon">
+          <img src="assets/images/clear-night.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
+          <p>Search for a city or use your current location to view the hourly forecast.</p>
+        </div>
+
+        <div id="hourlyLoading" class="card state-card seven-day-state hidden" aria-busy="true">
+          <div class="loading-illustration-wrap" aria-hidden="true">
+            <img src="assets/images/partly-cloudy.svg" alt="" class="state-illustration floating-soft" width="46" height="46" />
+            <div class="spinner"></div>
+          </div>
+          <p class="state-title">Loading Hourly Forecast...</p>
+        </div>
+
+        <div id="hourlyError" class="card state-card error-card seven-day-state hidden" role="alert">
+          <img src="assets/images/rainy.svg" alt="" class="state-illustration" width="44" height="44" />
+          <h3 class="state-title">Hourly Forecast Unavailable</h3>
+          <p id="hourlyErrorMsg" class="state-desc">Unable to load hourly forecast data right now.</p>
+        </div>
+
+        <div id="hourlyContent" class="hourly-scroll-wrap hidden">
+          <div id="hourlyGrid" class="hourly-grid" role="list" aria-label="Hourly Forecast Cards"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7-Day Weather Forecast Section -->
     <section id="sevenDayForecast" class="seven-day-section" aria-live="polite">
       <div class="container">
@@ -410,12 +448,16 @@
           <span id="sevenDayRangeBadge" class="seven-day-range-badge hidden"></span>
         </div>
 
-        <div id="sevenDayPlaceholder" class="card forecast-empty">
+        <div id="sevenDayPlaceholder" class="card forecast-empty empty-with-icon">
+          <img src="assets/images/sunny.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
           <p>Search for a city or use your current location to view the 7-day forecast.</p>
         </div>
 
         <div id="sevenDayLoading" class="card state-card seven-day-state hidden" aria-busy="true">
-          <div class="spinner" aria-hidden="true"></div>
+          <div class="loading-illustration-wrap" aria-hidden="true">
+            <img src="assets/images/cloudy.svg" alt="" class="state-illustration floating-soft" width="48" height="48" />
+            <div class="spinner"></div>
+          </div>
           <p class="state-title">Loading 7-Day Forecast...</p>
           <p class="state-desc">Fetching daily highs, lows, and precipitation probabilities.</p>
         </div>
@@ -548,6 +590,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=4"></script>
+  <script src="js/script.js?v=5"></script>
 </body>
 </html>

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Rainy">
   <defs>
-    <linearGradient id="rainCloud" x1="14" y1="14" x2="52" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E2E8F0"/>
-      <stop offset="100%" stop-color="#64748B"/>
+    <linearGradient id="rainCloudPastel" x1="14" y1="12" x2="52" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
     </linearGradient>
   </defs>
-  <path d="M18 40h28a9.5 9.5 0 0 0 1.5-18.9A13 13 0 0 0 22.6 16.5 11 11 0 0 0 18 40Z" fill="url(#rainCloud)"/>
-  <g stroke="#3B82F6" stroke-width="3" stroke-linecap="round">
-    <line x1="22" y1="46" x2="19" y2="55"/>
-    <line x1="32" y1="46" x2="29" y2="55"/>
-    <line x1="42" y1="46" x2="39" y2="55"/>
+  <path d="M18 39h28a9.5 9.5 0 0 0 1.5-18.9A13 13 0 0 0 22.6 15.5 11 11 0 0 0 18 39Z" fill="url(#rainCloudPastel)" stroke="#76BDEB" stroke-width="1.4"/>
+  <g fill="#76BDEB">
+    <path d="M22 44c0 0-3.5 4.8-3.5 7.2a3.5 3.5 0 0 0 7 0C25.5 48.8 22 44 22 44Z"/>
+    <path d="M33 46c0 0-3.5 4.8-3.5 7.2a3.5 3.5 0 0 0 7 0C36.5 50.8 33 46 33 46Z"/>
+    <path d="M44 44c0 0-3.5 4.8-3.5 7.2a3.5 3.5 0 0 0 7 0C47.5 48.8 44 44 44 44Z"/>
   </g>
 </svg>

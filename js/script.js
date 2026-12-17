@@ -40,6 +40,7 @@
     favorites: loadStoredList(STORAGE_KEYS.FAVORITES),
     recent: loadStoredList(STORAGE_KEYS.RECENT),
     currentWeather: null,
+    hourlyForecast: [],
     sevenDayForecast: [],
     selectedSevenDayIndex: 0,
     resolvedLocation: null,
@@ -103,6 +104,13 @@
     visibility: document.getElementById("visibility"),
     sunrise: document.getElementById("sunrise"),
     sunset: document.getElementById("sunset"),
+
+    hourlyPlaceholder: document.getElementById("hourlyPlaceholder"),
+    hourlyLoading: document.getElementById("hourlyLoading"),
+    hourlyError: document.getElementById("hourlyError"),
+    hourlyErrorMsg: document.getElementById("hourlyErrorMsg"),
+    hourlyContent: document.getElementById("hourlyContent"),
+    hourlyGrid: document.getElementById("hourlyGrid"),
 
     sevenDayRangeBadge: document.getElementById("sevenDayRangeBadge"),
     sevenDayPlaceholder: document.getElementById("sevenDayPlaceholder"),
@@ -399,15 +407,16 @@
   async function loadWeatherForCoordinates(lat, lon, locationMeta, apiKey) {
     const currentUrl = `${API_ENDPOINTS.CURRENT}?lat=${lat}&lon=${lon}&units=metric&appid=${encodeURIComponent(apiKey)}`;
 
+    setHourlyView("loading");
     setSevenDayView("loading");
 
-    const sevenDayPromise = fetchSevenDayData(lat, lon)
-      .then((days) => ({ ok: true, days }))
+    const forecastPromise = fetchSevenDayData(lat, lon)
+      .then((result) => ({ ok: true, days: result.days, hours: result.hours }))
       .catch((err) => ({ ok: false, err }));
 
-    const [currentData, sevenDayResult] = await Promise.all([
+    const [currentData, forecastResult] = await Promise.all([
       fetchJson(currentUrl),
-      sevenDayPromise
+      forecastPromise
     ]);
 
     const resolvedName = (locationMeta && locationMeta.name) || currentData.name || "Unknown City";
@@ -426,13 +435,21 @@
     renderWeatherDashboard();
     showViewState("dashboard");
 
-    if (sevenDayResult.ok && sevenDayResult.days.length > 0) {
-      state.sevenDayForecast = sevenDayResult.days;
+    if (forecastResult.ok && forecastResult.hours.length > 0) {
+      state.hourlyForecast = forecastResult.hours;
+      renderHourlyForecast();
+    } else {
+      state.hourlyForecast = [];
+      showHourlyError(forecastResult.err);
+    }
+
+    if (forecastResult.ok && forecastResult.days.length > 0) {
+      state.sevenDayForecast = forecastResult.days;
       state.selectedSevenDayIndex = 0;
       renderSevenDayForecast();
     } else {
       state.sevenDayForecast = [];
-      showSevenDayError(sevenDayResult.err);
+      showSevenDayError(forecastResult.err);
     }
   }
 
@@ -440,6 +457,8 @@
     const params = new URLSearchParams({
       latitude: String(lat),
       longitude: String(lon),
+      current: "temperature_2m,weather_code",
+      hourly: "temperature_2m,weather_code,precipitation_probability,is_day",
       daily: [
         "weather_code",
         "temperature_2m_max",
@@ -458,22 +477,28 @@
     });
 
     const data = await fetchJson(`${API_ENDPOINTS.SEVEN_DAY}?${params.toString()}`);
-    const parsed = buildSevenDayForecast(data);
-    if (!parsed.length) {
+    const days = buildSevenDayForecast(data);
+    const hours = buildHourlyForecast(data);
+    if (!days.length) {
       throw new Error("SEVEN_DAY_EMPTY");
     }
-    return parsed;
+    return { days, hours };
   }
 
   async function fetchSevenDayForecast(lat, lon) {
+    setHourlyView("loading");
     setSevenDayView("loading");
     try {
-      const days = await fetchSevenDayData(lat, lon);
+      const { days, hours } = await fetchSevenDayData(lat, lon);
+      state.hourlyForecast = hours;
       state.sevenDayForecast = days;
       state.selectedSevenDayIndex = 0;
+      renderHourlyForecast();
       renderSevenDayForecast();
     } catch (err) {
+      state.hourlyForecast = [];
       state.sevenDayForecast = [];
+      showHourlyError(err);
       showSevenDayError(err);
     }
   }
@@ -663,6 +688,126 @@
     el.sunset.textContent = data.sys && data.sys.sunset ? formatCityTimeOnly(data.sys.sunset, tz) : "N/A";
 
     updateFavoriteButtonUI();
+  }
+
+  /* ========================================================================
+     Hourly Forecast (Next 24 Hours via Open-Meteo)
+     ======================================================================== */
+  function buildHourlyForecast(apiData) {
+    if (!apiData || !apiData.hourly || !Array.isArray(apiData.hourly.time)) {
+      return [];
+    }
+
+    const hourly = apiData.hourly;
+    const currentPrefix = apiData.current && apiData.current.time
+      ? apiData.current.time.slice(0, 13)
+      : "";
+
+    let startIndex = currentPrefix
+      ? hourly.time.findIndex((t) => t.startsWith(currentPrefix))
+      : 0;
+    if (startIndex < 0) startIndex = 0;
+
+    const endIndex = Math.min(startIndex + 24, hourly.time.length);
+    const items = [];
+
+    for (let i = startIndex; i < endIndex; i++) {
+      const isoTime = hourly.time[i];
+      const temp = Number(hourly.temperature_2m && hourly.temperature_2m[i]);
+      if (Number.isNaN(temp)) continue;
+
+      const hourPart = isoTime.includes("T") ? parseInt(isoTime.split("T")[1].split(":")[0], 10) : 12;
+      const isNight = hourly.is_day && typeof hourly.is_day[i] === "number"
+        ? hourly.is_day[i] === 0
+        : (hourPart >= 19 || hourPart < 6);
+      const code = hourly.weather_code ? hourly.weather_code[i] : 0;
+      const mapped = mapWmoWeatherCode(code, isNight);
+
+      items.push({
+        isNow: items.length === 0,
+        timeLabel: items.length === 0 ? "Now" : formatIsoHourLabel(isoTime),
+        temp,
+        rainChance: typeof (hourly.precipitation_probability && hourly.precipitation_probability[i]) === "number"
+          ? hourly.precipitation_probability[i]
+          : 0,
+        conditionLabel: mapped.label,
+        iconSrc: mapped.src
+      });
+    }
+
+    return items;
+  }
+
+  function renderHourlyForecast() {
+    const items = state.hourlyForecast;
+    if (!items || !items.length) {
+      setHourlyView("placeholder");
+      return;
+    }
+
+    el.hourlyGrid.innerHTML = "";
+
+    items.forEach((slot, index) => {
+      const card = document.createElement("article");
+      card.className = slot.isNow ? "card hourly-card is-now" : "card hourly-card";
+      card.setAttribute("role", "listitem");
+      card.style.animationDelay = `${Math.min(index, 10) * 35}ms`;
+
+      const timeEl = document.createElement("span");
+      timeEl.className = "hourly-time";
+      timeEl.textContent = slot.timeLabel;
+
+      const iconEl = document.createElement("img");
+      iconEl.className = "hourly-icon";
+      iconEl.src = slot.iconSrc;
+      iconEl.alt = slot.conditionLabel;
+      iconEl.width = 42;
+      iconEl.height = 42;
+
+      const tempEl = document.createElement("span");
+      tempEl.className = "hourly-temp";
+      tempEl.textContent = formatTemp(slot.temp);
+
+      const rainEl = document.createElement("span");
+      rainEl.className = "hourly-rain";
+      rainEl.setAttribute("aria-label", `Rain probability ${slot.rainChance}%`);
+      rainEl.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+        </svg>
+        <span>${slot.rainChance}%</span>
+      `;
+
+      card.append(timeEl, iconEl, tempEl, rainEl);
+      el.hourlyGrid.appendChild(card);
+    });
+
+    setHourlyView("content");
+  }
+
+  function setHourlyView(view) {
+    el.hourlyPlaceholder.classList.toggle("hidden", view !== "placeholder");
+    el.hourlyLoading.classList.toggle("hidden", view !== "loading");
+    el.hourlyError.classList.toggle("hidden", view !== "error");
+    el.hourlyContent.classList.toggle("hidden", view !== "content");
+  }
+
+  function showHourlyError(err) {
+    if (err && err.message === "OFFLINE") {
+      el.hourlyErrorMsg.textContent = "You appear to be offline. Reconnect to load the hourly forecast.";
+    } else {
+      el.hourlyErrorMsg.textContent = "Unable to load hourly forecast data right now.";
+    }
+    setHourlyView("error");
+  }
+
+  function formatIsoHourLabel(isoDateTime) {
+    if (!isoDateTime || !isoDateTime.includes("T")) return "--";
+    const hour24 = parseInt(isoDateTime.split("T")[1].split(":")[0], 10);
+    if (Number.isNaN(hour24)) return "--";
+    const suffix = hour24 >= 12 ? "PM" : "AM";
+    const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+    return `${hour12} ${suffix}`;
   }
 
   /* ========================================================================
@@ -908,9 +1053,17 @@
     setSevenDayView("error");
   }
 
-  function mapWmoWeatherCode(code) {
-    if (code === 0) return { label: "Sunny", src: "assets/images/sunny.svg" };
-    if (code === 1 || code === 2) return { label: "Partly Cloudy", src: "assets/images/partly-cloudy.svg" };
+  function mapWmoWeatherCode(code, isNight = false) {
+    if (code === 0) {
+      return isNight
+        ? { label: "Clear Night", src: "assets/images/clear-night.svg" }
+        : { label: "Sunny", src: "assets/images/sunny.svg" };
+    }
+    if (code === 1 || code === 2) {
+      return isNight
+        ? { label: "Partly Cloudy", src: "assets/images/clear-night.svg" }
+        : { label: "Partly Cloudy", src: "assets/images/partly-cloudy.svg" };
+    }
     if (code === 3) return { label: "Cloudy", src: "assets/images/cloudy.svg" };
     if (code === 45 || code === 48) return { label: "Misty", src: "assets/images/mist.svg" };
     if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
@@ -1062,6 +1215,9 @@
     if (state.currentWeather) {
       renderWeatherDashboard();
     }
+    if (state.hourlyForecast.length > 0) {
+      renderHourlyForecast();
+    }
     if (state.sevenDayForecast.length > 0) {
       renderSevenDayForecast();
     }
@@ -1082,6 +1238,7 @@
     el.weatherDashboard.classList.toggle("hidden", view !== "dashboard");
 
     if (view !== "dashboard") {
+      setHourlyView(view === "loading" ? "loading" : "placeholder");
       setSevenDayView(view === "loading" ? "loading" : "placeholder");
     }
   }
