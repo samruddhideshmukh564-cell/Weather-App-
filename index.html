@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 </head>
 <body class="weather-bg-default">
   <!-- Accessibility Skip Link -->
@@ -64,7 +64,7 @@
       <nav id="navMenu" class="nav-menu" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a href="#home" class="nav-link active">Home</a></li>
-          <li><a href="#forecast" class="nav-link">Forecast</a></li>
+          <li><a href="#sevenDayForecast" class="nav-link">Forecast</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
         </ul>
       </nav>
@@ -489,24 +489,6 @@
       </div>
     </section>
 
-    <!-- 5-Day Weather Forecast Section -->
-    <section id="forecast" class="forecast-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">5-Day Weather Forecast</h2>
-            <p class="section-subtitle">Daily high and low outlook aggregated from live 3-hour meteorological intervals.</p>
-          </div>
-        </div>
-
-        <div id="forecastPlaceholder" class="card forecast-empty">
-          <p>Search for a city or use your current location to view the 5-day forecast.</p>
-        </div>
-
-        <div id="forecastGrid" class="forecast-grid hidden" aria-label="5-Day Forecast Cards"></div>
-      </div>
-    </section>
-
     <!-- About Section -->
     <section id="about" class="about-section">
       <div class="container">
@@ -527,7 +509,7 @@
               </svg>
             </div>
             <h3>Live Global Data</h3>
-            <p>Powered by OpenWeatherMap Geocoding, Current Weather, and 5-Day / 3-Hour Forecast APIs for accurate real-time metrics worldwide.</p>
+            <p>Powered by OpenWeatherMap Geocoding &amp; Current Weather APIs and Open-Meteo 7-Day Forecast data for accurate real-time metrics worldwide.</p>
           </article>
 
           <article class="card about-card">
@@ -566,6 +548,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=3"></script>
+  <script src="js/script.js?v=4"></script>
 </body>
 </html>

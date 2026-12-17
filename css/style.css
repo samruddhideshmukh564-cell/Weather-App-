@@ -1380,9 +1380,8 @@ html[data-theme="dark"] .seven-day-card.is-today {
 }
 
 /* ==========================================================================
-   5-Day Forecast Section
+   Shared Section & About Styles
    ========================================================================== */
-.forecast-section,
 .about-section {
   padding-block: 1.75rem;
 }
@@ -1412,81 +1411,6 @@ html[data-theme="dark"] .seven-day-card.is-today {
 
 .forecast-empty p {
   margin: 0;
-}
-
-.forecast-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.875rem;
-}
-
-.forecast-card {
-  padding: 1.15rem 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  animation: fadeSlideUp 0.35s ease both;
-}
-
-.forecast-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-lg);
-}
-
-.forecast-day-block {
-  min-width: 0;
-}
-
-.forecast-day {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 800;
-}
-
-.forecast-date {
-  margin: 0.15rem 0 0;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.forecast-icon-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.forecast-icon {
-  width: 52px;
-  height: 52px;
-}
-
-.forecast-cond {
-  margin: 0;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-transform: capitalize;
-  text-align: center;
-}
-
-.forecast-temps {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  font-weight: 700;
-}
-
-.forecast-max {
-  font-size: 1.12rem;
-  color: var(--text-primary);
-}
-
-.forecast-min {
-  font-size: 0.92rem;
-  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -1652,10 +1576,6 @@ html[data-theme="dark"] .seven-day-card.is-today {
     align-items: flex-start;
   }
 
-  .forecast-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .seven-day-scroll-wrap {
     overflow-x: visible;
     padding: 0;
@@ -1673,12 +1593,6 @@ html[data-theme="dark"] .seven-day-card.is-today {
 
   .seven-day-detail-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .forecast-card {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.25rem 1rem;
   }
 }
 
@@ -1713,10 +1627,6 @@ html[data-theme="dark"] .seven-day-card.is-today {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .forecast-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .about-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1735,10 +1645,6 @@ html[data-theme="dark"] .seven-day-card.is-today {
 
   .metrics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .forecast-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .seven-day-grid {

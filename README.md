@@ -51,7 +51,7 @@
 | :--- | :--- |
 | **🌍 Global City Search** | Search any city worldwide using Enter or the Search button, powered by the OpenWeatherMap Geocoding API. |
 | **🌡️ Current Weather Highlight** | Large hero temperature display with condition badge, weather icon, feels-like, min/max, humidity, wind speed, pressure, visibility, and city-local sunrise/sunset times. |
-| **📅 5-Day Forecast** | Daily high/low temperatures and representative daytime weather conditions aggregated from 3-hour forecast intervals. |
+| **📅 7-Day Interactive Forecast** | Next 7 days with Today highlighted, rain probability percentage, visual weekly temperature bar, and clickable day-detail view (feels-like, wind, UV index, sunrise/sunset). |
 | **📍 Smart Location Lookup** | One-click browser GPS detection with automatic IP-based geolocation fallback (`ipwho.is` / `get.geojs.io`) if GPS times out on desktop/laptop devices. |
 | **🔄 Instant Unit Toggle** | Switch seamlessly between **Celsius (`°C` / `km/h`)** and **Fahrenheit (`°F` / `mph`)** with zero extra API calls. |
 | **🎨 Light, Dark & Weather Themes** | Light/Dark mode toggle paired with dynamic sky gradients that adapt to sunny, clear-night, cloudy, rainy, snowy, stormy, and misty conditions. |
@@ -67,7 +67,7 @@
 - **Weather APIs**:
   - OpenWeatherMap **Geocoding API** (`/geo/1.0/direct` & `/geo/1.0/reverse`)
   - OpenWeatherMap **Current Weather API** (`/data/2.5/weather`)
-  - OpenWeatherMap **5 Day / 3 Hour Forecast API** (`/data/2.5/forecast`)
+  - Open-Meteo **7-Day Daily Forecast API** (`https://api.open-meteo.com/v1/forecast`)
 - **Geolocation Fallback**: `ipwho.is` and `get.geojs.io` (used only when browser geolocation times out or is unavailable).
 
 ---

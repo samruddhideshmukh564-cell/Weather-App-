@@ -19,7 +19,6 @@
     GEO_DIRECT: "https://api.openweathermap.org/geo/1.0/direct",
     GEO_REVERSE: "https://api.openweathermap.org/geo/1.0/reverse",
     CURRENT: "https://api.openweathermap.org/data/2.5/weather",
-    FORECAST: "https://api.openweathermap.org/data/2.5/forecast",
     SEVEN_DAY: "https://api.open-meteo.com/v1/forecast"
   };
 
@@ -41,7 +40,6 @@
     favorites: loadStoredList(STORAGE_KEYS.FAVORITES),
     recent: loadStoredList(STORAGE_KEYS.RECENT),
     currentWeather: null,
-    forecastDays: [],
     sevenDayForecast: [],
     selectedSevenDayIndex: 0,
     resolvedLocation: null,
@@ -105,9 +103,6 @@
     visibility: document.getElementById("visibility"),
     sunrise: document.getElementById("sunrise"),
     sunset: document.getElementById("sunset"),
-
-    forecastPlaceholder: document.getElementById("forecastPlaceholder"),
-    forecastGrid: document.getElementById("forecastGrid"),
 
     sevenDayRangeBadge: document.getElementById("sevenDayRangeBadge"),
     sevenDayPlaceholder: document.getElementById("sevenDayPlaceholder"),
@@ -403,7 +398,6 @@
 
   async function loadWeatherForCoordinates(lat, lon, locationMeta, apiKey) {
     const currentUrl = `${API_ENDPOINTS.CURRENT}?lat=${lat}&lon=${lon}&units=metric&appid=${encodeURIComponent(apiKey)}`;
-    const forecastUrl = `${API_ENDPOINTS.FORECAST}?lat=${lat}&lon=${lon}&units=metric&appid=${encodeURIComponent(apiKey)}`;
 
     setSevenDayView("loading");
 
@@ -411,9 +405,8 @@
       .then((days) => ({ ok: true, days }))
       .catch((err) => ({ ok: false, err }));
 
-    const [currentData, forecastData, sevenDayResult] = await Promise.all([
+    const [currentData, sevenDayResult] = await Promise.all([
       fetchJson(currentUrl),
-      fetchJson(forecastUrl),
       sevenDayPromise
     ]);
 
@@ -421,7 +414,6 @@
     const resolvedCountry = (locationMeta && locationMeta.country) || (currentData.sys && currentData.sys.country) || "";
 
     state.currentWeather = currentData;
-    state.forecastDays = buildFiveDayForecast(forecastData);
     state.resolvedLocation = {
       name: resolvedName,
       country: resolvedCountry,
@@ -432,7 +424,6 @@
     el.apiKeyNotice.classList.add("hidden");
     addToRecentCities(state.resolvedLocation);
     renderWeatherDashboard();
-    renderForecast();
     showViewState("dashboard");
 
     if (sevenDayResult.ok && sevenDayResult.days.length > 0) {
@@ -622,70 +613,7 @@
   }
 
   /* ========================================================================
-     5-Day Forecast Aggregation (from 3-Hour OpenWeatherMap Data)
-     ======================================================================== */
-  function buildFiveDayForecast(forecastData) {
-    if (!forecastData || !Array.isArray(forecastData.list)) {
-      return [];
-    }
-
-    const timezoneOffset = (forecastData.city && forecastData.city.timezone) || 0;
-    const todayKey = getCityDateKey(Math.floor(Date.now() / 1000), timezoneOffset);
-    const grouped = new Map();
-
-    forecastData.list.forEach((slot) => {
-      const dateKey = getCityDateKey(slot.dt, timezoneOffset);
-      if (!grouped.has(dateKey)) {
-        grouped.set(dateKey, []);
-      }
-      grouped.get(dateKey).push(slot);
-    });
-
-    const futureKeys = Array.from(grouped.keys()).filter((key) => key !== todayKey);
-    const selectedKeys = futureKeys.length >= 5
-      ? futureKeys.slice(0, 5)
-      : Array.from(grouped.keys()).slice(0, 5);
-
-    return selectedKeys.map((dateKey) => {
-      const slots = grouped.get(dateKey);
-      let tempMin = Infinity;
-      let tempMax = -Infinity;
-
-      slots.forEach((slot) => {
-        if (slot.main.temp_min < tempMin) tempMin = slot.main.temp_min;
-        if (slot.main.temp_max > tempMax) tempMax = slot.main.temp_max;
-      });
-
-      // Pick the slot closest to 12:00 PM local time for representative daytime weather
-      let repSlot = slots[0];
-      let closestNoonDiff = Infinity;
-      slots.forEach((slot) => {
-        const localHour = getCityLocalHour(slot.dt, timezoneOffset);
-        const diff = Math.abs(localHour - 12);
-        if (diff < closestNoonDiff) {
-          closestNoonDiff = diff;
-          repSlot = slot;
-        }
-      });
-
-      const weatherObj = (repSlot.weather && repSlot.weather[0]) || { id: 800, main: "Clear", description: "clear sky", icon: "01d" };
-
-      return {
-        dateKey,
-        dt: repSlot.dt,
-        timezoneOffset,
-        tempMin,
-        tempMax,
-        conditionId: weatherObj.id,
-        conditionMain: weatherObj.main,
-        description: weatherObj.description,
-        iconCode: weatherObj.icon.replace("n", "d")
-      };
-    });
-  }
-
-  /* ========================================================================
-     Rendering Dashboard & Forecast
+     Rendering Current Weather Dashboard
      ======================================================================== */
   function renderWeatherDashboard() {
     const data = state.currentWeather;
@@ -735,72 +663,6 @@
     el.sunset.textContent = data.sys && data.sys.sunset ? formatCityTimeOnly(data.sys.sunset, tz) : "N/A";
 
     updateFavoriteButtonUI();
-  }
-
-  function renderForecast() {
-    if (!state.forecastDays.length) {
-      el.forecastGrid.classList.add("hidden");
-      el.forecastPlaceholder.classList.remove("hidden");
-      return;
-    }
-
-    el.forecastPlaceholder.classList.add("hidden");
-    el.forecastGrid.classList.remove("hidden");
-    el.forecastGrid.innerHTML = "";
-
-    state.forecastDays.forEach((day, index) => {
-      const iconAsset = getWeatherIconAsset(day.conditionId, day.iconCode);
-      const { dayName, dateLabel } = formatCityDayAndDate(day.dt, day.timezoneOffset);
-
-      const card = document.createElement("article");
-      card.className = "card forecast-card";
-      card.style.animationDelay = `${index * 60}ms`;
-
-      const dayBlock = document.createElement("div");
-      dayBlock.className = "forecast-day-block";
-
-      const dayEl = document.createElement("h3");
-      dayEl.className = "forecast-day";
-      dayEl.textContent = dayName;
-
-      const dateEl = document.createElement("p");
-      dateEl.className = "forecast-date";
-      dateEl.textContent = dateLabel;
-
-      dayBlock.append(dayEl, dateEl);
-
-      const iconWrap = document.createElement("div");
-      iconWrap.className = "forecast-icon-wrap";
-
-      const img = document.createElement("img");
-      img.className = "forecast-icon";
-      img.src = iconAsset.src;
-      img.alt = day.description;
-      img.width = 52;
-      img.height = 52;
-
-      const condEl = document.createElement("p");
-      condEl.className = "forecast-cond";
-      condEl.textContent = day.conditionMain;
-
-      iconWrap.append(img, condEl);
-
-      const tempsWrap = document.createElement("div");
-      tempsWrap.className = "forecast-temps";
-
-      const maxEl = document.createElement("span");
-      maxEl.className = "forecast-max";
-      maxEl.textContent = formatTemp(day.tempMax);
-
-      const minEl = document.createElement("span");
-      minEl.className = "forecast-min";
-      minEl.textContent = formatTemp(day.tempMin);
-
-      tempsWrap.append(maxEl, minEl);
-
-      card.append(dayBlock, iconWrap, tempsWrap);
-      el.forecastGrid.appendChild(card);
-    });
   }
 
   /* ========================================================================
@@ -1200,9 +1062,6 @@
     if (state.currentWeather) {
       renderWeatherDashboard();
     }
-    if (state.forecastDays.length > 0) {
-      renderForecast();
-    }
     if (state.sevenDayForecast.length > 0) {
       renderSevenDayForecast();
     }
@@ -1223,8 +1082,6 @@
     el.weatherDashboard.classList.toggle("hidden", view !== "dashboard");
 
     if (view !== "dashboard") {
-      el.forecastGrid.classList.add("hidden");
-      el.forecastPlaceholder.classList.remove("hidden");
       setSevenDayView(view === "loading" ? "loading" : "placeholder");
     }
   }
@@ -1278,18 +1135,6 @@
     return new Date((unixSeconds + timezoneOffsetSeconds) * 1000);
   }
 
-  function getCityDateKey(unixSeconds, timezoneOffsetSeconds) {
-    const d = getShiftedUtcDate(unixSeconds, timezoneOffsetSeconds);
-    const y = d.getUTCFullYear();
-    const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-    const day = String(d.getUTCDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
-  }
-
-  function getCityLocalHour(unixSeconds, timezoneOffsetSeconds) {
-    return getShiftedUtcDate(unixSeconds, timezoneOffsetSeconds).getUTCHours();
-  }
-
   function formatFullCityDateTime(unixSeconds, timezoneOffsetSeconds) {
     const d = getShiftedUtcDate(unixSeconds, timezoneOffsetSeconds);
     const datePart = d.toLocaleDateString("en-US", {
@@ -1317,20 +1162,6 @@
       hour12: true,
       timeZone: "UTC"
     });
-  }
-
-  function formatCityDayAndDate(unixSeconds, timezoneOffsetSeconds) {
-    const d = getShiftedUtcDate(unixSeconds, timezoneOffsetSeconds);
-    const dayName = d.toLocaleDateString("en-US", {
-      weekday: "long",
-      timeZone: "UTC"
-    });
-    const dateLabel = d.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      timeZone: "UTC"
-    });
-    return { dayName, dateLabel };
   }
 
   function getWeatherIconAsset(conditionId, iconCode = "01d") {
