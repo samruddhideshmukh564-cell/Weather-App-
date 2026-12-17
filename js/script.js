@@ -309,6 +309,9 @@
       if (state.hourlyForecast.length > 0) {
         renderWeatherChart();
       }
+      if (state.currentWeather && state.sevenDayForecast.length > 0) {
+        renderSunPathCard(state.currentWeather);
+      }
     });
 
     el.navToggle.addEventListener("click", () => {
@@ -1568,39 +1571,39 @@
     const slice = hours.slice(0, 16);
     const labels = slice.map((h) => h.timeLabel);
     const isDark = state.theme === "dark";
-    const textColor = isDark ? "#CBD5E1" : "#718096";
-    const gridColor = isDark ? "rgba(140, 203, 250, 0.12)" : "rgba(38, 54, 83, 0.08)";
+    const textColor = isDark ? "#DCE6F7" : "#718096";
+    const gridColor = isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(38, 54, 83, 0.08)";
 
     let label = "";
     let unitSuffix = "";
-    let strokeColor = "#2563EB";
-    let fillColor = "rgba(37, 99, 235, 0.16)";
+    let strokeColor = isDark ? "#55D6FF" : "#2563EB";
+    let fillColor = isDark ? "rgba(85, 214, 255, 0.18)" : "rgba(37, 99, 235, 0.16)";
     let values = [];
 
     if (state.activeChartMetric === "temperature") {
       label = `Temperature (°${state.unit})`;
       unitSuffix = `°${state.unit}`;
-      strokeColor = "#2563EB";
-      fillColor = "rgba(37, 99, 235, 0.16)";
+      strokeColor = isDark ? "#55D6FF" : "#2563EB";
+      fillColor = isDark ? "rgba(85, 214, 255, 0.18)" : "rgba(37, 99, 235, 0.16)";
       values = slice.map((h) => Math.round(state.unit === "F" ? (h.temp * 9) / 5 + 32 : h.temp));
     } else if (state.activeChartMetric === "humidity") {
       label = "Humidity (%)";
       unitSuffix = "%";
-      strokeColor = "#7C3AED";
-      fillColor = "rgba(124, 58, 237, 0.15)";
+      strokeColor = isDark ? "#9275FF" : "#7C3AED";
+      fillColor = isDark ? "rgba(146, 117, 255, 0.2)" : "rgba(124, 58, 237, 0.15)";
       values = slice.map((h) => Math.round(h.humidity));
     } else if (state.activeChartMetric === "wind") {
       const windUnit = state.unit === "F" ? "mph" : "km/h";
       label = `Wind Speed (${windUnit})`;
       unitSuffix = ` ${windUnit}`;
-      strokeColor = "#0284C7";
-      fillColor = "rgba(2, 132, 199, 0.16)";
+      strokeColor = isDark ? "#4F8CFF" : "#0284C7";
+      fillColor = isDark ? "rgba(79, 140, 255, 0.2)" : "rgba(2, 132, 199, 0.16)";
       values = slice.map((h) => Number((state.unit === "F" ? h.windKmh * 0.621371 : h.windKmh).toFixed(1)));
     } else {
       label = "Rain Probability (%)";
       unitSuffix = "%";
-      strokeColor = "#D97706";
-      fillColor = "rgba(245, 158, 11, 0.18)";
+      strokeColor = isDark ? "#55D6FF" : "#D97706";
+      fillColor = isDark ? "rgba(79, 140, 255, 0.34)" : "rgba(245, 158, 11, 0.18)";
       values = slice.map((h) => Math.round(h.rainChance));
     }
 
@@ -1786,25 +1789,27 @@
   }
 
   function updateSunLandscapeTheme(progress, isDaytime) {
-    let topColor = "#A9D2F5";
-    let midColor = "#D9EAF2";
-    let botColor = "#EAF1FA";
-    let starOpacity = "0";
+    const isDark = state.theme === "dark";
+    let topColor = isDark ? "#0F1E46" : "#A9D2F5";
+    let midColor = isDark ? "#23356E" : "#D9EAF2";
+    let botColor = isDark ? "#4B4484" : "#EAF1FA";
+    let starOpacity = isDark ? "0.45" : "0";
 
     if (!isDaytime) {
-      topColor = "#293B56";
-      midColor = "#465880";
-      botColor = "#7B729E";
-      starOpacity = "0.9";
+      topColor = isDark ? "#080F24" : "#293B56";
+      midColor = isDark ? "#13204A" : "#465880";
+      botColor = isDark ? "#382F6B" : "#7B729E";
+      starOpacity = isDark ? "0.95" : "0.9";
     } else if (progress < 0.22) {
-      topColor = "#D9EAF2";
-      midColor = "#FFD7A8";
-      botColor = "#F6B66B";
+      topColor = isDark ? "#162652" : "#D9EAF2";
+      midColor = isDark ? "#4C3B78" : "#FFD7A8";
+      botColor = isDark ? "#F6B66B" : "#F6B66B";
+      starOpacity = isDark ? "0.35" : "0";
     } else if (progress > 0.78) {
-      topColor = "#CFC5E8";
-      midColor = "#FFD7A8";
-      botColor = "#F6B66B";
-      starOpacity = "0.25";
+      topColor = isDark ? "#18234E" : "#CFC5E8";
+      midColor = isDark ? "#5E437A" : "#FFD7A8";
+      botColor = isDark ? "#EA8C55" : "#F6B66B";
+      starOpacity = isDark ? "0.6" : "0.25";
     }
 
     el.swiSkyStopTop?.setAttribute("stop-color", topColor);

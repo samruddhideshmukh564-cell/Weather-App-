@@ -29,21 +29,21 @@
 }
 
 html[data-theme="dark"] {
-  --wm-sky: #17243b;
-  --wm-lavender: #292943;
-  --wm-peach: #44312d;
-  --wm-blue: #8ccbfa;
-  --wm-blue-hover: #a8d8fc;
-  --wm-sky-accent: #8ccbfa;
-  --wm-surface: rgba(28, 39, 64, 0.92);
-  --wm-surface-solid: #1e2a45;
-  --wm-surface-soft: #253353;
-  --wm-text: #f8fafc;
-  --wm-text-muted: #cbd5e1;
-  --wm-border: rgba(140, 203, 250, 0.18);
-  --wm-shadow-sm: 0 8px 22px rgba(7, 12, 24, 0.34);
-  --wm-shadow-md: 0 16px 38px rgba(5, 10, 22, 0.45);
-  --wm-shadow-lg: 0 24px 54px rgba(3, 7, 16, 0.58);
+  --wm-sky: #080f24;
+  --wm-lavender: #101b36;
+  --wm-peach: #3b2a3e;
+  --wm-blue: #4f8cff;
+  --wm-blue-hover: #55d6ff;
+  --wm-sky-accent: #55d6ff;
+  --wm-surface: rgba(16, 27, 54, 0.78);
+  --wm-surface-solid: rgba(16, 27, 54, 0.92);
+  --wm-surface-soft: rgba(255, 255, 255, 0.07);
+  --wm-text: #ffffff;
+  --wm-text-muted: #9eacc4;
+  --wm-border: rgba(255, 255, 255, 0.15);
+  --wm-shadow-sm: 0 8px 22px rgba(4, 9, 24, 0.48), 0 0 18px rgba(79, 140, 255, 0.12);
+  --wm-shadow-md: 0 16px 38px rgba(4, 9, 24, 0.56), 0 0 28px rgba(79, 140, 255, 0.14);
+  --wm-shadow-lg: 0 24px 54px rgba(3, 8, 22, 0.68), 0 0 38px rgba(146, 117, 255, 0.2);
 }
 
 *,
@@ -76,9 +76,9 @@ body {
 
 html[data-theme="dark"] .wm-body {
   background:
-    radial-gradient(circle at 14% 12%, rgba(140, 203, 250, 0.13), transparent 42%),
-    radial-gradient(circle at 86% 14%, rgba(124, 107, 196, 0.18), transparent 40%),
-    linear-gradient(145deg, #17243b 0%, #292943 100%);
+    radial-gradient(circle at 16% 12%, rgba(79, 140, 255, 0.24), transparent 44%),
+    radial-gradient(circle at 84% 16%, rgba(146, 117, 255, 0.24), transparent 46%),
+    linear-gradient(155deg, #080f24 0%, #101b36 100%);
 }
 
 .hidden {

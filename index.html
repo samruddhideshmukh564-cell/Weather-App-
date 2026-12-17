@@ -9,9 +9,64 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=13" />
+  <link rel="stylesheet" href="css/style.css?v=14" />
 </head>
 <body class="weather-bg-default">
+  <!-- Dark-Mode Midnight Glassmorphism Weather Atmosphere (hidden in Light Mode) -->
+  <div id="darkAtmosphere" class="dark-atmosphere" aria-hidden="true">
+    <div class="da-aurora"></div>
+    <div class="da-sun-orb"></div>
+    <div class="da-stars">
+      <span class="da-star da-star-1"></span>
+      <span class="da-star da-star-2"></span>
+      <span class="da-star da-star-3"></span>
+      <span class="da-star da-star-4"></span>
+      <span class="da-star da-star-5"></span>
+      <span class="da-star da-star-6"></span>
+      <span class="da-star da-star-7"></span>
+      <span class="da-star da-star-8"></span>
+      <span class="da-star da-star-9"></span>
+      <span class="da-star da-star-10"></span>
+    </div>
+    <div class="da-clouds">
+      <svg class="da-cloud da-cloud-1" viewBox="0 0 220 90" fill="none">
+        <path d="M28 74h152a22 22 0 0 0 3.2-43.7A32 32 0 0 0 124 20a24 24 0 0 0-43 11A21 21 0 0 0 28 74Z" fill="currentColor"/>
+      </svg>
+      <svg class="da-cloud da-cloud-2" viewBox="0 0 220 90" fill="none">
+        <path d="M28 74h152a22 22 0 0 0 3.2-43.7A32 32 0 0 0 124 20a24 24 0 0 0-43 11A21 21 0 0 0 28 74Z" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="da-particles">
+      <span class="da-particle da-p-1"></span>
+      <span class="da-particle da-p-2"></span>
+      <span class="da-particle da-p-3"></span>
+      <span class="da-particle da-p-4"></span>
+      <span class="da-particle da-p-5"></span>
+      <span class="da-particle da-p-6"></span>
+    </div>
+    <div class="da-rain">
+      <span class="da-drop da-d-1"></span>
+      <span class="da-drop da-d-2"></span>
+      <span class="da-drop da-d-3"></span>
+      <span class="da-drop da-d-4"></span>
+      <span class="da-drop da-d-5"></span>
+      <span class="da-drop da-d-6"></span>
+      <span class="da-drop da-d-7"></span>
+      <span class="da-drop da-d-8"></span>
+      <span class="da-drop da-d-9"></span>
+      <span class="da-drop da-d-10"></span>
+    </div>
+    <div class="da-snow">
+      <span class="da-flake da-f-1"></span>
+      <span class="da-flake da-f-2"></span>
+      <span class="da-flake da-f-3"></span>
+      <span class="da-flake da-f-4"></span>
+      <span class="da-flake da-f-5"></span>
+      <span class="da-flake da-f-6"></span>
+    </div>
+    <div class="da-lightning"></div>
+  </div>
+
   <!-- First-Time Animated Welcome Overlay -->
   <section id="introWelcome" class="intro-welcome hidden" aria-label="Welcome to WeatherWise">
     <div class="welcome-bg-effects" aria-hidden="true">
@@ -1023,6 +1078,6 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="js/script.js?v=12"></script>
+  <script src="js/script.js?v=13"></script>
 </body>
 </html>
