@@ -1062,6 +1062,324 @@ html[data-theme="dark"] .icon-moon {
 }
 
 /* ==========================================================================
+   7-Day Weather Forecast Section
+   ========================================================================== */
+.seven-day-section {
+  padding-block: 1.5rem 1.75rem;
+}
+
+.seven-day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.seven-day-range-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.seven-day-state {
+  padding: 1.75rem 1.25rem;
+}
+
+.seven-day-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* Mobile: horizontally scrollable strip without overflowing the overall page */
+.seven-day-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 0.35rem 0.15rem 0.75rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.seven-day-scroll-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+.seven-day-scroll-wrap::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.seven-day-grid {
+  display: flex;
+  gap: 0.875rem;
+}
+
+.seven-day-card {
+  flex: 0 0 156px;
+  scroll-snap-align: start;
+  padding: 1.1rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  text-align: center;
+  color: inherit;
+  animation: fadeSlideUp 0.35s ease both;
+}
+
+.seven-day-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.seven-day-card:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.seven-day-card.is-today {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.12) 0%, var(--surface-card) 100%);
+  border-color: rgba(37, 99, 235, 0.45);
+}
+
+html[data-theme="dark"] .seven-day-card.is-today {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.22) 0%, var(--surface-card) 100%);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.seven-day-card.is-selected {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-lg);
+}
+
+.seven-day-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.seven-day-name-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.seven-day-name {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.today-pill {
+  display: inline-block;
+  padding: 0.12rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.seven-day-date {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.seven-day-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.seven-day-cond {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.25;
+  min-height: 2.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seven-day-rain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.seven-day-rain svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex-shrink: 0;
+}
+
+.seven-day-temp-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.seven-day-temp-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.seven-day-temp-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #38bdf8 0%, #2563eb 52%, #f59e0b 100%);
+  transition: left var(--transition-base), width var(--transition-base);
+}
+
+.seven-day-temps {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.seven-day-min {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.seven-day-max {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+/* Selected Day Expanded Details Panel */
+.seven-day-detail {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: fadeSlideUp 0.25s ease;
+}
+
+.seven-day-detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.seven-day-detail-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.seven-day-detail-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.seven-day-detail-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.seven-day-detail-day {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.seven-day-detail-cond {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.seven-day-detail-temp-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.seven-day-detail-temps {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.seven-day-detail-caption {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.seven-day-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.detail-stat {
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.detail-stat-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+
+.detail-stat-value {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* ==========================================================================
    5-Day Forecast Section
    ========================================================================== */
 .forecast-section,
@@ -1338,6 +1656,25 @@ html[data-theme="dark"] .icon-moon {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .seven-day-scroll-wrap {
+    overflow-x: visible;
+    padding: 0;
+  }
+
+  .seven-day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .seven-day-card {
+    flex: initial;
+    width: 100%;
+  }
+
+  .seven-day-detail-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .forecast-card {
     flex-direction: column;
     text-align: center;
@@ -1402,6 +1739,14 @@ html[data-theme="dark"] .icon-moon {
 
   .forecast-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .seven-day-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .seven-day-detail-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

@@ -19,7 +19,8 @@
     GEO_DIRECT: "https://api.openweathermap.org/geo/1.0/direct",
     GEO_REVERSE: "https://api.openweathermap.org/geo/1.0/reverse",
     CURRENT: "https://api.openweathermap.org/data/2.5/weather",
-    FORECAST: "https://api.openweathermap.org/data/2.5/forecast"
+    FORECAST: "https://api.openweathermap.org/data/2.5/forecast",
+    SEVEN_DAY: "https://api.open-meteo.com/v1/forecast"
   };
 
   const STORAGE_KEYS = {
@@ -41,6 +42,8 @@
     recent: loadStoredList(STORAGE_KEYS.RECENT),
     currentWeather: null,
     forecastDays: [],
+    sevenDayForecast: [],
+    selectedSevenDayIndex: 0,
     resolvedLocation: null,
     lastRequest: null,
     clockTimerId: null
@@ -104,7 +107,28 @@
     sunset: document.getElementById("sunset"),
 
     forecastPlaceholder: document.getElementById("forecastPlaceholder"),
-    forecastGrid: document.getElementById("forecastGrid")
+    forecastGrid: document.getElementById("forecastGrid"),
+
+    sevenDayRangeBadge: document.getElementById("sevenDayRangeBadge"),
+    sevenDayPlaceholder: document.getElementById("sevenDayPlaceholder"),
+    sevenDayLoading: document.getElementById("sevenDayLoading"),
+    sevenDayError: document.getElementById("sevenDayError"),
+    sevenDayErrorMsg: document.getElementById("sevenDayErrorMsg"),
+    sevenDayRetryBtn: document.getElementById("sevenDayRetryBtn"),
+    sevenDayContent: document.getElementById("sevenDayContent"),
+    sevenDayGrid: document.getElementById("sevenDayGrid"),
+    sevenDayDetailPanel: document.getElementById("sevenDayDetailPanel"),
+    detailIcon: document.getElementById("detailIcon"),
+    detailDayTitle: document.getElementById("detailDayTitle"),
+    detailTodayBadge: document.getElementById("detailTodayBadge"),
+    detailCondition: document.getElementById("detailCondition"),
+    detailHighLow: document.getElementById("detailHighLow"),
+    detailFeelsLike: document.getElementById("detailFeelsLike"),
+    detailRainChance: document.getElementById("detailRainChance"),
+    detailRainAmount: document.getElementById("detailRainAmount"),
+    detailWindMax: document.getElementById("detailWindMax"),
+    detailUvMax: document.getElementById("detailUvMax"),
+    detailSunTimes: document.getElementById("detailSunTimes")
   };
 
   /* ========================================================================
@@ -227,6 +251,15 @@
         handleGeolocation();
       }
     });
+
+    // Retry 7-day forecast independently if it failed
+    if (el.sevenDayRetryBtn) {
+      el.sevenDayRetryBtn.addEventListener("click", () => {
+        if (state.resolvedLocation) {
+          fetchSevenDayForecast(state.resolvedLocation.lat, state.resolvedLocation.lon);
+        }
+      });
+    }
 
     // Optional UI API key form for quick local testing
     el.apiKeyForm.addEventListener("submit", (event) => {
@@ -372,9 +405,16 @@
     const currentUrl = `${API_ENDPOINTS.CURRENT}?lat=${lat}&lon=${lon}&units=metric&appid=${encodeURIComponent(apiKey)}`;
     const forecastUrl = `${API_ENDPOINTS.FORECAST}?lat=${lat}&lon=${lon}&units=metric&appid=${encodeURIComponent(apiKey)}`;
 
-    const [currentData, forecastData] = await Promise.all([
+    setSevenDayView("loading");
+
+    const sevenDayPromise = fetchSevenDayData(lat, lon)
+      .then((days) => ({ ok: true, days }))
+      .catch((err) => ({ ok: false, err }));
+
+    const [currentData, forecastData, sevenDayResult] = await Promise.all([
       fetchJson(currentUrl),
-      fetchJson(forecastUrl)
+      fetchJson(forecastUrl),
+      sevenDayPromise
     ]);
 
     const resolvedName = (locationMeta && locationMeta.name) || currentData.name || "Unknown City";
@@ -394,6 +434,57 @@
     renderWeatherDashboard();
     renderForecast();
     showViewState("dashboard");
+
+    if (sevenDayResult.ok && sevenDayResult.days.length > 0) {
+      state.sevenDayForecast = sevenDayResult.days;
+      state.selectedSevenDayIndex = 0;
+      renderSevenDayForecast();
+    } else {
+      state.sevenDayForecast = [];
+      showSevenDayError(sevenDayResult.err);
+    }
+  }
+
+  async function fetchSevenDayData(lat, lon) {
+    const params = new URLSearchParams({
+      latitude: String(lat),
+      longitude: String(lon),
+      daily: [
+        "weather_code",
+        "temperature_2m_max",
+        "temperature_2m_min",
+        "apparent_temperature_max",
+        "apparent_temperature_min",
+        "precipitation_probability_max",
+        "precipitation_sum",
+        "wind_speed_10m_max",
+        "uv_index_max",
+        "sunrise",
+        "sunset"
+      ].join(","),
+      timezone: "auto",
+      forecast_days: "7"
+    });
+
+    const data = await fetchJson(`${API_ENDPOINTS.SEVEN_DAY}?${params.toString()}`);
+    const parsed = buildSevenDayForecast(data);
+    if (!parsed.length) {
+      throw new Error("SEVEN_DAY_EMPTY");
+    }
+    return parsed;
+  }
+
+  async function fetchSevenDayForecast(lat, lon) {
+    setSevenDayView("loading");
+    try {
+      const days = await fetchSevenDayData(lat, lon);
+      state.sevenDayForecast = days;
+      state.selectedSevenDayIndex = 0;
+      renderSevenDayForecast();
+    } catch (err) {
+      state.sevenDayForecast = [];
+      showSevenDayError(err);
+    }
   }
 
   function handleApiError(err) {
@@ -713,6 +804,277 @@
   }
 
   /* ========================================================================
+     7-Day Weather Forecast (Open-Meteo Daily API + Interactive Selection)
+     ======================================================================== */
+  function buildSevenDayForecast(apiData) {
+    if (!apiData || !apiData.daily || !Array.isArray(apiData.daily.time)) {
+      return [];
+    }
+
+    const daily = apiData.daily;
+    const count = Math.min(7, daily.time.length);
+    const days = [];
+
+    for (let i = 0; i < count; i++) {
+      const isoDate = daily.time[i];
+      const maxT = Number(daily.temperature_2m_max && daily.temperature_2m_max[i]);
+      const minT = Number(daily.temperature_2m_min && daily.temperature_2m_min[i]);
+      if (Number.isNaN(maxT) || Number.isNaN(minT)) continue;
+
+      const parsedDate = new Date(`${isoDate}T00:00:00Z`);
+      const dayName = i === 0
+        ? "Today"
+        : parsedDate.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+      const shortDayName = i === 0
+        ? "Today"
+        : parsedDate.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+      const dateLabel = parsedDate.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC"
+      });
+
+      const weatherCode = daily.weather_code ? daily.weather_code[i] : 0;
+      const mapped = mapWmoWeatherCode(weatherCode);
+
+      days.push({
+        index: i,
+        isoDate,
+        dayName,
+        shortDayName,
+        dateLabel,
+        conditionLabel: mapped.label,
+        iconSrc: mapped.src,
+        tempMax: maxT,
+        tempMin: minT,
+        feelsMax: Number(daily.apparent_temperature_max && daily.apparent_temperature_max[i]),
+        feelsMin: Number(daily.apparent_temperature_min && daily.apparent_temperature_min[i]),
+        rainChance: typeof (daily.precipitation_probability_max && daily.precipitation_probability_max[i]) === "number"
+          ? daily.precipitation_probability_max[i]
+          : 0,
+        rainSum: typeof (daily.precipitation_sum && daily.precipitation_sum[i]) === "number"
+          ? daily.precipitation_sum[i]
+          : 0,
+        windMaxKmh: typeof (daily.wind_speed_10m_max && daily.wind_speed_10m_max[i]) === "number"
+          ? daily.wind_speed_10m_max[i]
+          : 0,
+        uvMax: typeof (daily.uv_index_max && daily.uv_index_max[i]) === "number"
+          ? daily.uv_index_max[i]
+          : null,
+        sunrise: formatIsoClock(daily.sunrise && daily.sunrise[i]),
+        sunset: formatIsoClock(daily.sunset && daily.sunset[i])
+      });
+    }
+
+    return days;
+  }
+
+  function renderSevenDayForecast() {
+    const days = state.sevenDayForecast;
+    if (!days || !days.length) {
+      setSevenDayView("placeholder");
+      return;
+    }
+
+    const weekMin = Math.min(...days.map((d) => d.tempMin));
+    const weekMax = Math.max(...days.map((d) => d.tempMax));
+    const tempSpan = Math.max(weekMax - weekMin, 1);
+
+    el.sevenDayRangeBadge.textContent = `Week Range: ${formatTemp(weekMin)} – ${formatTemp(weekMax)}`;
+    el.sevenDayRangeBadge.classList.remove("hidden");
+
+    el.sevenDayGrid.innerHTML = "";
+
+    days.forEach((day, index) => {
+      const isToday = index === 0;
+      const isSelected = index === state.selectedSevenDayIndex;
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "card seven-day-card";
+      if (isToday) card.classList.add("is-today");
+      if (isSelected) card.classList.add("is-selected");
+      card.setAttribute("role", "listitem");
+      card.setAttribute("aria-pressed", String(isSelected));
+      card.style.animationDelay = `${index * 45}ms`;
+      card.addEventListener("click", () => selectSevenDay(index));
+
+      // Day & Date Header
+      const top = document.createElement("div");
+      top.className = "seven-day-top";
+
+      const nameRow = document.createElement("div");
+      nameRow.className = "seven-day-name-row";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "seven-day-name";
+      nameEl.textContent = day.shortDayName;
+      nameRow.appendChild(nameEl);
+
+      if (isToday) {
+        const todayPill = document.createElement("span");
+        todayPill.className = "today-pill";
+        todayPill.textContent = "Today";
+        nameRow.appendChild(todayPill);
+      }
+
+      const dateEl = document.createElement("span");
+      dateEl.className = "seven-day-date";
+      dateEl.textContent = day.dateLabel;
+
+      top.append(nameRow, dateEl);
+
+      // Weather Icon & Condition
+      const iconImg = document.createElement("img");
+      iconImg.className = "seven-day-icon";
+      iconImg.src = day.iconSrc;
+      iconImg.alt = day.conditionLabel;
+      iconImg.width = 48;
+      iconImg.height = 48;
+
+      const condEl = document.createElement("span");
+      condEl.className = "seven-day-cond";
+      condEl.textContent = day.conditionLabel;
+
+      // Rain Probability Pill
+      const rainEl = document.createElement("span");
+      rainEl.className = "seven-day-rain";
+      rainEl.setAttribute("aria-label", `Rain probability ${day.rainChance}%`);
+      rainEl.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+        </svg>
+        <span>${day.rainChance}%</span>
+      `;
+
+      // Visual Temperature Range Bar + Min/Max
+      const tempBlock = document.createElement("div");
+      tempBlock.className = "seven-day-temp-block";
+
+      const track = document.createElement("div");
+      track.className = "seven-day-temp-track";
+      track.setAttribute("aria-hidden", "true");
+
+      const fill = document.createElement("div");
+      fill.className = "seven-day-temp-fill";
+      const rawLeft = ((day.tempMin - weekMin) / tempSpan) * 100;
+      const rawWidth = ((day.tempMax - day.tempMin) / tempSpan) * 100;
+      const clampedWidth = Math.max(rawWidth, 14);
+      const clampedLeft = Math.min(rawLeft, 100 - clampedWidth);
+      fill.style.left = `${clampedLeft.toFixed(1)}%`;
+      fill.style.width = `${clampedWidth.toFixed(1)}%`;
+      track.appendChild(fill);
+
+      const tempsRow = document.createElement("div");
+      tempsRow.className = "seven-day-temps";
+
+      const minEl = document.createElement("span");
+      minEl.className = "seven-day-min";
+      minEl.textContent = formatTemp(day.tempMin);
+
+      const maxEl = document.createElement("span");
+      maxEl.className = "seven-day-max";
+      maxEl.textContent = formatTemp(day.tempMax);
+
+      tempsRow.append(minEl, maxEl);
+      tempBlock.append(track, tempsRow);
+
+      card.append(top, iconImg, condEl, rainEl, tempBlock);
+      el.sevenDayGrid.appendChild(card);
+    });
+
+    setSevenDayView("content");
+    renderSelectedSevenDayDetail();
+  }
+
+  function selectSevenDay(index) {
+    if (!state.sevenDayForecast[index]) return;
+    state.selectedSevenDayIndex = index;
+
+    const cards = el.sevenDayGrid.querySelectorAll(".seven-day-card");
+    cards.forEach((card, i) => {
+      const selected = i === index;
+      card.classList.toggle("is-selected", selected);
+      card.setAttribute("aria-pressed", String(selected));
+    });
+
+    renderSelectedSevenDayDetail();
+  }
+
+  function renderSelectedSevenDayDetail() {
+    const day = state.sevenDayForecast[state.selectedSevenDayIndex];
+    if (!day) {
+      el.sevenDayDetailPanel.classList.add("hidden");
+      return;
+    }
+
+    el.sevenDayDetailPanel.classList.remove("hidden");
+    el.detailIcon.src = day.iconSrc;
+    el.detailIcon.alt = day.conditionLabel;
+    el.detailDayTitle.textContent = `${day.dayName} • ${day.dateLabel}`;
+    el.detailTodayBadge.classList.toggle("hidden", day.index !== 0);
+    el.detailCondition.textContent = `${day.conditionLabel} expected`;
+    el.detailHighLow.textContent = `${formatTemp(day.tempMax)} / ${formatTemp(day.tempMin)}`;
+
+    el.detailFeelsLike.textContent = (!Number.isNaN(day.feelsMin) && !Number.isNaN(day.feelsMax))
+      ? `${formatTemp(day.feelsMin)} – ${formatTemp(day.feelsMax)}`
+      : "N/A";
+    el.detailRainChance.textContent = `${day.rainChance}%`;
+    el.detailRainAmount.textContent = `${day.rainSum.toFixed(1)} mm`;
+    el.detailWindMax.textContent = formatWindSpeedFromKmh(day.windMaxKmh);
+    el.detailUvMax.textContent = day.uvMax !== null ? day.uvMax.toFixed(1) : "N/A";
+    el.detailSunTimes.textContent = `${day.sunrise} / ${day.sunset}`;
+  }
+
+  function setSevenDayView(view) {
+    el.sevenDayPlaceholder.classList.toggle("hidden", view !== "placeholder");
+    el.sevenDayLoading.classList.toggle("hidden", view !== "loading");
+    el.sevenDayError.classList.toggle("hidden", view !== "error");
+    el.sevenDayContent.classList.toggle("hidden", view !== "content");
+
+    if (view !== "content") {
+      el.sevenDayRangeBadge.classList.add("hidden");
+    }
+  }
+
+  function showSevenDayError(err) {
+    if (err && err.message === "OFFLINE") {
+      el.sevenDayErrorMsg.textContent = "You appear to be offline. Reconnect to load the 7-day forecast.";
+    } else {
+      el.sevenDayErrorMsg.textContent = "Unable to load the 7-day forecast right now. Tap Retry to try again.";
+    }
+    setSevenDayView("error");
+  }
+
+  function mapWmoWeatherCode(code) {
+    if (code === 0) return { label: "Sunny", src: "assets/images/sunny.svg" };
+    if (code === 1 || code === 2) return { label: "Partly Cloudy", src: "assets/images/partly-cloudy.svg" };
+    if (code === 3) return { label: "Cloudy", src: "assets/images/cloudy.svg" };
+    if (code === 45 || code === 48) return { label: "Misty", src: "assets/images/mist.svg" };
+    if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+      return { label: "Rainy", src: "assets/images/rainy.svg" };
+    }
+    if ([71, 73, 75, 77, 85, 86].includes(code)) {
+      return { label: "Snowy", src: "assets/images/snowy.svg" };
+    }
+    if ([95, 96, 99].includes(code)) {
+      return { label: "Stormy", src: "assets/images/stormy.svg" };
+    }
+    return { label: "Cloudy", src: "assets/images/cloudy.svg" };
+  }
+
+  function formatIsoClock(isoDateTime) {
+    if (!isoDateTime || !isoDateTime.includes("T")) return "N/A";
+    const timePart = isoDateTime.split("T")[1];
+    const [hourStr, minStr] = timePart.split(":");
+    const hour24 = parseInt(hourStr, 10);
+    if (Number.isNaN(hour24)) return "N/A";
+    const suffix = hour24 >= 12 ? "PM" : "AM";
+    const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+    return `${String(hour12).padStart(2, "0")}:${minStr} ${suffix}`;
+  }
+
+  /* ========================================================================
      Favorites & Recent Cities (LocalStorage)
      ======================================================================== */
   function isCurrentCityFavorite() {
@@ -841,6 +1203,9 @@
     if (state.forecastDays.length > 0) {
       renderForecast();
     }
+    if (state.sevenDayForecast.length > 0) {
+      renderSevenDayForecast();
+    }
   }
 
   function applyUnitButtons() {
@@ -860,6 +1225,7 @@
     if (view !== "dashboard") {
       el.forecastGrid.classList.add("hidden");
       el.forecastPlaceholder.classList.remove("hidden");
+      setSevenDayView(view === "loading" ? "loading" : "placeholder");
     }
   }
 
@@ -883,6 +1249,14 @@
       return `${mph.toFixed(1)} mph`;
     }
     const kmh = metersPerSecond * 3.6;
+    return `${kmh.toFixed(1)} km/h`;
+  }
+
+  function formatWindSpeedFromKmh(kmh) {
+    if (state.unit === "F") {
+      const mph = kmh * 0.621371;
+      return `${mph.toFixed(1)} mph`;
+    }
     return `${kmh.toFixed(1)} km/h`;
   }
 

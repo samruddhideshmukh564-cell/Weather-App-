@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body class="weather-bg-default">
   <!-- Accessibility Skip Link -->
@@ -399,6 +399,96 @@
       </div>
     </section>
 
+    <!-- 7-Day Weather Forecast Section -->
+    <section id="sevenDayForecast" class="seven-day-section" aria-live="polite">
+      <div class="container">
+        <div class="section-header seven-day-header">
+          <div>
+            <h2 class="section-title">7-Day Weather Forecast</h2>
+            <p class="section-subtitle">Click any day card to inspect detailed rain probability, wind, UV index, and temperature range.</p>
+          </div>
+          <span id="sevenDayRangeBadge" class="seven-day-range-badge hidden"></span>
+        </div>
+
+        <div id="sevenDayPlaceholder" class="card forecast-empty">
+          <p>Search for a city or use your current location to view the 7-day forecast.</p>
+        </div>
+
+        <div id="sevenDayLoading" class="card state-card seven-day-state hidden" aria-busy="true">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="state-title">Loading 7-Day Forecast...</p>
+          <p class="state-desc">Fetching daily highs, lows, and precipitation probabilities.</p>
+        </div>
+
+        <div id="sevenDayError" class="card state-card error-card seven-day-state hidden" role="alert">
+          <div class="error-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h3 class="state-title">7-Day Forecast Unavailable</h3>
+          <p id="sevenDayErrorMsg" class="state-desc">Unable to load the 7-day outlook right now.</p>
+          <div class="state-actions">
+            <button type="button" id="sevenDayRetryBtn" class="btn btn-primary">Retry 7-Day Forecast</button>
+          </div>
+        </div>
+
+        <div id="sevenDayContent" class="seven-day-content hidden">
+          <div class="seven-day-scroll-wrap">
+            <div id="sevenDayGrid" class="seven-day-grid" role="list" aria-label="7-Day Forecast Cards"></div>
+          </div>
+
+          <article id="sevenDayDetailPanel" class="card seven-day-detail hidden" aria-label="Selected Day Weather Details">
+            <div class="seven-day-detail-top">
+              <div class="seven-day-detail-title-group">
+                <img id="detailIcon" src="assets/images/sunny.svg" alt="" class="seven-day-detail-icon" width="56" height="56" />
+                <div>
+                  <div class="seven-day-detail-heading-row">
+                    <h3 id="detailDayTitle" class="seven-day-detail-day">--</h3>
+                    <span id="detailTodayBadge" class="today-pill hidden">Today</span>
+                  </div>
+                  <p id="detailCondition" class="seven-day-detail-cond">--</p>
+                </div>
+              </div>
+              <div class="seven-day-detail-temp-summary">
+                <span id="detailHighLow" class="seven-day-detail-temps">-- / --</span>
+                <span class="seven-day-detail-caption">Max / Min</span>
+              </div>
+            </div>
+
+            <div class="seven-day-detail-grid">
+              <div class="detail-stat">
+                <span class="detail-stat-label">Feels Like Range</span>
+                <strong id="detailFeelsLike" class="detail-stat-value">--</strong>
+              </div>
+              <div class="detail-stat">
+                <span class="detail-stat-label">Rain Probability</span>
+                <strong id="detailRainChance" class="detail-stat-value">--</strong>
+              </div>
+              <div class="detail-stat">
+                <span class="detail-stat-label">Precipitation</span>
+                <strong id="detailRainAmount" class="detail-stat-value">--</strong>
+              </div>
+              <div class="detail-stat">
+                <span class="detail-stat-label">Max Wind</span>
+                <strong id="detailWindMax" class="detail-stat-value">--</strong>
+              </div>
+              <div class="detail-stat">
+                <span class="detail-stat-label">UV Index Max</span>
+                <strong id="detailUvMax" class="detail-stat-value">--</strong>
+              </div>
+              <div class="detail-stat">
+                <span class="detail-stat-label">Sunrise / Sunset</span>
+                <strong id="detailSunTimes" class="detail-stat-value">--</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 5-Day Weather Forecast Section -->
     <section id="forecast" class="forecast-section">
       <div class="container">
@@ -476,6 +566,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=2"></script>
+  <script src="js/script.js?v=3"></script>
 </body>
 </html>
