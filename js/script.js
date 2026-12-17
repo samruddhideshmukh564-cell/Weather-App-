@@ -1516,7 +1516,9 @@
     el.detailRainAmount.textContent = `${day.rainSum.toFixed(1)} mm`;
     el.detailWindMax.textContent = formatWindSpeedFromKmh(day.windMaxKmh);
     el.detailUvMax.textContent = day.uvMax !== null ? day.uvMax.toFixed(1) : "N/A";
-    el.detailSunTimes.textContent = `${day.sunrise} / ${day.sunset}`;
+    const riseClean = String(day.sunrise || "N/A").replace(" ", "\u00A0");
+    const setClean = String(day.sunset || "N/A").replace(" ", "\u00A0");
+    el.detailSunTimes.textContent = `${riseClean} / ${setClean}`;
   }
 
   function setSevenDayView(view) {

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=12" />
+  <link rel="stylesheet" href="css/style.css?v=13" />
 </head>
 <body class="weather-bg-default">
   <!-- First-Time Animated Welcome Overlay -->
@@ -569,7 +569,9 @@
             <article id="sevenDayDetailPanel" class="card seven-day-detail hidden" aria-label="Selected Day Weather Details">
               <div class="seven-day-detail-top">
                 <div class="seven-day-detail-title-group">
-                  <img id="detailIcon" src="assets/images/sunny.svg" alt="" class="seven-day-detail-icon" width="56" height="56" />
+                  <div class="detail-icon-orb" aria-hidden="true">
+                    <img id="detailIcon" src="assets/images/sunny.svg" alt="" class="seven-day-detail-icon" width="54" height="54" />
+                  </div>
                   <div>
                     <div class="seven-day-detail-heading-row">
                       <h3 id="detailDayTitle" class="seven-day-detail-day">--</h3>
@@ -580,33 +582,71 @@
                 </div>
                 <div class="seven-day-detail-temp-summary">
                   <span id="detailHighLow" class="seven-day-detail-temps">-- / --</span>
-                  <span class="seven-day-detail-caption">Max / Min</span>
+                  <span class="seven-day-detail-caption">Day High / Low</span>
                 </div>
               </div>
 
               <div class="seven-day-detail-grid">
-                <div class="detail-stat">
-                  <span class="detail-stat-label">Feels Like Range</span>
+                <div class="detail-stat detail-stat-feels">
+                  <span class="detail-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                    </svg>
+                    Feels Like
+                  </span>
                   <strong id="detailFeelsLike" class="detail-stat-value">--</strong>
                 </div>
-                <div class="detail-stat">
-                  <span class="detail-stat-label">Rain Probability</span>
+                <div class="detail-stat detail-stat-rain">
+                  <span class="detail-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                    </svg>
+                    Rain Chance
+                  </span>
                   <strong id="detailRainChance" class="detail-stat-value">--</strong>
                 </div>
-                <div class="detail-stat">
-                  <span class="detail-stat-label">Precipitation</span>
+                <div class="detail-stat detail-stat-precip">
+                  <span class="detail-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+                      <line x1="8" y1="15" x2="8" y2="21"></line>
+                      <line x1="12" y1="17" x2="12" y2="23"></line>
+                      <line x1="16" y1="15" x2="16" y2="21"></line>
+                    </svg>
+                    Precipitation
+                  </span>
                   <strong id="detailRainAmount" class="detail-stat-value">--</strong>
                 </div>
-                <div class="detail-stat">
-                  <span class="detail-stat-label">Max Wind</span>
+                <div class="detail-stat detail-stat-wind">
+                  <span class="detail-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                    </svg>
+                    Max Wind
+                  </span>
                   <strong id="detailWindMax" class="detail-stat-value">--</strong>
                 </div>
-                <div class="detail-stat">
-                  <span class="detail-stat-label">UV Index Max</span>
+                <div class="detail-stat detail-stat-uv">
+                  <span class="detail-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+                    </svg>
+                    UV Index Max
+                  </span>
                   <strong id="detailUvMax" class="detail-stat-value">--</strong>
                 </div>
-                <div class="detail-stat">
-                  <span class="detail-stat-label">Sunrise / Sunset</span>
+                <div class="detail-stat detail-stat-sun">
+                  <span class="detail-stat-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17 18a5 5 0 0 0-10 0"></path>
+                      <line x1="12" y1="2" x2="12" y2="9"></line>
+                      <line x1="1" y1="18" x2="3" y2="18"></line>
+                      <line x1="21" y1="18" x2="23" y2="18"></line>
+                      <line x1="23" y1="22" x2="1" y2="22"></line>
+                    </svg>
+                    Sunrise / Sunset
+                  </span>
                   <strong id="detailSunTimes" class="detail-stat-value">--</strong>
                 </div>
               </div>
@@ -983,6 +1023,6 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="js/script.js?v=11"></script>
+  <script src="js/script.js?v=12"></script>
 </body>
 </html>
