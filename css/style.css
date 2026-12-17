@@ -1340,6 +1340,8 @@ html[data-theme="dark"] .hourly-card.is-now {
 }
 
 .seven-day-card {
+  position: relative;
+  z-index: 1;
   flex: 0 0 156px;
   scroll-snap-align: start;
   padding: 1.1rem 0.85rem;
@@ -1350,13 +1352,47 @@ html[data-theme="dark"] .hourly-card.is-now {
   gap: 0.65rem;
   text-align: center;
   color: inherit;
-  animation: fadeSlideUp 0.35s ease both;
+  border-radius: var(--radius-lg);
+  transform: perspective(900px) translate3d(0, 0, 0) scale(1);
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    opacity 0.28s ease;
+  animation: fadeSlideUp 0.35s ease backwards;
 }
 
-.seven-day-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-lg);
+.seven-day-card:active {
+  transform: perspective(900px) translate3d(0, -1px, 0) scale(0.985);
+  transition-duration: 0.12s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .seven-day-grid:hover .seven-day-card:not(:hover):not(.is-selected) {
+    opacity: 0.9;
+  }
+
+  .seven-day-card:hover {
+    z-index: 3;
+    transform: perspective(900px) translate3d(0, -6px, 10px) rotateX(2deg) scale(1.03);
+    border-color: rgba(118, 189, 235, 0.85);
+    box-shadow: 0 18px 36px rgba(118, 189, 235, 0.34), 0 8px 18px rgba(38, 54, 83, 0.08);
+  }
+
+  html[data-theme="dark"] .seven-day-card:hover {
+    border-color: rgba(140, 203, 250, 0.7);
+    box-shadow: 0 18px 38px rgba(140, 203, 250, 0.24), 0 10px 22px rgba(8, 12, 24, 0.55);
+  }
+
+  .seven-day-card.is-selected:hover {
+    box-shadow: 0 0 0 3px var(--accent-soft), 0 18px 36px rgba(118, 189, 235, 0.36);
+  }
+
+  html[data-theme="dark"] .seven-day-card.is-selected:hover {
+    box-shadow: 0 0 0 3px var(--accent-soft), 0 18px 38px rgba(140, 203, 250, 0.28);
+  }
 }
 
 .seven-day-card:focus-visible {
@@ -1641,50 +1677,123 @@ html[data-theme="dark"] .seven-day-card.is-today {
 }
 
 /* ==========================================================================
-   About Section & Footer
+   About WeatherWise Section & Footer
    ========================================================================== */
+.about-section {
+  padding-block: 2.25rem 2.5rem;
+}
+
+.about-section-header {
+  text-align: center;
+  max-width: 640px;
+  margin-inline: auto;
+  margin-bottom: 1.75rem;
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
 .about-card {
-  padding: 1.35rem;
+  position: relative;
+  border-radius: 22px;
+  padding: 2rem 1.65rem 1.85rem;
+  border: 1px solid rgba(118, 189, 235, 0.34);
+  box-shadow: 0 12px 30px rgba(38, 54, 83, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
 }
 
-.about-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-strong);
+.about-card-sky {
+  background: linear-gradient(155deg, #FFFFFF 0%, #EDF5FD 55%, #DCEBFA 100%);
 }
 
-.about-icon {
-  display: inline-flex;
+.about-card-lavender {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F4F0FD 55%, #E9E3FA 100%);
+}
+
+.about-card-peach {
+  background: linear-gradient(155deg, #FFFFFF 0%, #FFF4EA 55%, #FFDDBD 100%);
+}
+
+html[data-theme="dark"] .about-card {
+  border-color: rgba(140, 203, 250, 0.22);
+  box-shadow: 0 14px 32px rgba(8, 12, 24, 0.42);
+}
+
+html[data-theme="dark"] .about-card-sky {
+  background: linear-gradient(155deg, rgba(31, 46, 77, 0.92) 0%, rgba(23, 36, 59, 0.95) 100%);
+}
+
+html[data-theme="dark"] .about-card-lavender {
+  background: linear-gradient(155deg, rgba(44, 42, 74, 0.92) 0%, rgba(28, 32, 58, 0.95) 100%);
+}
+
+html[data-theme="dark"] .about-card-peach {
+  background: linear-gradient(155deg, rgba(49, 44, 70, 0.92) 0%, rgba(23, 36, 59, 0.95) 100%);
+}
+
+.about-illustration-wrap {
+  width: 112px;
+  height: 112px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  margin-bottom: 0.875rem;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--accent-soft), var(--peach-soft));
-  color: var(--accent-ink);
+  margin-bottom: 0.25rem;
+  flex-shrink: 0;
 }
 
-.about-icon svg {
-  width: 1.35rem;
-  height: 1.35rem;
+.about-illustration {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.about-card h3 {
-  margin: 0 0 0.45rem;
-  font-size: 1.08rem;
-  font-weight: 800;
-}
-
-.about-card p {
+.about-card-title {
   margin: 0;
-  font-size: 0.93rem;
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 1.22rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.about-card-desc {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
   color: var(--text-secondary);
+  max-width: 32ch;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-card:hover {
+    transform: translateY(-6px) scale(1.025);
+    border-color: rgba(118, 189, 235, 0.85);
+    box-shadow: 0 18px 38px rgba(118, 189, 235, 0.32), 0 8px 18px rgba(38, 54, 83, 0.08);
+  }
+
+  html[data-theme="dark"] .about-card:hover {
+    border-color: rgba(140, 203, 250, 0.65);
+    box-shadow: 0 18px 40px rgba(140, 203, 250, 0.22), 0 10px 24px rgba(8, 12, 24, 0.55);
+  }
+
+  .about-card:hover .about-illustration {
+    transform: translateY(-6px) scale(1.06);
+  }
 }
 
 .site-footer {
@@ -1805,7 +1914,7 @@ html[data-theme="dark"] .seven-day-card.is-today {
 
   .seven-day-scroll-wrap {
     overflow-x: visible;
-    padding: 0;
+    padding: 0.5rem 0.25rem 0.85rem;
   }
 
   .seven-day-grid {
@@ -1820,6 +1929,10 @@ html[data-theme="dark"] .seven-day-card.is-today {
 
   .seven-day-detail-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   }
 }
 
@@ -1856,6 +1969,7 @@ html[data-theme="dark"] .seven-day-card.is-today {
 
   .about-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 
   .footer-inner {

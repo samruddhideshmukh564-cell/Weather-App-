@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
 </head>
 <body class="weather-bg-default">
   <!-- Accessibility Skip Link -->
@@ -534,7 +534,7 @@
     <!-- About Section -->
     <section id="about" class="about-section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header about-section-header">
           <div>
             <h2 class="section-title">About WeatherWise</h2>
             <p class="section-subtitle">Built with pure HTML5, CSS3, and Vanilla JavaScript for fast, reliable global weather intelligence.</p>
@@ -542,38 +542,46 @@
         </div>
 
         <div class="about-grid">
-          <article class="card about-card">
-            <div class="about-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
+          <article class="card about-card about-card-sky">
+            <div class="about-illustration-wrap">
+              <img
+                src="assets/images/about-globe.svg"
+                alt="3D globe illustration with sun and clouds"
+                class="about-illustration"
+                width="104"
+                height="104"
+              />
             </div>
-            <h3>Live Global Data</h3>
-            <p>Powered by OpenWeatherMap Geocoding &amp; Current Weather APIs and Open-Meteo 7-Day Forecast data for accurate real-time metrics worldwide.</p>
+            <h3 class="about-card-title">Weather Around the World</h3>
+            <p class="about-card-desc">Get real-time weather information and forecasts for cities around the world.</p>
           </article>
 
-          <article class="card about-card">
-            <div class="about-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
+          <article class="card about-card about-card-lavender">
+            <div class="about-illustration-wrap">
+              <img
+                src="assets/images/about-devices.svg"
+                alt="3D laptop and smartphone displaying a weather dashboard"
+                class="about-illustration"
+                width="104"
+                height="104"
+              />
             </div>
-            <h3>Adaptive Experience</h3>
-            <p>Responsive mobile-first layout, light and dark themes, weather-reactive backgrounds, and instant °C / °F conversion on every screen.</p>
+            <h3 class="about-card-title">Designed for Every Device</h3>
+            <p class="about-card-desc">Enjoy a smooth, responsive weather experience on desktops, tablets, and mobile devices.</p>
           </article>
 
-          <article class="card about-card">
-            <div class="about-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-              </svg>
+          <article class="card about-card about-card-peach">
+            <div class="about-illustration-wrap">
+              <img
+                src="assets/images/about-privacy.svg"
+                alt="3D shield and lock illustration"
+                class="about-illustration"
+                width="104"
+                height="104"
+              />
             </div>
-            <h3>Private &amp; Persistent</h3>
-            <p>Your favorite cities, recent searches, temperature units, and theme preferences stay neatly stored locally in your browser via LocalStorage.</p>
+            <h3 class="about-card-title">Your Weather, Your Preferences</h3>
+            <p class="about-card-desc">Save your favorite cities, recent searches, temperature units, and theme preferences locally.</p>
           </article>
         </div>
       </div>
