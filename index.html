@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WeatherWise – Smart Weather Forecast. Real-time global weather dashboard, hourly outlook, 7-day forecast, geolocation, and smart weather insights." />
+  <meta name="description" content="WeatherWise – Smart Weather Forecast. Real-time global weather dashboard, interactive hourly &amp; 7-day forecasts, Chart.js analytics, air quality, sun path, and live weather map." />
   <title>WeatherWise – Smart Weather Forecast</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
 </head>
 <body class="weather-bg-default">
   <!-- First-Time Animated Welcome Overlay -->
@@ -30,13 +30,11 @@
     </div>
 
     <div class="welcome-stage">
-      <!-- 1. WeatherWise Logo -->
       <div class="welcome-logo-row">
         <img src="assets/images/logo.svg" alt="WeatherWise logo" class="welcome-logo-img" width="46" height="46" />
         <span class="welcome-logo-text">Weather<span class="brand-accent">Wise</span></span>
       </div>
 
-      <!-- 2. Animated 3D Sun & Cloud Illustration -->
       <div class="welcome-illustration-box" aria-hidden="true">
         <svg class="welcome-hero-svg" viewBox="0 0 200 150" fill="none">
           <defs>
@@ -78,15 +76,11 @@
         </svg>
       </div>
 
-      <!-- 3. Main Heading -->
       <h1 class="welcome-heading">Weather, Made Smarter.</h1>
-
-      <!-- 4. Description -->
       <p class="welcome-description">
-        Live global forecasts, hourly trends, and 7-day outlooks crafted in a calm Soft Sky &amp; Lavender experience.
+        Live global forecasts, interactive analytics, air quality, and real-time weather maps in one calm dashboard.
       </p>
 
-      <!-- 5. Visit Website CTA -->
       <button type="button" id="visitWebsiteBtn" class="welcome-cta-btn">
         <span>Visit Website</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -98,593 +92,875 @@
   </section>
 
   <div id="appShell" class="app-shell">
-  <!-- Accessibility Skip Link -->
-  <a class="skip-link" href="#mainContent">Skip to main content</a>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
 
-  <!-- Responsive Navigation Bar -->
-  <header class="site-header" id="top">
-    <div class="container nav-container">
-      <a href="#home" class="brand" aria-label="WeatherWise Home">
-        <img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" />
-        <span class="brand-text">Weather<span class="brand-accent">Wise</span></span>
-      </a>
+    <!-- Main Navigation Header -->
+    <header class="site-header" id="top">
+      <div class="container nav-container">
+        <a href="#home" class="brand" aria-label="WeatherWise Home">
+          <img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" />
+          <span class="brand-text">Weather<span class="brand-accent">Wise</span></span>
+        </a>
 
-      <div class="nav-actions">
-        <button
-          type="button"
-          id="themeToggle"
-          class="icon-btn theme-toggle"
-          aria-label="Toggle dark mode"
-          title="Switch Light / Dark Mode"
-        >
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <span class="theme-label">Dark</span>
-        </button>
+        <nav id="navMenu" class="nav-menu" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+            <li><a href="#sevenDayForecast" class="nav-link" data-section="sevenDayForecast">Forecast</a></li>
+            <li><a href="#weatherMap" class="nav-link" data-section="weatherMap">Weather Map</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          </ul>
+        </nav>
 
-        <button
-          type="button"
-          id="navToggle"
-          class="icon-btn nav-toggle"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="navMenu"
-        >
-          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+        <div class="nav-actions">
+          <div class="unit-switch header-unit-switch" role="group" aria-label="Temperature unit">
+            <button type="button" id="unitC" class="unit-btn active" aria-pressed="true" title="Switch to Celsius">°C</button>
+            <button type="button" id="unitF" class="unit-btn" aria-pressed="false" title="Switch to Fahrenheit">°F</button>
+          </div>
 
-      <nav id="navMenu" class="nav-menu" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="#home" class="nav-link active">Home</a></li>
-          <li><a href="#sevenDayForecast" class="nav-link">Forecast</a></li>
-          <li><a href="#about" class="nav-link">About</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+          <button
+            type="button"
+            id="favoritesShortcutBtn"
+            class="icon-btn favorites-shortcut-btn"
+            aria-label="Jump to favorite cities"
+            title="Favorite Cities"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span id="favoritesCountBadge" class="fav-count-badge">0</span>
+          </button>
 
-  <main id="mainContent" class="main-content">
-    <!-- Offline Network Banner -->
-    <div id="offlineBanner" class="status-banner status-offline hidden" role="alert" aria-live="assertive">
-      <div class="container banner-inner">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="1" y1="1" x2="23" y2="23"></line>
-          <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
-          <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
-          <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
-          <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
-          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-          <line x1="12" y1="20" x2="12.01" y2="20"></line>
-        </svg>
-        <span>No internet connection detected. Please check your network and try again.</span>
-      </div>
-    </div>
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn theme-toggle"
+            aria-label="Toggle dark mode"
+            title="Switch Light / Dark Mode"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="theme-label">Dark</span>
+          </button>
 
-    <!-- Search & Controls Hero Section -->
-    <section id="home" class="search-section">
-      <div class="container">
-        <div class="hero-intro">
-          <p class="hero-badge">Real-Time Global Weather</p>
-          <h1 class="hero-title">Smart Forecasts, Wherever You Are</h1>
-          <p class="hero-subtitle">Search any city worldwide for live conditions, hourly-derived 5-day outlooks, and local time insights.</p>
+          <button
+            type="button"
+            id="navToggle"
+            class="icon-btn nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="navMenu"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
+      </div>
+    </header>
 
-        <div class="search-panel card">
-          <form id="searchForm" class="search-form" role="search" novalidate>
-            <div class="search-input-wrap">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <label for="cityInput" class="sr-only">Search city name</label>
-              <input
-                type="search"
-                id="cityInput"
-                class="search-input"
-                placeholder="Search any city worldwide (e.g., London, Tokyo, New York)..."
-                autocomplete="off"
-                spellcheck="false"
-                enterkeyhint="search"
-              />
-              <button type="button" id="clearInputBtn" class="clear-input-btn hidden" aria-label="Clear search input" title="Clear">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
+    <main id="mainContent" class="main-content">
+      <!-- Offline Network Banner -->
+      <div id="offlineBanner" class="status-banner status-offline hidden" role="alert" aria-live="assertive">
+        <div class="container banner-inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+            <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+            <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+            <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+            <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+          </svg>
+          <span>No internet connection detected. Please check your network and try again.</span>
+        </div>
+      </div>
+
+      <!-- Smart Search & Top Controls -->
+      <section id="home" class="search-section">
+        <div class="container">
+          <div class="hero-intro">
+            <p class="hero-badge">Real-Time Global Weather</p>
+            <h1 class="hero-title">Smart Forecasts, Wherever You Are</h1>
+            <p class="hero-subtitle">Search any city worldwide for live conditions, hourly analytics, air quality, and 7-day outlooks.</p>
+          </div>
+
+          <div class="search-panel card">
+            <form id="searchForm" class="search-form" role="search" novalidate>
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-              </button>
-            </div>
-
-            <div class="search-buttons">
-              <button type="submit" id="searchBtn" class="btn btn-primary">
-                <span>Search</span>
-              </button>
-              <button type="button" id="geoBtn" class="btn btn-secondary" title="Use your current GPS location">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
-                </svg>
-                <span>My Location</span>
-              </button>
-              <div class="unit-switch" role="group" aria-label="Temperature unit">
-                <button type="button" id="unitC" class="unit-btn active" aria-pressed="true">°C</button>
-                <button type="button" id="unitF" class="unit-btn" aria-pressed="false">°F</button>
-              </div>
-            </div>
-          </form>
-
-          <!-- Saved Favorites & Recent Searches -->
-          <div id="savedLists" class="saved-lists hidden">
-            <div id="favoritesBlock" class="saved-group hidden">
-              <div class="saved-header">
-                <span class="saved-title">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                <label for="cityInput" class="sr-only">Search city name</label>
+                <input
+                  type="search"
+                  id="cityInput"
+                  class="search-input"
+                  placeholder="Search any city worldwide (e.g., London, Tokyo, New York)..."
+                  autocomplete="off"
+                  spellcheck="false"
+                  enterkeyhint="search"
+                  aria-autocomplete="list"
+                  aria-controls="searchSuggestions"
+                  aria-expanded="false"
+                />
+                <button type="button" id="clearInputBtn" class="clear-input-btn hidden" aria-label="Clear search input" title="Clear">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
-                  Favorite Cities
-                </span>
-              </div>
-              <div id="favoritesList" class="chip-list" role="list"></div>
-            </div>
+                </button>
 
-            <div id="recentBlock" class="saved-group hidden">
-              <div class="saved-header">
-                <span class="saved-title">
+                <!-- Autocomplete City Suggestions Dropdown -->
+                <ul id="searchSuggestions" class="search-suggestions hidden" role="listbox" aria-label="Matching cities"></ul>
+              </div>
+
+              <div class="search-buttons">
+                <button type="submit" id="searchBtn" class="btn btn-primary">
+                  <span>Search</span>
+                </button>
+                <button type="button" id="geoBtn" class="btn btn-secondary" title="Use your current GPS location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                  </svg>
+                  <span>My Location</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Recent Search History -->
+            <div id="savedLists" class="saved-lists hidden">
+              <div id="recentBlock" class="saved-group hidden">
+                <div class="saved-header">
+                  <span class="saved-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Recent Searches
+                  </span>
+                  <button type="button" id="clearRecentBtn" class="text-btn">Clear History</button>
+                </div>
+                <div id="recentList" class="chip-list" role="list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- API Key Setup Card -->
+      <section id="apiKeyNotice" class="container hidden" aria-live="polite">
+        <div class="card notice-card">
+          <div class="notice-content">
+            <div class="notice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+              </svg>
+            </div>
+            <div>
+              <h2>OpenWeatherMap API Key Required</h2>
+              <p>
+                WeatherWise only displays real live weather data. Add your free OpenWeatherMap API key in
+                <code>js/script.js</code> (<code>OPENWEATHER_API_KEY</code>) or paste it below to save it in your browser.
+              </p>
+              <form id="apiKeyForm" class="api-key-form">
+                <label for="apiKeyInput" class="sr-only">OpenWeatherMap API Key</label>
+                <input
+                  type="password"
+                  id="apiKeyInput"
+                  class="api-key-input"
+                  placeholder="Paste OpenWeatherMap API key..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-primary">Save &amp; Connect</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skeleton Loading State -->
+      <section id="loadingState" class="container state-section hidden" aria-live="polite" aria-busy="true">
+        <div class="skeleton-dashboard">
+          <div class="card skeleton-hero">
+            <div class="skeleton-line skeleton-w-45"></div>
+            <div class="skeleton-line skeleton-w-30"></div>
+            <div class="skeleton-hero-mid">
+              <div class="skeleton-temp-block"></div>
+              <div class="skeleton-orb"></div>
+            </div>
+            <div class="skeleton-line skeleton-w-80"></div>
+          </div>
+          <div class="skeleton-metrics">
+            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
+            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
+            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
+            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
+            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
+            <div class="card skeleton-metric"><div class="skeleton-line skeleton-w-50"></div><div class="skeleton-line skeleton-w-70"></div></div>
+          </div>
+        </div>
+        <div class="loading-caption">
+          <div class="spinner spinner-sm" aria-hidden="true"></div>
+          <span>Fetching live weather, air quality, and forecast analytics...</span>
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <section id="errorState" class="container state-section hidden" role="alert" aria-live="assertive">
+        <div class="card state-card error-card">
+          <div class="error-illustration-wrap" aria-hidden="true">
+            <img src="assets/images/stormy.svg" alt="" class="state-illustration" width="54" height="54" />
+          </div>
+          <h2 id="errorTitle" class="state-title">Unable to Fetch Weather</h2>
+          <p id="errorMessage" class="state-desc">Please check the city name and try again.</p>
+          <div class="state-actions">
+            <button type="button" id="retryBtn" class="btn btn-primary">Try Again</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Initial Empty / Welcome State -->
+      <section id="welcomeState" class="container state-section hidden">
+        <div class="card state-card welcome-card">
+          <div class="welcome-orb" aria-hidden="true">
+            <img src="assets/images/partly-cloudy.svg" alt="WeatherWise forecast illustration" class="welcome-img" width="76" height="76" />
+          </div>
+          <h2 class="state-title">Ready to Check the Skies?</h2>
+          <p class="state-desc">Search any city above or tap <strong>My Location</strong> to load live conditions, charts, air quality, and your 7-day forecast.</p>
+        </div>
+      </section>
+
+      <!-- Main Weather Dashboard -->
+      <section id="weatherDashboard" class="dashboard-section hidden" aria-live="polite">
+        <div class="container">
+          <div class="dashboard-grid bento-dashboard-grid">
+            <!-- Prominent Hero Current Weather Card -->
+            <article class="card current-hero-card">
+              <div class="current-top">
+                <div>
+                  <div class="location-row">
+                    <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <h2 id="cityName" class="city-heading">--</h2>
+                  </div>
+                  <p id="cityLocalTime" class="local-time">--</p>
+                </div>
+
+                <button
+                  type="button"
+                  id="favoriteBtn"
+                  class="favorite-btn"
+                  aria-label="Add city to favorites"
+                  aria-pressed="false"
+                  title="Save to favorites"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                  <span class="favorite-btn-text">Save</span>
+                </button>
+              </div>
+
+              <div class="current-main">
+                <div class="temp-showcase">
+                  <span id="currentTemp" class="current-temp">--°</span>
+                  <div class="condition-stack">
+                    <span id="weatherCondition" class="condition-badge">--</span>
+                    <p id="weatherDescription" class="condition-desc">--</p>
+                  </div>
+                  <div class="hero-quick-meta">
+                    <span class="hero-pill">Feels like <strong id="heroFeelsLike">--</strong></span>
+                    <span class="hero-pill">H/L <strong id="heroTempMinMax">--</strong></span>
+                  </div>
+                </div>
+
+                <div class="weather-visual">
+                  <div class="weather-visual-orb">
+                    <img id="currentIcon" src="assets/images/sunny.svg" alt="Current weather condition icon" class="current-weather-icon" width="116" height="116" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="tip-box" role="note">
+                <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                  <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+                </svg>
+                <p id="weatherTip" class="tip-text">--</p>
+              </div>
+
+              <!-- Weather Details Expansion Control -->
+              <div class="hero-expand-wrap">
+                <button
+                  type="button"
+                  id="toggleHeroDetailsBtn"
+                  class="hero-expand-btn"
+                  aria-expanded="false"
+                  aria-controls="heroExtraDetails"
+                >
+                  <span>More Live Conditions</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div id="heroExtraDetails" class="hero-extra-details hidden">
+                  <div class="extra-stat">
+                    <span>Cloud Cover</span>
+                    <strong id="extraClouds">--</strong>
+                  </div>
+                  <div class="extra-stat">
+                    <span>Wind Gust</span>
+                    <strong id="extraGust">--</strong>
+                  </div>
+                  <div class="extra-stat">
+                    <span>Coordinates</span>
+                    <strong id="extraCoords">--</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9 Weather Information Cards -->
+            <div class="metrics-grid" aria-label="Current Weather Details">
+              <article class="card metric-card" data-tooltip="Perceived temperature factoring humidity and wind" title="Perceived temperature factoring humidity and wind">
+                <div class="metric-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                  </svg>
+                  <span>Feels Like</span>
+                </div>
+                <p id="feelsLike" class="metric-value">--</p>
+                <span id="feelsLikeNote" class="metric-note">--</span>
+              </article>
+
+              <article class="card metric-card" data-tooltip="Relative moisture in the air" title="Relative moisture in the air">
+                <div class="metric-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                  <span>Humidity</span>
+                </div>
+                <p id="humidity" class="metric-value">--</p>
+                <span id="humidityNote" class="metric-note">--</span>
+              </article>
+
+              <article class="card metric-card" data-tooltip="Current surface wind speed" title="Current surface wind speed">
+                <div class="metric-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                  </svg>
+                  <span>Wind Speed</span>
+                </div>
+                <p id="windSpeed" class="metric-value">--</p>
+                <span id="windSpeedNote" class="metric-note">--</span>
+              </article>
+
+              <article class="card metric-card" data-tooltip="Compass bearing the wind is blowing from" title="Compass bearing the wind is blowing from">
+                <div class="metric-header">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
                   </svg>
-                  Recent Searches
-                </span>
-                <button type="button" id="clearRecentBtn" class="text-btn">Clear</button>
-              </div>
-              <div id="recentList" class="chip-list" role="list"></div>
+                  <span>Wind Direction</span>
+                </div>
+                <p id="windDirection" class="metric-value">--</p>
+                <span id="windDirNote" class="metric-note">--</span>
+              </article>
+
+              <article class="card metric-card" data-tooltip="Sea-level barometric pressure in hPa" title="Sea-level barometric pressure in hPa">
+                <div class="metric-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                  </svg>
+                  <span>Pressure</span>
+                </div>
+                <p id="pressure" class="metric-value">--</p>
+                <span id="pressureNote" class="metric-note">--</span>
+              </article>
+
+              <article class="card metric-card" data-tooltip="Horizontal sight distance" title="Horizontal sight distance">
+                <div class="metric-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <span>Visibility</span>
+                </div>
+                <p id="visibility" class="metric-value">--</p>
+                <span id="visibilityNote" class="metric-note">--</span>
+              </article>
+
+              <article class="card metric-card" data-tooltip="Current solar ultraviolet radiation index" title="Current solar ultraviolet radiation index">
+                <div class="metric-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                  </svg>
+                  <span>UV Index</span>
+                </div>
+                <p id="uvIndex" class="metric-value">--</p>
+                <span id="uvNote" class="metric-note">--</span>
+              </article>
+
+              <article class="card metric-card" data-tooltip="Local sunrise time at selected city" title="Local sunrise time at selected city">
+                <div class="metric-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 18a5 5 0 0 0-10 0"></path>
+                    <line x1="12" y1="2" x2="12" y2="9"></line>
+                    <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
+                    <line x1="1" y1="18" x2="3" y2="18"></line>
+                    <line x1="21" y1="18" x2="23" y2="18"></line>
+                    <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
+                    <line x1="23" y1="22" x2="1" y2="22"></line>
+                    <polyline points="8 6 12 2 16 6"></polyline>
+                  </svg>
+                  <span>Sunrise</span>
+                </div>
+                <p id="sunrise" class="metric-value">--</p>
+                <span class="metric-note">City local time</span>
+              </article>
+
+              <article class="card metric-card" data-tooltip="Local sunset time at selected city" title="Local sunset time at selected city">
+                <div class="metric-header">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 18a5 5 0 0 0-10 0"></path>
+                    <line x1="12" y1="9" x2="12" y2="2"></line>
+                    <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
+                    <line x1="1" y1="18" x2="3" y2="18"></line>
+                    <line x1="21" y1="18" x2="23" y2="18"></line>
+                    <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
+                    <line x1="23" y1="22" x2="1" y2="22"></line>
+                    <polyline points="16 5 12 9 8 5"></polyline>
+                  </svg>
+                  <span>Sunset</span>
+                </div>
+                <p id="sunset" class="metric-value">--</p>
+                <span class="metric-note">City local time</span>
+              </article>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- API Key Setup Card (Shown when key is missing or unauthorized) -->
-    <section id="apiKeyNotice" class="container hidden" aria-live="polite">
-      <div class="card notice-card">
-        <div class="notice-content">
-          <div class="notice-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
-            </svg>
+      <!-- Favorite Cities Live Preview Cards -->
+      <section id="favoritesSection" class="favorites-section" aria-live="polite">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <h2 class="section-title">Favorite Cities</h2>
+              <p class="section-subtitle">Quickly switch between your saved locations with live temperature previews.</p>
+            </div>
           </div>
-          <div>
-            <h2>OpenWeatherMap API Key Required</h2>
-            <p>
-              WeatherWise only displays real live weather data. Add your free OpenWeatherMap API key in
-              <code>js/script.js</code> (<code>OPENWEATHER_API_KEY</code>) or paste it below to save it in your browser for testing.
-            </p>
-            <form id="apiKeyForm" class="api-key-form">
-              <label for="apiKeyInput" class="sr-only">OpenWeatherMap API Key</label>
-              <input
-                type="password"
-                id="apiKeyInput"
-                class="api-key-input"
-                placeholder="Paste OpenWeatherMap API key..."
-                autocomplete="off"
-              />
-              <button type="submit" class="btn btn-primary">Save &amp; Connect</button>
-            </form>
+
+          <div id="favoritesEmpty" class="card forecast-empty empty-with-icon">
+            <img src="assets/images/sunny.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
+            <p>Click <strong>Save</strong> on any city dashboard to pin quick-switch weather cards here.</p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Loading State -->
-    <section id="loadingState" class="container state-section hidden" aria-live="polite" aria-busy="true">
-      <div class="card state-card">
-        <div class="loading-illustration-wrap" aria-hidden="true">
-          <img src="assets/images/sunny.svg" alt="" class="state-illustration floating-soft" width="56" height="56" />
-          <div class="spinner"></div>
+          <div id="favoritesGrid" class="favorites-grid hidden" role="list" aria-label="Favorite cities preview cards"></div>
         </div>
-        <p class="state-title">Fetching Live Weather...</p>
-        <p class="state-desc">Connecting for real-time conditions, hourly outlook, and 7-day forecast.</p>
-      </div>
-    </section>
+      </section>
 
-    <!-- Error State -->
-    <section id="errorState" class="container state-section hidden" role="alert" aria-live="assertive">
-      <div class="card state-card error-card">
-        <div class="error-illustration-wrap" aria-hidden="true">
-          <img src="assets/images/stormy.svg" alt="" class="state-illustration" width="54" height="54" />
-        </div>
-        <h2 id="errorTitle" class="state-title">Unable to Fetch Weather</h2>
-        <p id="errorMessage" class="state-desc">Please check the city name and try again.</p>
-        <div class="state-actions">
-          <button type="button" id="retryBtn" class="btn btn-primary">Try Again</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Initial Welcome Prompt (Shown before first search if no cached city) -->
-    <section id="welcomeState" class="container state-section hidden">
-      <div class="card state-card welcome-card">
-        <div class="welcome-orb" aria-hidden="true">
-          <img src="assets/images/partly-cloudy.svg" alt="WeatherWise forecast illustration" class="welcome-img" width="76" height="76" />
-        </div>
-        <h2 class="state-title">Ready to Check the Skies?</h2>
-        <p class="state-desc">Enter any city above or tap <strong>My Location</strong> to load live weather, hourly trends, and your 7-day forecast.</p>
-      </div>
-    </section>
-
-    <!-- Current Weather Dashboard -->
-    <section id="weatherDashboard" class="dashboard-section hidden" aria-live="polite">
-      <div class="container">
-        <div class="dashboard-grid">
-          <!-- Primary Current Temperature Highlight Card -->
-          <article class="card current-hero-card">
-            <div class="current-top">
-              <div>
-                <div class="location-row">
-                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                  <h2 id="cityName" class="city-heading">--</h2>
-                </div>
-                <p id="cityLocalTime" class="local-time">--</p>
-              </div>
-
-              <button
-                type="button"
-                id="favoriteBtn"
-                class="favorite-btn"
-                aria-label="Add city to favorites"
-                aria-pressed="false"
-                title="Save to favorites"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      <!-- Hourly Weather Forecast -->
+      <section id="hourlyForecast" class="hourly-section" aria-live="polite">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <h2 class="section-title">Hourly Forecast</h2>
+              <p class="section-subtitle">Next 24 hours of live temperature changes, weather conditions, and rain probability.</p>
+            </div>
+            <div class="scroll-controls" aria-label="Hourly forecast scroll controls">
+              <button type="button" id="hourlyPrevBtn" class="scroll-ctrl-btn" aria-label="Scroll hourly forecast left" title="Previous hours">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
-                <span class="favorite-btn-text">Save</span>
+              </button>
+              <button type="button" id="hourlyNextBtn" class="scroll-ctrl-btn" aria-label="Scroll hourly forecast right" title="Next hours">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
               </button>
             </div>
+          </div>
 
-            <div class="current-main">
-              <div class="temp-showcase">
-                <span id="currentTemp" class="current-temp">--°</span>
-                <div class="condition-stack">
-                  <span id="weatherCondition" class="condition-badge">--</span>
-                  <p id="weatherDescription" class="condition-desc">--</p>
-                </div>
-              </div>
+          <div id="hourlyPlaceholder" class="card forecast-empty empty-with-icon">
+            <img src="assets/images/clear-night.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
+            <p>Search for a city or use your current location to view the hourly forecast.</p>
+          </div>
 
-              <div class="weather-visual">
-                <div class="weather-visual-orb">
-                  <img id="currentIcon" src="assets/images/sunny.svg" alt="Current weather condition icon" class="current-weather-icon" width="116" height="116" />
-                </div>
-              </div>
+          <div id="hourlyLoading" class="card state-card seven-day-state hidden" aria-busy="true">
+            <div class="loading-illustration-wrap" aria-hidden="true">
+              <img src="assets/images/partly-cloudy.svg" alt="" class="state-illustration floating-soft" width="46" height="46" />
+              <div class="spinner"></div>
             </div>
+            <p class="state-title">Loading Hourly Forecast...</p>
+          </div>
 
-            <!-- Weather-Based Motivational Tip -->
-            <div class="tip-box" role="note">
-              <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 18h6"></path>
-                <path d="M10 22h4"></path>
-                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+          <div id="hourlyError" class="card state-card error-card seven-day-state hidden" role="alert">
+            <img src="assets/images/rainy.svg" alt="" class="state-illustration" width="44" height="44" />
+            <h3 class="state-title">Hourly Forecast Unavailable</h3>
+            <p id="hourlyErrorMsg" class="state-desc">Unable to load hourly forecast data right now.</p>
+          </div>
+
+          <div id="hourlyContent" class="hourly-scroll-wrap hidden">
+            <div id="hourlyGrid" class="hourly-grid" role="list" aria-label="Hourly Forecast Cards"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 7-Day Weather Forecast -->
+      <section id="sevenDayForecast" class="seven-day-section" aria-live="polite">
+        <div class="container">
+          <div class="section-header seven-day-header">
+            <div>
+              <h2 class="section-title">7-Day Weather Forecast</h2>
+              <p class="section-subtitle">Click any day card to inspect detailed rain probability, wind, UV index, and temperature range.</p>
+            </div>
+            <span id="sevenDayRangeBadge" class="seven-day-range-badge hidden"></span>
+          </div>
+
+          <div id="sevenDayPlaceholder" class="card forecast-empty empty-with-icon">
+            <img src="assets/images/sunny.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
+            <p>Search for a city or use your current location to view the 7-day forecast.</p>
+          </div>
+
+          <div id="sevenDayLoading" class="card state-card seven-day-state hidden" aria-busy="true">
+            <div class="loading-illustration-wrap" aria-hidden="true">
+              <img src="assets/images/cloudy.svg" alt="" class="state-illustration floating-soft" width="48" height="48" />
+              <div class="spinner"></div>
+            </div>
+            <p class="state-title">Loading 7-Day Forecast...</p>
+            <p class="state-desc">Fetching daily highs, lows, and precipitation probabilities.</p>
+          </div>
+
+          <div id="sevenDayError" class="card state-card error-card seven-day-state hidden" role="alert">
+            <div class="error-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
               </svg>
-              <p id="weatherTip" class="tip-text">--</p>
             </div>
-          </article>
-
-          <!-- Detailed Current Weather Metrics Grid -->
-          <div class="metrics-grid" aria-label="Current Weather Details">
-            <article class="card metric-card">
-              <div class="metric-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
-                </svg>
-                <span>Feels Like</span>
-              </div>
-              <p id="feelsLike" class="metric-value">--</p>
-            </article>
-
-            <article class="card metric-card">
-              <div class="metric-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                  <polyline points="17 6 23 6 23 12"></polyline>
-                </svg>
-                <span>Min / Max</span>
-              </div>
-              <p id="tempMinMax" class="metric-value">--</p>
-            </article>
-
-            <article class="card metric-card">
-              <div class="metric-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                </svg>
-                <span>Humidity</span>
-              </div>
-              <p id="humidity" class="metric-value">--</p>
-            </article>
-
-            <article class="card metric-card">
-              <div class="metric-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
-                </svg>
-                <span>Wind Speed</span>
-              </div>
-              <p id="windSpeed" class="metric-value">--</p>
-            </article>
-
-            <article class="card metric-card">
-              <div class="metric-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="M12 6v6l4 2"></path>
-                </svg>
-                <span>Pressure</span>
-              </div>
-              <p id="pressure" class="metric-value">--</p>
-            </article>
-
-            <article class="card metric-card">
-              <div class="metric-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <span>Visibility</span>
-              </div>
-              <p id="visibility" class="metric-value">--</p>
-            </article>
-
-            <article class="card metric-card">
-              <div class="metric-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17 18a5 5 0 0 0-10 0"></path>
-                  <line x1="12" y1="2" x2="12" y2="9"></line>
-                  <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
-                  <line x1="1" y1="18" x2="3" y2="18"></line>
-                  <line x1="21" y1="18" x2="23" y2="18"></line>
-                  <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
-                  <line x1="23" y1="22" x2="1" y2="22"></line>
-                  <polyline points="8 6 12 2 16 6"></polyline>
-                </svg>
-                <span>Sunrise</span>
-              </div>
-              <p id="sunrise" class="metric-value">--</p>
-            </article>
-
-            <article class="card metric-card">
-              <div class="metric-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17 18a5 5 0 0 0-10 0"></path>
-                  <line x1="12" y1="9" x2="12" y2="2"></line>
-                  <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
-                  <line x1="1" y1="18" x2="3" y2="18"></line>
-                  <line x1="21" y1="18" x2="23" y2="18"></line>
-                  <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
-                  <line x1="23" y1="22" x2="1" y2="22"></line>
-                  <polyline points="16 5 12 9 8 5"></polyline>
-                </svg>
-                <span>Sunset</span>
-              </div>
-              <p id="sunset" class="metric-value">--</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Hourly Forecast Section -->
-    <section id="hourlyForecast" class="hourly-section" aria-live="polite">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Hourly Forecast</h2>
-            <p class="section-subtitle">Next 24 hours of live temperature changes, weather conditions, and rain probability.</p>
-          </div>
-        </div>
-
-        <div id="hourlyPlaceholder" class="card forecast-empty empty-with-icon">
-          <img src="assets/images/clear-night.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
-          <p>Search for a city or use your current location to view the hourly forecast.</p>
-        </div>
-
-        <div id="hourlyLoading" class="card state-card seven-day-state hidden" aria-busy="true">
-          <div class="loading-illustration-wrap" aria-hidden="true">
-            <img src="assets/images/partly-cloudy.svg" alt="" class="state-illustration floating-soft" width="46" height="46" />
-            <div class="spinner"></div>
-          </div>
-          <p class="state-title">Loading Hourly Forecast...</p>
-        </div>
-
-        <div id="hourlyError" class="card state-card error-card seven-day-state hidden" role="alert">
-          <img src="assets/images/rainy.svg" alt="" class="state-illustration" width="44" height="44" />
-          <h3 class="state-title">Hourly Forecast Unavailable</h3>
-          <p id="hourlyErrorMsg" class="state-desc">Unable to load hourly forecast data right now.</p>
-        </div>
-
-        <div id="hourlyContent" class="hourly-scroll-wrap hidden">
-          <div id="hourlyGrid" class="hourly-grid" role="list" aria-label="Hourly Forecast Cards"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7-Day Weather Forecast Section -->
-    <section id="sevenDayForecast" class="seven-day-section" aria-live="polite">
-      <div class="container">
-        <div class="section-header seven-day-header">
-          <div>
-            <h2 class="section-title">7-Day Weather Forecast</h2>
-            <p class="section-subtitle">Click any day card to inspect detailed rain probability, wind, UV index, and temperature range.</p>
-          </div>
-          <span id="sevenDayRangeBadge" class="seven-day-range-badge hidden"></span>
-        </div>
-
-        <div id="sevenDayPlaceholder" class="card forecast-empty empty-with-icon">
-          <img src="assets/images/sunny.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
-          <p>Search for a city or use your current location to view the 7-day forecast.</p>
-        </div>
-
-        <div id="sevenDayLoading" class="card state-card seven-day-state hidden" aria-busy="true">
-          <div class="loading-illustration-wrap" aria-hidden="true">
-            <img src="assets/images/cloudy.svg" alt="" class="state-illustration floating-soft" width="48" height="48" />
-            <div class="spinner"></div>
-          </div>
-          <p class="state-title">Loading 7-Day Forecast...</p>
-          <p class="state-desc">Fetching daily highs, lows, and precipitation probabilities.</p>
-        </div>
-
-        <div id="sevenDayError" class="card state-card error-card seven-day-state hidden" role="alert">
-          <div class="error-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-          </div>
-          <h3 class="state-title">7-Day Forecast Unavailable</h3>
-          <p id="sevenDayErrorMsg" class="state-desc">Unable to load the 7-day outlook right now.</p>
-          <div class="state-actions">
-            <button type="button" id="sevenDayRetryBtn" class="btn btn-primary">Retry 7-Day Forecast</button>
-          </div>
-        </div>
-
-        <div id="sevenDayContent" class="seven-day-content hidden">
-          <div class="seven-day-scroll-wrap">
-            <div id="sevenDayGrid" class="seven-day-grid" role="list" aria-label="7-Day Forecast Cards"></div>
+            <h3 class="state-title">7-Day Forecast Unavailable</h3>
+            <p id="sevenDayErrorMsg" class="state-desc">Unable to load the 7-day outlook right now.</p>
+            <div class="state-actions">
+              <button type="button" id="sevenDayRetryBtn" class="btn btn-primary">Retry 7-Day Forecast</button>
+            </div>
           </div>
 
-          <article id="sevenDayDetailPanel" class="card seven-day-detail hidden" aria-label="Selected Day Weather Details">
-            <div class="seven-day-detail-top">
-              <div class="seven-day-detail-title-group">
-                <img id="detailIcon" src="assets/images/sunny.svg" alt="" class="seven-day-detail-icon" width="56" height="56" />
-                <div>
-                  <div class="seven-day-detail-heading-row">
-                    <h3 id="detailDayTitle" class="seven-day-detail-day">--</h3>
-                    <span id="detailTodayBadge" class="today-pill hidden">Today</span>
+          <div id="sevenDayContent" class="seven-day-content hidden">
+            <div class="seven-day-scroll-wrap">
+              <div id="sevenDayGrid" class="seven-day-grid" role="list" aria-label="7-Day Forecast Cards"></div>
+            </div>
+
+            <article id="sevenDayDetailPanel" class="card seven-day-detail hidden" aria-label="Selected Day Weather Details">
+              <div class="seven-day-detail-top">
+                <div class="seven-day-detail-title-group">
+                  <img id="detailIcon" src="assets/images/sunny.svg" alt="" class="seven-day-detail-icon" width="56" height="56" />
+                  <div>
+                    <div class="seven-day-detail-heading-row">
+                      <h3 id="detailDayTitle" class="seven-day-detail-day">--</h3>
+                      <span id="detailTodayBadge" class="today-pill hidden">Today</span>
+                    </div>
+                    <p id="detailCondition" class="seven-day-detail-cond">--</p>
                   </div>
-                  <p id="detailCondition" class="seven-day-detail-cond">--</p>
+                </div>
+                <div class="seven-day-detail-temp-summary">
+                  <span id="detailHighLow" class="seven-day-detail-temps">-- / --</span>
+                  <span class="seven-day-detail-caption">Max / Min</span>
                 </div>
               </div>
-              <div class="seven-day-detail-temp-summary">
-                <span id="detailHighLow" class="seven-day-detail-temps">-- / --</span>
-                <span class="seven-day-detail-caption">Max / Min</span>
-              </div>
-            </div>
 
-            <div class="seven-day-detail-grid">
-              <div class="detail-stat">
-                <span class="detail-stat-label">Feels Like Range</span>
-                <strong id="detailFeelsLike" class="detail-stat-value">--</strong>
+              <div class="seven-day-detail-grid">
+                <div class="detail-stat">
+                  <span class="detail-stat-label">Feels Like Range</span>
+                  <strong id="detailFeelsLike" class="detail-stat-value">--</strong>
+                </div>
+                <div class="detail-stat">
+                  <span class="detail-stat-label">Rain Probability</span>
+                  <strong id="detailRainChance" class="detail-stat-value">--</strong>
+                </div>
+                <div class="detail-stat">
+                  <span class="detail-stat-label">Precipitation</span>
+                  <strong id="detailRainAmount" class="detail-stat-value">--</strong>
+                </div>
+                <div class="detail-stat">
+                  <span class="detail-stat-label">Max Wind</span>
+                  <strong id="detailWindMax" class="detail-stat-value">--</strong>
+                </div>
+                <div class="detail-stat">
+                  <span class="detail-stat-label">UV Index Max</span>
+                  <strong id="detailUvMax" class="detail-stat-value">--</strong>
+                </div>
+                <div class="detail-stat">
+                  <span class="detail-stat-label">Sunrise / Sunset</span>
+                  <strong id="detailSunTimes" class="detail-stat-value">--</strong>
+                </div>
               </div>
-              <div class="detail-stat">
-                <span class="detail-stat-label">Rain Probability</span>
-                <strong id="detailRainChance" class="detail-stat-value">--</strong>
-              </div>
-              <div class="detail-stat">
-                <span class="detail-stat-label">Precipitation</span>
-                <strong id="detailRainAmount" class="detail-stat-value">--</strong>
-              </div>
-              <div class="detail-stat">
-                <span class="detail-stat-label">Max Wind</span>
-                <strong id="detailWindMax" class="detail-stat-value">--</strong>
-              </div>
-              <div class="detail-stat">
-                <span class="detail-stat-label">UV Index Max</span>
-                <strong id="detailUvMax" class="detail-stat-value">--</strong>
-              </div>
-              <div class="detail-stat">
-                <span class="detail-stat-label">Sunrise / Sunset</span>
-                <strong id="detailSunTimes" class="detail-stat-value">--</strong>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about-section">
-      <div class="container">
-        <div class="section-header about-section-header">
-          <div>
-            <h2 class="section-title">About WeatherWise</h2>
-            <p class="section-subtitle">Built with pure HTML5, CSS3, and Vanilla JavaScript for fast, reliable global weather intelligence.</p>
+            </article>
           </div>
         </div>
+      </section>
 
-        <div class="about-grid">
-          <article class="card about-card about-card-sky">
-            <div class="about-illustration-wrap">
-              <img
-                src="assets/images/about-globe.svg"
-                alt="3D globe illustration with sun and clouds"
-                class="about-illustration"
-                width="104"
-                height="104"
-              />
+      <!-- Interactive Weather Analytics (Chart.js) -->
+      <section id="weatherAnalytics" class="analytics-section" aria-live="polite">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <h2 class="section-title">Weather Analytics</h2>
+              <p class="section-subtitle">24-hour interactive trends powered by live hourly forecast data.</p>
             </div>
-            <h3 class="about-card-title">Weather Around the World</h3>
-            <p class="about-card-desc">Get real-time weather information and forecasts for cities around the world.</p>
-          </article>
+            <div id="chartTabs" class="chart-tabs" role="tablist" aria-label="Weather analytics metric">
+              <button type="button" class="chart-tab active" role="tab" aria-selected="true" data-chart="temperature">Temperature</button>
+              <button type="button" class="chart-tab" role="tab" aria-selected="false" data-chart="humidity">Humidity</button>
+              <button type="button" class="chart-tab" role="tab" aria-selected="false" data-chart="wind">Wind Speed</button>
+              <button type="button" class="chart-tab" role="tab" aria-selected="false" data-chart="rain">Rain Probability</button>
+            </div>
+          </div>
 
-          <article class="card about-card about-card-lavender">
-            <div class="about-illustration-wrap">
-              <img
-                src="assets/images/about-devices.svg"
-                alt="3D laptop and smartphone displaying a weather dashboard"
-                class="about-illustration"
-                width="104"
-                height="104"
-              />
-            </div>
-            <h3 class="about-card-title">Designed for Every Device</h3>
-            <p class="about-card-desc">Enjoy a smooth, responsive weather experience on desktops, tablets, and mobile devices.</p>
-          </article>
+          <div id="analyticsPlaceholder" class="card forecast-empty empty-with-icon">
+            <img src="assets/images/partly-cloudy.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
+            <p>Search for a city to explore interactive temperature, humidity, wind, and rain probability charts.</p>
+          </div>
 
-          <article class="card about-card about-card-peach">
-            <div class="about-illustration-wrap">
-              <img
-                src="assets/images/about-privacy.svg"
-                alt="3D shield and lock illustration"
-                class="about-illustration"
-                width="104"
-                height="104"
-              />
+          <div id="analyticsCard" class="card analytics-card hidden">
+            <div class="analytics-canvas-wrap">
+              <canvas id="weatherChart" aria-label="24-hour weather analytics chart"></canvas>
             </div>
-            <h3 class="about-card-title">Your Weather, Your Preferences</h3>
-            <p class="about-card-desc">Save your favorite cities, recent searches, temperature units, and theme preferences locally.</p>
-          </article>
+            <p id="analyticsUnavailableMsg" class="analytics-fallback hidden">Chart visualization unavailable offline. Numeric forecast cards above remain live.</p>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/images/logo.svg" alt="" width="24" height="24" />
-        <span><strong>WeatherWise</strong> – Smart Weather Forecast</span>
+      <!-- Smart Weather Insights Trio: Air Quality, Sunrise/Sunset Arc, Weather Insights -->
+      <section id="smartInsights" class="smart-section" aria-live="polite">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Smart Weather Insights</h2>
+              <p class="section-subtitle">Live air quality, solar timeline, and day-over-day meteorological guidance.</p>
+            </div>
+          </div>
+
+          <div id="smartPlaceholder" class="card forecast-empty empty-with-icon">
+            <img src="assets/images/cloudy.svg" alt="" class="empty-mini-illustration" width="40" height="40" />
+            <p>Load a city to view Air Quality (AQI, PM2.5, PM10), Sunrise/Sunset path, and Weather Insights.</p>
+          </div>
+
+          <div id="smartGrid" class="smart-grid hidden">
+            <!-- A. Air Quality Card -->
+            <article id="airQualityCard" class="card smart-card">
+              <div class="smart-card-header">
+                <h3>Air Quality Index</h3>
+                <span id="aqiBadge" class="aqi-badge">--</span>
+              </div>
+              <div class="aqi-main">
+                <span id="aqiValue" class="aqi-number">--</span>
+                <div>
+                  <p id="aqiCategory" class="aqi-category">--</p>
+                  <p class="aqi-scale">US AQI Standard</p>
+                </div>
+              </div>
+              <div class="aqi-pollutants">
+                <div class="pollutant-box">
+                  <span>PM2.5</span>
+                  <strong id="pm25Value">--</strong>
+                </div>
+                <div class="pollutant-box">
+                  <span>PM10</span>
+                  <strong id="pm10Value">--</strong>
+                </div>
+              </div>
+              <p id="aqiAdvice" class="smart-guidance">--</p>
+            </article>
+
+            <!-- B. Sunrise & Sunset Curved Sun-Position Timeline -->
+            <article id="sunPathCard" class="card smart-card">
+              <div class="smart-card-header">
+                <h3>Sunrise &amp; Sunset Path</h3>
+                <span id="daylightDuration" class="daylight-pill">--</span>
+              </div>
+              <div class="sun-arc-wrap" aria-hidden="true">
+                <svg class="sun-arc-svg" viewBox="0 0 260 128" fill="none">
+                  <defs>
+                    <linearGradient id="sunArcGrad" x1="20" y1="104" x2="240" y2="104" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#76BDEB"/>
+                      <stop offset="50%" stop-color="#FFDDBD"/>
+                      <stop offset="100%" stop-color="#F59E0B"/>
+                    </linearGradient>
+                  </defs>
+                  <line x1="16" y1="104" x2="244" y2="104" stroke="currentColor" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M 28 104 A 102 86 0 0 1 232 104" stroke="currentColor" stroke-opacity="0.16" stroke-width="4" stroke-dasharray="5 5" stroke-linecap="round"/>
+                  <path id="sunArcProgress" d="M 28 104 A 102 86 0 0 1 232 104" stroke="url(#sunArcGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle id="sunArcDot" cx="130" cy="18" r="9" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+                </svg>
+              </div>
+              <div class="sun-times-row">
+                <div>
+                  <span class="sun-label">Sunrise</span>
+                  <strong id="sunPathRise">--</strong>
+                </div>
+                <div class="sun-status-center">
+                  <span id="sunPhaseLabel" class="sun-phase-pill">--</span>
+                </div>
+                <div class="sun-right">
+                  <span class="sun-label">Sunset</span>
+                  <strong id="sunPathSet">--</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- C. Weather Insights Card -->
+            <article id="weatherInsightsCard" class="card smart-card">
+              <div class="smart-card-header">
+                <h3>Daily Weather Insights</h3>
+                <span id="yesterdayBadge" class="insight-delta-badge">--</span>
+              </div>
+              <p id="yesterdayComparison" class="insight-summary">--</p>
+              <ul id="insightTipsList" class="insight-tips-list"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Weather Map -->
+      <section id="weatherMap" class="map-section" aria-live="polite">
+        <div class="container">
+          <div class="section-header section-header-row">
+            <div>
+              <h2 class="section-title">Interactive Weather Map</h2>
+              <p class="section-subtitle">Live OpenWeatherMap meteorological layers centered on your selected city.</p>
+            </div>
+            <div id="mapLayerTabs" class="chart-tabs" role="tablist" aria-label="Weather map layer">
+              <button type="button" class="chart-tab active" role="tab" aria-selected="true" data-layer="temp_new">Temperature</button>
+              <button type="button" class="chart-tab" role="tab" aria-selected="false" data-layer="precipitation_new">Rain</button>
+              <button type="button" class="chart-tab" role="tab" aria-selected="false" data-layer="clouds_new">Clouds</button>
+              <button type="button" class="chart-tab" role="tab" aria-selected="false" data-layer="wind_new">Wind</button>
+            </div>
+          </div>
+
+          <div class="card map-card">
+            <div class="map-toolbar">
+              <span id="mapCityLabel" class="map-city-label">Select a city to center the live weather map</span>
+              <div class="map-controls">
+                <button type="button" id="mapZoomOutBtn" class="map-ctrl-btn" aria-label="Zoom out map" title="Zoom out">−</button>
+                <button type="button" id="mapZoomInBtn" class="map-ctrl-btn" aria-label="Zoom in map" title="Zoom in">+</button>
+                <button type="button" id="mapCenterBtn" class="btn btn-secondary map-center-btn">Re-center</button>
+              </div>
+            </div>
+
+            <div id="weatherMapViewport" class="map-viewport">
+              <div id="mapTileGrid" class="map-tile-grid" aria-hidden="true"></div>
+              <div id="mapPin" class="map-pin hidden" aria-hidden="true">
+                <span class="map-pin-pulse"></span>
+                <span class="map-pin-dot"></span>
+                <span id="mapPinLabel" class="map-pin-label">--</span>
+              </div>
+              <div id="mapEmptyOverlay" class="map-empty-overlay">
+                <img src="assets/images/about-globe.svg" alt="" width="64" height="64" />
+                <p>Search any city to inspect live temperature, rain, cloud, and wind layers.</p>
+              </div>
+            </div>
+            <p class="map-attribution">Base map © OpenStreetMap contributors • Weather layers by OpenWeatherMap</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="about-section">
+        <div class="container">
+          <div class="section-header about-section-header">
+            <div>
+              <h2 class="section-title">About WeatherWise</h2>
+              <p class="section-subtitle">Built with pure HTML5, CSS3, and Vanilla JavaScript for fast, reliable global weather intelligence.</p>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <article class="card about-card about-card-sky">
+              <div class="about-illustration-wrap">
+                <img
+                  src="assets/images/about-globe.svg"
+                  alt="3D globe illustration with sun and clouds"
+                  class="about-illustration"
+                  width="104"
+                  height="104"
+                />
+              </div>
+              <h3 class="about-card-title">Weather Around the World</h3>
+              <p class="about-card-desc">Get real-time weather information and forecasts for cities around the world.</p>
+            </article>
+
+            <article class="card about-card about-card-lavender">
+              <div class="about-illustration-wrap">
+                <img
+                  src="assets/images/about-devices.svg"
+                  alt="3D laptop and smartphone displaying a weather dashboard"
+                  class="about-illustration"
+                  width="104"
+                  height="104"
+                />
+              </div>
+              <h3 class="about-card-title">Designed for Every Device</h3>
+              <p class="about-card-desc">Enjoy a smooth, responsive weather experience on desktops, tablets, and mobile devices.</p>
+            </article>
+
+            <article class="card about-card about-card-peach">
+              <div class="about-illustration-wrap">
+                <img
+                  src="assets/images/about-privacy.svg"
+                  alt="3D shield and lock illustration"
+                  class="about-illustration"
+                  width="104"
+                  height="104"
+                />
+              </div>
+              <h3 class="about-card-title">Your Weather, Your Preferences</h3>
+              <p class="about-card-desc">Save your favorite cities, recent searches, temperature units, and theme preferences locally.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="assets/images/logo.svg" alt="" width="24" height="24" />
+          <span><strong>WeatherWise</strong> – Smart Weather Forecast</span>
+        </div>
+        <p class="footer-note">Live weather data by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a> &amp; <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
       </div>
-      <p class="footer-note">Live weather data provided by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a>.</p>
-    </div>
-  </footer>
+    </footer>
   </div>
 
-  <script src="js/script.js?v=6"></script>
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="backToTopBtn" class="back-to-top hidden" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/script.js?v=7"></script>
 </body>
 </html>
