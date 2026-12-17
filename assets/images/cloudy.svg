@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Cloudy">
+  <defs>
+    <linearGradient id="cloudGrad" x1="12" y1="18" x2="54" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+  <path d="M19 48h28a10 10 0 0 0 1.6-19.9A13.5 13.5 0 0 0 22.8 23 11.5 11.5 0 0 0 19 48Z" fill="url(#cloudGrad)" stroke="#64748B" stroke-width="1.5"/>
+</svg>

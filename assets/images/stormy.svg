@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Stormy">
+  <defs>
+    <linearGradient id="stormCloud" x1="14" y1="12" x2="52" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 38h28a9.5 9.5 0 0 0 1.5-18.9A13 13 0 0 0 22.6 14.5 11 11 0 0 0 18 38Z" fill="url(#stormCloud)"/>
+  <polygon points="34,38 25,50 32,50 29,60 41,46 34,46" fill="#FACC15"/>
+</svg>

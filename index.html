@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WeatherWise – Smart Weather Forecast. Real-time global weather dashboard, 5-day forecast, geolocation, and smart weather insights powered by OpenWeatherMap." />
+  <title>WeatherWise – Smart Weather Forecast</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="weather-bg-default">
+  <!-- Accessibility Skip Link -->
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- Responsive Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="WeatherWise Home">
+        <img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" />
+        <span class="brand-text">Weather<span class="brand-accent">Wise</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="themeToggle"
+          class="icon-btn theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Switch Light / Dark Mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Dark</span>
+        </button>
+
+        <button
+          type="button"
+          id="navToggle"
+          class="icon-btn nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav id="navMenu" class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#forecast" class="nav-link">Forecast</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content">
+    <!-- Offline Network Banner -->
+    <div id="offlineBanner" class="status-banner status-offline hidden" role="alert" aria-live="assertive">
+      <div class="container banner-inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+          <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+          <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+          <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+          <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+          <line x1="12" y1="20" x2="12.01" y2="20"></line>
+        </svg>
+        <span>No internet connection detected. Please check your network and try again.</span>
+      </div>
+    </div>
+
+    <!-- Search & Controls Hero Section -->
+    <section id="home" class="search-section">
+      <div class="container">
+        <div class="hero-intro">
+          <p class="hero-badge">Real-Time Global Weather</p>
+          <h1 class="hero-title">Smart Forecasts, Wherever You Are</h1>
+          <p class="hero-subtitle">Search any city worldwide for live conditions, hourly-derived 5-day outlooks, and local time insights.</p>
+        </div>
+
+        <div class="search-panel card">
+          <form id="searchForm" class="search-form" role="search" novalidate>
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="cityInput" class="sr-only">Search city name</label>
+              <input
+                type="search"
+                id="cityInput"
+                class="search-input"
+                placeholder="Search any city worldwide (e.g., London, Tokyo, New York)..."
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+              <button type="button" id="clearInputBtn" class="clear-input-btn hidden" aria-label="Clear search input" title="Clear">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="search-buttons">
+              <button type="submit" id="searchBtn" class="btn btn-primary">
+                <span>Search</span>
+              </button>
+              <button type="button" id="geoBtn" class="btn btn-secondary" title="Use your current GPS location">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                </svg>
+                <span>My Location</span>
+              </button>
+              <div class="unit-switch" role="group" aria-label="Temperature unit">
+                <button type="button" id="unitC" class="unit-btn active" aria-pressed="true">°C</button>
+                <button type="button" id="unitF" class="unit-btn" aria-pressed="false">°F</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Saved Favorites & Recent Searches -->
+          <div id="savedLists" class="saved-lists hidden">
+            <div id="favoritesBlock" class="saved-group hidden">
+              <div class="saved-header">
+                <span class="saved-title">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                  </svg>
+                  Favorite Cities
+                </span>
+              </div>
+              <div id="favoritesList" class="chip-list" role="list"></div>
+            </div>
+
+            <div id="recentBlock" class="saved-group hidden">
+              <div class="saved-header">
+                <span class="saved-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  Recent Searches
+                </span>
+                <button type="button" id="clearRecentBtn" class="text-btn">Clear</button>
+              </div>
+              <div id="recentList" class="chip-list" role="list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API Key Setup Card (Shown when key is missing or unauthorized) -->
+    <section id="apiKeyNotice" class="container hidden" aria-live="polite">
+      <div class="card notice-card">
+        <div class="notice-content">
+          <div class="notice-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>OpenWeatherMap API Key Required</h2>
+            <p>
+              WeatherWise only displays real live weather data. Add your free OpenWeatherMap API key in
+              <code>js/script.js</code> (<code>OPENWEATHER_API_KEY</code>) or paste it below to save it in your browser for testing.
+            </p>
+            <form id="apiKeyForm" class="api-key-form">
+              <label for="apiKeyInput" class="sr-only">OpenWeatherMap API Key</label>
+              <input
+                type="password"
+                id="apiKeyInput"
+                class="api-key-input"
+                placeholder="Paste OpenWeatherMap API key..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary">Save &amp; Connect</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading State -->
+    <section id="loadingState" class="container state-section hidden" aria-live="polite" aria-busy="true">
+      <div class="card state-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="state-title">Fetching Live Weather...</p>
+        <p class="state-desc">Connecting to OpenWeatherMap for current conditions and 5-day forecast.</p>
+      </div>
+    </section>
+
+    <!-- Error State -->
+    <section id="errorState" class="container state-section hidden" role="alert" aria-live="assertive">
+      <div class="card state-card error-card">
+        <div class="error-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h2 id="errorTitle" class="state-title">Unable to Fetch Weather</h2>
+        <p id="errorMessage" class="state-desc">Please check the city name and try again.</p>
+        <div class="state-actions">
+          <button type="button" id="retryBtn" class="btn btn-primary">Try Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Initial Welcome Prompt (Shown before first search if no cached city) -->
+    <section id="welcomeState" class="container state-section hidden">
+      <div class="card state-card welcome-card">
+        <img src="assets/images/partly-cloudy.svg" alt="WeatherWise forecast illustration" class="welcome-img" width="76" height="76" />
+        <h2 class="state-title">Ready to Check the Skies?</h2>
+        <p class="state-desc">Enter any city above or tap <strong>My Location</strong> to load live weather and your 5-day forecast.</p>
+      </div>
+    </section>
+
+    <!-- Current Weather Dashboard -->
+    <section id="weatherDashboard" class="dashboard-section hidden" aria-live="polite">
+      <div class="container">
+        <div class="dashboard-grid">
+          <!-- Primary Current Temperature Highlight Card -->
+          <article class="card current-hero-card">
+            <div class="current-top">
+              <div>
+                <div class="location-row">
+                  <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <h2 id="cityName" class="city-heading">--</h2>
+                </div>
+                <p id="cityLocalTime" class="local-time">--</p>
+              </div>
+
+              <button
+                type="button"
+                id="favoriteBtn"
+                class="favorite-btn"
+                aria-label="Add city to favorites"
+                aria-pressed="false"
+                title="Save to favorites"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span class="favorite-btn-text">Save</span>
+              </button>
+            </div>
+
+            <div class="current-main">
+              <div class="temp-showcase">
+                <span id="currentTemp" class="current-temp">--°</span>
+                <div class="condition-stack">
+                  <span id="weatherCondition" class="condition-badge">--</span>
+                  <p id="weatherDescription" class="condition-desc">--</p>
+                </div>
+              </div>
+
+              <div class="weather-visual">
+                <img id="currentIcon" src="assets/images/sunny.svg" alt="Current weather condition icon" class="current-weather-icon" width="112" height="112" />
+              </div>
+            </div>
+
+            <!-- Weather-Based Motivational Tip -->
+            <div class="tip-box" role="note">
+              <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+              </svg>
+              <p id="weatherTip" class="tip-text">--</p>
+            </div>
+          </article>
+
+          <!-- Detailed Current Weather Metrics Grid -->
+          <div class="metrics-grid" aria-label="Current Weather Details">
+            <article class="card metric-card">
+              <div class="metric-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                </svg>
+                <span>Feels Like</span>
+              </div>
+              <p id="feelsLike" class="metric-value">--</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+                <span>Min / Max</span>
+              </div>
+              <p id="tempMinMax" class="metric-value">--</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+                <span>Humidity</span>
+              </div>
+              <p id="humidity" class="metric-value">--</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+                <span>Wind Speed</span>
+              </div>
+              <p id="windSpeed" class="metric-value">--</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 6v6l4 2"></path>
+                </svg>
+                <span>Pressure</span>
+              </div>
+              <p id="pressure" class="metric-value">--</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>Visibility</span>
+              </div>
+              <p id="visibility" class="metric-value">--</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 18a5 5 0 0 0-10 0"></path>
+                  <line x1="12" y1="2" x2="12" y2="9"></line>
+                  <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
+                  <line x1="1" y1="18" x2="3" y2="18"></line>
+                  <line x1="21" y1="18" x2="23" y2="18"></line>
+                  <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
+                  <line x1="23" y1="22" x2="1" y2="22"></line>
+                  <polyline points="8 6 12 2 16 6"></polyline>
+                </svg>
+                <span>Sunrise</span>
+              </div>
+              <p id="sunrise" class="metric-value">--</p>
+            </article>
+
+            <article class="card metric-card">
+              <div class="metric-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 18a5 5 0 0 0-10 0"></path>
+                  <line x1="12" y1="9" x2="12" y2="2"></line>
+                  <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line>
+                  <line x1="1" y1="18" x2="3" y2="18"></line>
+                  <line x1="21" y1="18" x2="23" y2="18"></line>
+                  <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line>
+                  <line x1="23" y1="22" x2="1" y2="22"></line>
+                  <polyline points="16 5 12 9 8 5"></polyline>
+                </svg>
+                <span>Sunset</span>
+              </div>
+              <p id="sunset" class="metric-value">--</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Day Weather Forecast Section -->
+    <section id="forecast" class="forecast-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">5-Day Weather Forecast</h2>
+            <p class="section-subtitle">Daily high and low outlook aggregated from live 3-hour meteorological intervals.</p>
+          </div>
+        </div>
+
+        <div id="forecastPlaceholder" class="card forecast-empty">
+          <p>Search for a city or use your current location to view the 5-day forecast.</p>
+        </div>
+
+        <div id="forecastGrid" class="forecast-grid hidden" aria-label="5-Day Forecast Cards"></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">About WeatherWise</h2>
+            <p class="section-subtitle">Built with pure HTML5, CSS3, and Vanilla JavaScript for fast, reliable global weather intelligence.</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <article class="card about-card">
+            <div class="about-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <h3>Live Global Data</h3>
+            <p>Powered by OpenWeatherMap Geocoding, Current Weather, and 5-Day / 3-Hour Forecast APIs for accurate real-time metrics worldwide.</p>
+          </article>
+
+          <article class="card about-card">
+            <div class="about-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Adaptive Experience</h3>
+            <p>Responsive mobile-first layout, light and dark themes, weather-reactive backgrounds, and instant °C / °F conversion on every screen.</p>
+          </article>
+
+          <article class="card about-card">
+            <div class="about-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>Private &amp; Persistent</h3>
+            <p>Your favorite cities, recent searches, temperature units, and theme preferences stay neatly stored locally in your browser via LocalStorage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.svg" alt="" width="24" height="24" />
+        <span><strong>WeatherWise</strong> – Smart Weather Forecast</span>
+      </div>
+      <p class="footer-note">Live weather data provided by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a>.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
