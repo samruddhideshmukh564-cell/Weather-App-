@@ -675,15 +675,29 @@
         lat
       )}&lon=${encodeURIComponent(lon)}&units=metric&appid=${encodeURIComponent(apiKey)}`;
 
+      const arcgisUrl = explicitLabel
+        ? null
+        : `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?f=pjson&location=${encodeURIComponent(
+            lon
+          )},${encodeURIComponent(lat)}`;
+
       const reverseUrl = explicitLabel
         ? null
         : `https://api.openweathermap.org/geo/1.0/reverse?lat=${encodeURIComponent(
             lat
           )}&lon=${encodeURIComponent(lon)}&limit=1&appid=${encodeURIComponent(apiKey)}`;
 
-      const [weatherRes, reverseRes] = await Promise.all([
+      const bdcUrl = explicitLabel
+        ? null
+        : `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(
+            lat
+          )}&longitude=${encodeURIComponent(lon)}&localityLanguage=en`;
+
+      const [weatherRes, arcRes, reverseRes, bdcRes] = await Promise.all([
         fetch(weatherUrl),
+        arcgisUrl ? fetch(arcgisUrl).catch(() => null) : Promise.resolve(null),
         reverseUrl ? fetch(reverseUrl).catch(() => null) : Promise.resolve(null),
+        bdcUrl ? fetch(bdcUrl).catch(() => null) : Promise.resolve(null),
       ]);
 
       if (weatherRes.status === 401) {
@@ -700,11 +714,41 @@
       const data = await weatherRes.json();
       let resolvedLabel = explicitLabel;
 
-      if (!resolvedLabel && reverseRes && reverseRes.ok) {
-        const revData = await reverseRes.json();
-        if (Array.isArray(revData) && revData.length > 0) {
-          resolvedLabel = [revData[0].name, revData[0].country].filter(Boolean).join(", ");
+      const bdcJson = !resolvedLabel && bdcRes && bdcRes.ok ? await bdcRes.json().catch(() => null) : null;
+      const revData = !resolvedLabel && reverseRes && reverseRes.ok ? await reverseRes.json().catch(() => null) : null;
+      const cc =
+        (bdcJson && bdcJson.countryCode ? String(bdcJson.countryCode).toUpperCase() : "") ||
+        (Array.isArray(revData) && revData[0] && revData[0].country ? String(revData[0].country).toUpperCase() : "") ||
+        (data.sys?.country || "");
+
+      if (!resolvedLabel && arcRes && arcRes.ok) {
+        const arcJson = await arcRes.json().catch(() => null);
+        const addr = arcJson && arcJson.address ? arcJson.address : null;
+        if (addr) {
+          const primary = (addr.District || addr.Neighborhood || addr.City || addr.Subregion || "").trim();
+          const parentCity = (addr.City && addr.City.toLowerCase() !== primary.toLowerCase() ? addr.City : addr.Subregion || "").trim();
+          const place = primary && parentCity && primary.toLowerCase() !== parentCity.toLowerCase()
+            ? `${primary}, ${parentCity}`
+            : primary || parentCity;
+          if (place) {
+            resolvedLabel = [place, cc].filter(Boolean).join(", ");
+          }
         }
+      }
+
+      if (!resolvedLabel && bdcJson && bdcJson.lookupSource === "coordinates") {
+        const locality = (bdcJson.locality || "").trim();
+        const city = (bdcJson.city || "").trim();
+        const place = locality && city && locality.toLowerCase() !== city.toLowerCase()
+          ? `${locality}, ${city}`
+          : locality || city;
+        if (place) {
+          resolvedLabel = [place, cc].filter(Boolean).join(", ");
+        }
+      }
+
+      if (!resolvedLabel && Array.isArray(revData) && revData.length > 0) {
+        resolvedLabel = [revData[0].name, revData[0].country].filter(Boolean).join(", ");
       }
 
       if (!resolvedLabel) {
@@ -713,11 +757,11 @@
         resolvedLabel = [city, country].filter(Boolean).join(", ") || "Open Ocean / Remote Area";
       }
 
-      state.selectedWeather = data;
+      state.selectedWeather = { ...data, coord: { lat, lon } };
       state.selectedLabel = resolvedLabel;
 
-      placeOrUpdateMarker(lat, lon, data, resolvedLabel);
-      renderWeatherCard(data, resolvedLabel);
+      placeOrUpdateMarker(lat, lon, state.selectedWeather, resolvedLabel);
+      renderWeatherCard(state.selectedWeather, resolvedLabel);
 
       if (state.map && flyToTarget) {
         state.map.flyTo([lat, lon], targetZoom, { duration: 0.85 });
@@ -772,8 +816,8 @@
   function renderWeatherCard(data, label) {
     if (!el.weatherCard || !data) return;
 
-    const lat = Number(data.coord?.lat ?? 0).toFixed(2);
-    const lon = Number(data.coord?.lon ?? 0).toFixed(2);
+    const lat = Number(data.coord?.lat ?? 0).toFixed(4);
+    const lon = Number(data.coord?.lon ?? 0).toFixed(4);
     const weatherItem = Array.isArray(data.weather) && data.weather[0] ? data.weather[0] : {};
     const iconCode = weatherItem.icon || "01d";
     const conditionText = weatherItem.description || weatherItem.main || "Unavailable";
@@ -814,83 +858,104 @@
   }
 
   // =========================================================================
-  // Geolocation, Reset View & Fullscreen Controls
+  // Exact Device Geolocation, Reset View & Fullscreen Controls
   // =========================================================================
   async function locateUserOnMap() {
     setLoading(true);
     try {
-      const coords = await getBrowserCoordinates().catch(async () => {
-        return await getIpFallbackCoordinates();
-      });
-
-      if (!coords) {
-        throw new Error("Unable to determine your current location.");
-      }
-
-      await inspectCoordinates(coords.lat, coords.lon, coords.label || "", 10, true);
-      showToast("Centered map on your current location.", "success");
+      const coords = await getExactBrowserCoordinates();
+      await inspectCoordinates(coords.lat, coords.lon, "", 13, true);
+      const accMsg = typeof coords.accuracy === "number" ? ` (±${Math.round(coords.accuracy)}m)` : "";
+      showToast(`Centered map on your exact location${accMsg}.`, "success");
     } catch (err) {
-      showToast(err.message || "Location lookup failed. Try searching a city.", "error");
+      showToast(err.message || "Exact location unavailable. Enable browser & OS Location Services.", "error");
     } finally {
       setLoading(false);
     }
   }
 
-  function getBrowserCoordinates() {
+  function getPositionPromise(options) {
     return new Promise((resolve, reject) => {
-      if (!navigator.geolocation) {
-        reject(new Error("Geolocation unsupported"));
+      navigator.geolocation.getCurrentPosition(resolve, reject, options);
+    });
+  }
+
+  function refineMapPositionViaWatch(maxWaitMs = 9000) {
+    return new Promise((resolve, reject) => {
+      if (typeof navigator.geolocation.watchPosition !== "function") {
+        reject(new Error("watchPosition unsupported"));
         return;
       }
-      navigator.geolocation.getCurrentPosition(
+      let best = null;
+      let done = false;
+      let watchId = null;
+
+      const finish = (ok, val) => {
+        if (done) return;
+        done = true;
+        if (watchId !== null && typeof navigator.geolocation.clearWatch === "function") {
+          navigator.geolocation.clearWatch(watchId);
+        }
+        clearTimeout(timer);
+        if (ok) resolve(val);
+        else reject(val);
+      };
+
+      const timer = setTimeout(() => {
+        if (best) finish(true, best);
+        else finish(false, new Error("Exact location timed out. Enable Location Services and retry."));
+      }, maxWaitMs);
+
+      watchId = navigator.geolocation.watchPosition(
         (pos) => {
-          resolve({
-            lat: Number(pos.coords.latitude.toFixed(4)),
-            lon: Number(pos.coords.longitude.toFixed(4)),
-          });
+          if (!best || pos.coords.accuracy < best.coords.accuracy) best = pos;
+          if (pos.coords.accuracy <= 150) finish(true, pos);
         },
-        (err) => reject(err),
-        { enableHighAccuracy: false, timeout: 9000, maximumAge: 300000 }
+        (err) => {
+          if (err.code === 1) {
+            finish(false, new Error("Location permission denied. Allow Location in browser settings."));
+          } else if (best) {
+            finish(true, best);
+          }
+        },
+        { enableHighAccuracy: true, timeout: maxWaitMs, maximumAge: 0 }
       );
     });
   }
 
-  async function getIpFallbackCoordinates() {
-    const providers = [
-      async () => {
-        const res = await fetch("https://ipwho.is/");
-        if (!res.ok) throw new Error("ipwho failed");
-        const d = await res.json();
-        if (!d.success || typeof d.latitude !== "number") throw new Error("invalid ipwho");
-        return {
-          lat: d.latitude,
-          lon: d.longitude,
-          label: [d.city, d.country_code].filter(Boolean).join(", "),
-        };
-      },
-      async () => {
-        const res = await fetch("https://get.geojs.io/v1/ip/geo.json");
-        if (!res.ok) throw new Error("geojs failed");
-        const d = await res.json();
-        const lat = parseFloat(d.latitude);
-        const lon = parseFloat(d.longitude);
-        if (!Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error("invalid geojs");
-        return {
-          lat,
-          lon,
-          label: [d.city, d.country_code].filter(Boolean).join(", "),
-        };
-      },
-    ];
+  async function getExactBrowserCoordinates() {
+    if (!navigator.geolocation) {
+      throw new Error("Your browser does not support device geolocation.");
+    }
 
-    for (const provider of providers) {
+    let pos;
+    try {
+      pos = await getPositionPromise({ enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+      if (pos.coords && pos.coords.accuracy > 3000) {
+        try {
+          pos = await refineMapPositionViaWatch(3500);
+        } catch {
+          // Keep initial browser fix if watch refinement does not improve in time.
+        }
+      }
+    } catch (err) {
+      if (err && err.code === 1) {
+        throw new Error("Location access was denied. Enable browser & device Location permissions.");
+      }
       try {
-        return await provider();
+        pos = await getPositionPromise({ enableHighAccuracy: false, timeout: 10000, maximumAge: 30000 });
       } catch {
-        // Try next provider.
+        pos = await refineMapPositionViaWatch(6000).catch(() => {
+          throw new Error("Exact location unavailable. Enable Windows/device Location Services or search a city.");
+        });
       }
     }
-    return null;
+
+    return {
+      lat: Number(pos.coords.latitude.toFixed(5)),
+      lon: Number(pos.coords.longitude.toFixed(5)),
+      accuracy: pos.coords.accuracy,
+    };
   }
 
   function resetMapView() {
