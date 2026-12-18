@@ -173,20 +173,25 @@ html[data-theme="light"] .section-subtitle {
    4. Frosted Search Panel & Controls
    ========================================================================== */
 html[data-theme="light"] .hero-with-sky .search-panel {
-  background: rgba(46, 65, 90, 0.38);
+  position: relative;
+  z-index: 30;
+  overflow: visible;
+  background: rgba(46, 65, 90, 0.42);
   backdrop-filter: blur(18px) saturate(130%);
   -webkit-backdrop-filter: blur(18px) saturate(130%);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 26px;
   box-shadow: 0 16px 38px rgba(10, 20, 38, 0.24);
 }
 
 html[data-theme="light"] .search-input {
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  min-height: 46px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 999px;
   color: #ffffff;
   font-size: 0.94rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 html[data-theme="light"] .search-input::placeholder {
@@ -194,8 +199,10 @@ html[data-theme="light"] .search-input::placeholder {
 }
 
 html[data-theme="light"] .search-input:focus {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+  outline: none;
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6px 20px rgba(10, 20, 38, 0.22);
 }
 
 html[data-theme="light"] .search-icon,
@@ -212,6 +219,7 @@ html[data-theme="light"] .btn {
 
 html[data-theme="light"] .btn-primary {
   background: #3978e8;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #ffffff;
   box-shadow: 0 10px 24px rgba(57, 120, 232, 0.34);
 }
@@ -222,19 +230,25 @@ html[data-theme="light"] .btn-primary:hover {
 }
 
 html[data-theme="light"] .btn-secondary {
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
 }
 
 html[data-theme="light"] .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 html[data-theme="light"] .search-suggestions {
-  background: rgba(34, 49, 70, 0.94);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  top: calc(100% + 0.72rem);
+  z-index: 80;
+  background: rgba(30, 44, 65, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(8, 16, 32, 0.42);
   color: #ffffff;
 }
 
