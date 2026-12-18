@@ -121,6 +121,13 @@
     extraGust: document.getElementById("extraGust"),
     extraCoords: document.getElementById("extraCoords"),
 
+    overviewHumidity: document.getElementById("overviewHumidity"),
+    overviewHumidityDesc: document.getElementById("overviewHumidityDesc"),
+    overviewUvText: document.getElementById("overviewUvText"),
+    overviewUvFill: document.getElementById("overviewUvFill"),
+    overviewVisibility: document.getElementById("overviewVisibility"),
+    overviewVisibilityDesc: document.getElementById("overviewVisibilityDesc"),
+
     favoritesSection: document.getElementById("favoritesSection"),
     favoritesEmpty: document.getElementById("favoritesEmpty"),
     favoritesGrid: document.getElementById("favoritesGrid"),
@@ -1162,7 +1169,62 @@
       el.extraCoords.textContent = `${loc.lat.toFixed(2)}, ${loc.lon.toFixed(2)}`;
     }
 
+    // Behance ClimaCast Overview Trio (live API Humidity, UV Index, Visibility)
+    if (el.overviewHumidity) {
+      const hum = data.main && typeof data.main.humidity === "number" ? data.main.humidity : null;
+      el.overviewHumidity.textContent = hum !== null ? `${hum}%` : "N/A";
+      if (el.overviewHumidityDesc) {
+        el.overviewHumidityDesc.textContent = hum === null
+          ? "Moisture data unavailable"
+          : hum < 35
+            ? "Dry atmospheric air"
+            : hum > 70
+              ? "High moisture in the air"
+              : "Amount of moisture in the air";
+      }
+    }
+
+    if (el.overviewVisibility) {
+      const visKm = typeof data.visibility === "number" ? data.visibility / 1000 : null;
+      el.overviewVisibility.textContent = visKm !== null ? `${visKm.toFixed(1)} km` : "N/A";
+      if (el.overviewVisibilityDesc) {
+        el.overviewVisibilityDesc.textContent = visKm === null
+          ? "Visibility unavailable"
+          : visKm >= 8
+            ? "Clear horizon visibility"
+            : visKm >= 3
+              ? "Haze is affecting visibility"
+              : "Dense mist or low visibility";
+      }
+    }
+
+    renderOverviewUv();
     updateFavoriteButtonUI();
+  }
+
+  function renderOverviewUv() {
+    if (!el.overviewUvText) return;
+    const uv = state.uvIndexNow;
+    if (typeof uv !== "number" || Number.isNaN(uv)) {
+      el.overviewUvText.textContent = "--";
+      if (el.overviewUvFill) el.overviewUvFill.style.height = "18%";
+      return;
+    }
+    const uvRounded = Math.round(uv);
+    const uvLabel = uv < 3
+      ? "Low"
+      : uv < 6
+        ? "Moderate"
+        : uv < 8
+          ? "High"
+          : uv < 11
+            ? "Very High"
+            : "Extreme";
+    el.overviewUvText.textContent = `${uvRounded} (${uvLabel})`;
+    if (el.overviewUvFill) {
+      const pct = Math.max(16, Math.min(100, (uv / 11) * 100));
+      el.overviewUvFill.style.height = `${pct.toFixed(0)}%`;
+    }
   }
 
   /* ========================================================================
@@ -1571,39 +1633,39 @@
     const slice = hours.slice(0, 16);
     const labels = slice.map((h) => h.timeLabel);
     const isDark = state.theme === "dark";
-    const textColor = isDark ? "#DCE6F7" : "#718096";
-    const gridColor = isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(38, 54, 83, 0.08)";
+    const textColor = isDark ? "#DCE6F7" : "#E2ECF8";
+    const gridColor = isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(255, 255, 255, 0.16)";
 
     let label = "";
     let unitSuffix = "";
-    let strokeColor = isDark ? "#55D6FF" : "#2563EB";
-    let fillColor = isDark ? "rgba(85, 214, 255, 0.18)" : "rgba(37, 99, 235, 0.16)";
+    let strokeColor = isDark ? "#55D6FF" : "#F5C77E";
+    let fillColor = isDark ? "rgba(85, 214, 255, 0.18)" : "rgba(245, 199, 126, 0.24)";
     let values = [];
 
     if (state.activeChartMetric === "temperature") {
       label = `Temperature (°${state.unit})`;
       unitSuffix = `°${state.unit}`;
-      strokeColor = isDark ? "#55D6FF" : "#2563EB";
-      fillColor = isDark ? "rgba(85, 214, 255, 0.18)" : "rgba(37, 99, 235, 0.16)";
+      strokeColor = isDark ? "#55D6FF" : "#F5C77E";
+      fillColor = isDark ? "rgba(85, 214, 255, 0.18)" : "rgba(245, 199, 126, 0.24)";
       values = slice.map((h) => Math.round(state.unit === "F" ? (h.temp * 9) / 5 + 32 : h.temp));
     } else if (state.activeChartMetric === "humidity") {
       label = "Humidity (%)";
       unitSuffix = "%";
-      strokeColor = isDark ? "#9275FF" : "#7C3AED";
-      fillColor = isDark ? "rgba(146, 117, 255, 0.2)" : "rgba(124, 58, 237, 0.15)";
+      strokeColor = isDark ? "#9275FF" : "#93C5FD";
+      fillColor = isDark ? "rgba(146, 117, 255, 0.2)" : "rgba(147, 197, 253, 0.22)";
       values = slice.map((h) => Math.round(h.humidity));
     } else if (state.activeChartMetric === "wind") {
       const windUnit = state.unit === "F" ? "mph" : "km/h";
       label = `Wind Speed (${windUnit})`;
       unitSuffix = ` ${windUnit}`;
-      strokeColor = isDark ? "#4F8CFF" : "#0284C7";
-      fillColor = isDark ? "rgba(79, 140, 255, 0.2)" : "rgba(2, 132, 199, 0.16)";
+      strokeColor = isDark ? "#4F8CFF" : "#FFFFFF";
+      fillColor = isDark ? "rgba(79, 140, 255, 0.2)" : "rgba(255, 255, 255, 0.2)";
       values = slice.map((h) => Number((state.unit === "F" ? h.windKmh * 0.621371 : h.windKmh).toFixed(1)));
     } else {
       label = "Rain Probability (%)";
       unitSuffix = "%";
-      strokeColor = isDark ? "#55D6FF" : "#D97706";
-      fillColor = isDark ? "rgba(79, 140, 255, 0.34)" : "rgba(245, 158, 11, 0.18)";
+      strokeColor = isDark ? "#55D6FF" : "#7DD3FC";
+      fillColor = isDark ? "rgba(79, 140, 255, 0.34)" : "rgba(125, 211, 252, 0.34)";
       values = slice.map((h) => Math.round(h.rainChance));
     }
 
@@ -1638,7 +1700,7 @@
         plugins: {
           legend: {
             labels: {
-              color: isDark ? "#F8FAFC" : "#263653",
+              color: "#FFFFFF",
               font: { family: "Manrope, Inter, sans-serif", weight: "700" }
             }
           },

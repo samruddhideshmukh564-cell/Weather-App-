@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=14" />
+  <link rel="stylesheet" href="css/style.css?v=15" />
+  <link rel="stylesheet" href="css/hero-sky.css?v=2" />
+  <link rel="stylesheet" href="css/light-behance.css?v=1" />
 </head>
 <body class="weather-bg-default">
   <!-- Dark-Mode Midnight Glassmorphism Weather Atmosphere (hidden in Light Mode) -->
@@ -250,9 +252,92 @@
         </div>
       </div>
 
-      <!-- Smart Search & Top Controls -->
-      <section id="home" class="search-section">
-        <div class="container">
+      <!-- Smart Search & Top Controls (with Realistic Animated Sky Atmosphere Behind Hero) -->
+      <section id="home" class="search-section hero-with-sky">
+        <div id="heroSkyAtmosphere" class="hero-sky-atmosphere" aria-hidden="true">
+          <!-- Soft Sunlight / Moonlight Glow & Subtle Rays -->
+          <div class="sky-parallax sky-parallax-sun">
+            <div class="sky-sunlight-layer">
+              <div class="sky-sun-rays"></div>
+              <div class="sky-sun-core"></div>
+            </div>
+          </div>
+
+          <!-- Realistic Transparent Cloud Layers (4 distinct positions & speeds) -->
+          <div class="sky-parallax sky-parallax-cloud-1">
+            <div class="sky-cloud-track sky-cloud-slot-1">
+              <img src="assets/images/cloud-large.png" alt="" class="sky-cloud-img sky-cloud-large" width="640" height="320" decoding="async" />
+            </div>
+          </div>
+
+          <div class="sky-parallax sky-parallax-cloud-2">
+            <div class="sky-cloud-track sky-cloud-slot-2">
+              <img src="assets/images/cloud-medium.png" alt="" class="sky-cloud-img sky-cloud-medium" width="520" height="260" decoding="async" />
+            </div>
+          </div>
+
+          <div class="sky-parallax sky-parallax-cloud-3">
+            <div class="sky-cloud-track sky-cloud-slot-3">
+              <img src="assets/images/cloud-small.png" alt="" class="sky-cloud-img sky-cloud-small" width="400" height="200" decoding="async" />
+            </div>
+          </div>
+
+          <div class="sky-parallax sky-parallax-cloud-4">
+            <div class="sky-cloud-track sky-cloud-slot-4">
+              <img src="assets/images/cloud-low.png" alt="" class="sky-cloud-img sky-cloud-low" width="680" height="220" decoding="async" />
+            </div>
+          </div>
+
+          <div class="sky-parallax sky-parallax-cloud-5">
+            <div class="sky-cloud-track sky-cloud-slot-5">
+              <img src="assets/images/cloud-low.png" alt="" class="sky-cloud-img sky-cloud-low-b" width="680" height="220" decoding="async" />
+            </div>
+          </div>
+
+          <!-- Subtle Floating Atmospheric Light Particles -->
+          <div class="sky-particles-layer">
+            <span class="sky-dust sky-dust-1"></span>
+            <span class="sky-dust sky-dust-2"></span>
+            <span class="sky-dust sky-dust-3"></span>
+            <span class="sky-dust sky-dust-4"></span>
+            <span class="sky-dust sky-dust-5"></span>
+            <span class="sky-dust sky-dust-6"></span>
+            <span class="sky-dust sky-dust-7"></span>
+            <span class="sky-dust sky-dust-8"></span>
+          </div>
+
+          <!-- Live Weather-Condition Atmospheric Overlays (Activated by body.weather-bg-*) -->
+          <div class="hero-weather-fx">
+            <div class="hero-rain-layer">
+              <span class="hero-drop hr-1"></span>
+              <span class="hero-drop hr-2"></span>
+              <span class="hero-drop hr-3"></span>
+              <span class="hero-drop hr-4"></span>
+              <span class="hero-drop hr-5"></span>
+              <span class="hero-drop hr-6"></span>
+              <span class="hero-drop hr-7"></span>
+              <span class="hero-drop hr-8"></span>
+              <span class="hero-drop hr-9"></span>
+              <span class="hero-drop hr-10"></span>
+              <span class="hero-drop hr-11"></span>
+              <span class="hero-drop hr-12"></span>
+            </div>
+            <div class="hero-snow-layer">
+              <span class="hero-flake hf-1"></span>
+              <span class="hero-flake hf-2"></span>
+              <span class="hero-flake hf-3"></span>
+              <span class="hero-flake hf-4"></span>
+              <span class="hero-flake hf-5"></span>
+              <span class="hero-flake hf-6"></span>
+              <span class="hero-flake hf-7"></span>
+              <span class="hero-flake hf-8"></span>
+            </div>
+            <div class="hero-fog-layer"></div>
+            <div class="hero-storm-flash"></div>
+          </div>
+        </div>
+
+        <div class="container hero-foreground">
           <div class="hero-intro">
             <p class="hero-badge">Real-Time Global Weather</p>
             <h1 class="hero-title">Smart Forecasts, Wherever You Are</h1>
@@ -507,6 +592,59 @@
               </div>
             </article>
           </div>
+
+          <!-- Behance ClimaCast Overview Trio (Light Mode Primary Reference Row) -->
+          <div id="behanceOverview" class="behance-overview-wrap" aria-label="Atmospheric Overview">
+            <h3 class="behance-overview-title">Overview</h3>
+            <div class="behance-overview-grid">
+              <!-- Humidity -->
+              <article class="card behance-ov-card">
+                <h4 class="behance-ov-label">Humidity</h4>
+                <div class="behance-ov-visual" aria-hidden="true">
+                  <svg class="behance-ov-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M32 8C23 20 14 30 14 40a18 18 0 0 0 36 0c0-10-9-20-18-32Z"></path>
+                    <line x1="18" y1="36" x2="46" y2="36"></line>
+                    <line x1="16" y1="43" x2="48" y2="43"></line>
+                    <line x1="20" y1="50" x2="44" y2="50"></line>
+                  </svg>
+                </div>
+                <div class="behance-ov-footer">
+                  <span id="overviewHumidity" class="behance-ov-value">--%</span>
+                  <p id="overviewHumidityDesc" class="behance-ov-note">Amount of moisture in the air</p>
+                </div>
+              </article>
+
+              <!-- UV Index -->
+              <article class="card behance-ov-card behance-ov-uv">
+                <h4 class="behance-ov-label">UV Index</h4>
+                <div class="behance-ov-visual" aria-hidden="true">
+                  <div class="behance-uv-meter">
+                    <div id="overviewUvFill" class="behance-uv-fill" style="height: 36%;"></div>
+                  </div>
+                </div>
+                <div class="behance-ov-footer behance-ov-footer-center">
+                  <span id="overviewUvText" class="behance-ov-value">--</span>
+                </div>
+              </article>
+
+              <!-- Visibility -->
+              <article class="card behance-ov-card">
+                <h4 class="behance-ov-label">Visibility</h4>
+                <div class="behance-ov-visual" aria-hidden="true">
+                  <svg class="behance-ov-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 34h26a8 8 0 0 0 1-15.9A11 11 0 0 0 26 15a9 9 0 0 0-6 19Z" fill="currentColor" fill-opacity="0.9"></path>
+                    <line x1="16" y1="41" x2="48" y2="41"></line>
+                    <line x1="20" y1="47" x2="44" y2="47"></line>
+                    <line x1="14" y1="53" x2="50" y2="53"></line>
+                  </svg>
+                </div>
+                <div class="behance-ov-footer">
+                  <span id="overviewVisibility" class="behance-ov-value">-- km</span>
+                  <p id="overviewVisibilityDesc" class="behance-ov-note">Atmospheric visibility</p>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -706,6 +844,59 @@
                 </div>
               </div>
             </article>
+          </div>
+
+          <!-- Behance ClimaCast Overview Trio (Light Mode Primary Reference Row) -->
+          <div id="behanceOverview" class="behance-overview-wrap" aria-label="Atmospheric Overview">
+            <h3 class="behance-overview-title">Overview</h3>
+            <div class="behance-overview-grid">
+              <!-- Humidity -->
+              <article class="card behance-ov-card">
+                <h4 class="behance-ov-label">Humidity</h4>
+                <div class="behance-ov-visual" aria-hidden="true">
+                  <svg class="behance-ov-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M32 8C23 20 14 30 14 40a18 18 0 0 0 36 0c0-10-9-20-18-32Z"></path>
+                    <line x1="18" y1="36" x2="46" y2="36"></line>
+                    <line x1="16" y1="43" x2="48" y2="43"></line>
+                    <line x1="20" y1="50" x2="44" y2="50"></line>
+                  </svg>
+                </div>
+                <div class="behance-ov-footer">
+                  <span id="overviewHumidity" class="behance-ov-value">--%</span>
+                  <p id="overviewHumidityDesc" class="behance-ov-note">Amount of moisture in the air</p>
+                </div>
+              </article>
+
+              <!-- UV Index -->
+              <article class="card behance-ov-card behance-ov-uv">
+                <h4 class="behance-ov-label">UV Index</h4>
+                <div class="behance-ov-visual" aria-hidden="true">
+                  <div class="behance-uv-meter">
+                    <div id="overviewUvFill" class="behance-uv-fill" style="height: 36%;"></div>
+                  </div>
+                </div>
+                <div class="behance-ov-footer behance-ov-footer-center">
+                  <span id="overviewUvText" class="behance-ov-value">--</span>
+                </div>
+              </article>
+
+              <!-- Visibility -->
+              <article class="card behance-ov-card">
+                <h4 class="behance-ov-label">Visibility</h4>
+                <div class="behance-ov-visual" aria-hidden="true">
+                  <svg class="behance-ov-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 34h26a8 8 0 0 0 1-15.9A11 11 0 0 0 26 15a9 9 0 0 0-6 19Z" fill="currentColor" fill-opacity="0.9"></path>
+                    <line x1="16" y1="41" x2="48" y2="41"></line>
+                    <line x1="20" y1="47" x2="44" y2="47"></line>
+                    <line x1="14" y1="53" x2="50" y2="53"></line>
+                  </svg>
+                </div>
+                <div class="behance-ov-footer">
+                  <span id="overviewVisibility" class="behance-ov-value">-- km</span>
+                  <p id="overviewVisibilityDesc" class="behance-ov-note">Atmospheric visibility</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
@@ -1078,6 +1269,7 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="js/script.js?v=13"></script>
+  <script src="js/script.js?v=15"></script>
+  <script src="js/hero-sky.js?v=1"></script>
 </body>
 </html>

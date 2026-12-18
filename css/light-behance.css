@@ -1,0 +1,588 @@
+/* ==========================================================================
+   WeatherWise – Behance ClimaCast Light Mode Theme
+   Strictly scoped to html[data-theme="light"] so existing Dark Mode
+   remains 100% untouched.
+   ========================================================================== */
+
+html[data-theme="dark"] .behance-overview-wrap {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. Full-Bleed Golden-Hour Cumulus Sky Backdrop & Tokens (Light Mode Only)
+   ========================================================================== */
+html[data-theme="light"] {
+  --bg-primary: #2d4b6e;
+  --bg-secondary: #3f5d80;
+  --surface-card: rgba(46, 65, 90, 0.42);
+  --surface-card-strong: rgba(40, 58, 82, 0.68);
+  --surface-subtle: rgba(255, 255, 255, 0.14);
+  --surface-nav: rgba(255, 255, 255, 0.14);
+  --border-color: rgba(255, 255, 255, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.42);
+
+  --text-primary: #ffffff;
+  --text-secondary: #e2ecf8;
+  --text-muted: #cedbef;
+
+  --accent-primary: #3978e8;
+  --accent-primary-hover: #2c67d1;
+  --accent-secondary: rgba(255, 255, 255, 0.18);
+  --accent-peach: #f5c77e;
+  --accent-ink: #ffffff;
+  --accent-on-primary: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.18);
+  --peach-soft: rgba(245, 199, 126, 0.28);
+
+  --hero-card-gradient: linear-gradient(
+    145deg,
+    rgba(46, 64, 88, 0.46) 0%,
+    rgba(58, 78, 104, 0.34) 55%,
+    rgba(38, 54, 76, 0.46) 100%
+  );
+  --hero-text: #ffffff;
+  --hero-muted: #e4edf8;
+  --hero-surface: rgba(255, 255, 255, 0.15);
+  --hero-border: rgba(255, 255, 255, 0.25);
+
+  --shadow-sm: 0 6px 18px rgba(14, 24, 42, 0.18);
+  --shadow-md: 0 14px 34px rgba(12, 22, 38, 0.24);
+  --shadow-lg: 0 22px 48px rgba(10, 18, 34, 0.3);
+}
+
+html[data-theme="light"] body {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(16, 30, 52, 0.28) 0%,
+      rgba(22, 36, 58, 0.16) 46%,
+      rgba(14, 26, 46, 0.46) 100%
+    ),
+    url("../assets/images/climacast-sky-bg.jpg") center top / cover fixed no-repeat;
+  color: #ffffff;
+}
+
+/* Harmonize weather-bg classes so the photographic sky stays vibrant */
+html[data-theme="light"] body.weather-bg-sunny {
+  background-color: #2f4e73;
+}
+html[data-theme="light"] body.weather-bg-rainy,
+html[data-theme="light"] body.weather-bg-stormy {
+  background-color: #21344d;
+}
+
+/* Subtle Hero Sky Blending over the Background Image */
+html[data-theme="light"] .hero-with-sky {
+  background: none;
+  padding-top: 1.5rem;
+}
+
+html[data-theme="light"] .sky-sunlight-layer {
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   2. Floating Pill Navigation Header (Matching Reference Top Bar)
+   ========================================================================== */
+html[data-theme="light"] .site-header {
+  position: sticky;
+  top: 0.75rem;
+  width: min(1180px, calc(100% - 1.5rem));
+  margin: 0.85rem auto 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 12px 32px rgba(12, 22, 40, 0.2);
+}
+
+html[data-theme="light"] .site-header:has(.nav-menu.open) {
+  border-radius: 26px;
+}
+
+html[data-theme="light"] .brand-text,
+html[data-theme="light"] .nav-link,
+html[data-theme="light"] .icon-btn,
+html[data-theme="light"] .unit-btn {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .brand-accent {
+  color: #f5c77e;
+}
+
+html[data-theme="light"] .nav-link:hover,
+html[data-theme="light"] .nav-link.active {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .unit-toggle {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+html[data-theme="light"] .unit-btn.active {
+  background: #ffffff;
+  color: #243550;
+}
+
+html[data-theme="light"] .icon-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+html[data-theme="light"] .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   3. Typography Hierarchy (Manrope Headings + Inter Body)
+   ========================================================================== */
+html[data-theme="light"] .hero-title {
+  font-size: clamp(1.85rem, 4vw, 2.625rem); /* 42px */
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(10, 20, 38, 0.28);
+}
+
+html[data-theme="light"] .hero-subtitle {
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: #e6eef9;
+  text-shadow: 0 2px 10px rgba(10, 20, 38, 0.24);
+}
+
+html[data-theme="light"] .hero-badge {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+}
+
+html[data-theme="light"] .section-title,
+html[data-theme="light"] .behance-overview-title {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem); /* 28px */
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(10, 20, 38, 0.25);
+}
+
+html[data-theme="light"] .section-subtitle {
+  font-size: 0.94rem; /* 15px */
+  font-weight: 400;
+  color: #dce7f5;
+}
+
+/* ==========================================================================
+   4. Frosted Search Panel & Controls
+   ========================================================================== */
+html[data-theme="light"] .hero-with-sky .search-panel {
+  background: rgba(46, 65, 90, 0.38);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 22px;
+  box-shadow: 0 16px 38px rgba(10, 20, 38, 0.24);
+}
+
+html[data-theme="light"] .search-input {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.94rem;
+}
+
+html[data-theme="light"] .search-input::placeholder {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+html[data-theme="light"] .search-input:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="light"] .search-icon,
+html[data-theme="light"] .clear-input-btn {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="light"] .btn {
+  border-radius: 999px;
+  font-size: 0.94rem; /* 15px */
+  font-weight: 600;
+  min-height: 46px;
+}
+
+html[data-theme="light"] .btn-primary {
+  background: #3978e8;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(57, 120, 232, 0.34);
+}
+
+html[data-theme="light"] .btn-primary:hover {
+  background: #2c67d1;
+  transform: translateY(-2px);
+}
+
+html[data-theme="light"] .btn-secondary {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="light"] .search-suggestions {
+  background: rgba(34, 49, 70, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .suggestion-item:hover,
+html[data-theme="light"] .suggestion-item.active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
+   5. Unified ClimaCast Frosted Glass Cards Across All Sections
+   ========================================================================== */
+html[data-theme="light"] .card,
+html[data-theme="light"] .hourly-card,
+html[data-theme="light"] .seven-day-card,
+html[data-theme="light"] .seven-day-detail,
+html[data-theme="light"] .detail-stat,
+html[data-theme="light"] .swi-card,
+html[data-theme="light"] .about-card,
+html[data-theme="light"] .fav-preview-card,
+html[data-theme="light"] .chart-card {
+  background: rgba(46, 65, 90, 0.42);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 22px;
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(12, 22, 38, 0.22);
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+
+html[data-theme="light"] .card:hover,
+html[data-theme="light"] .hourly-card:hover,
+html[data-theme="light"] .seven-day-card:hover,
+html[data-theme="light"] .detail-stat:hover,
+html[data-theme="light"] .swi-card:hover,
+html[data-theme="light"] .about-card:hover,
+html[data-theme="light"] .fav-preview-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 20px 44px rgba(10, 18, 34, 0.3);
+}
+
+/* Main Hero Weather Card */
+html[data-theme="light"] .current-hero-card {
+  background: var(--hero-card-gradient);
+  border-radius: 24px;
+  padding: clamp(1.45rem, 3vw, 2.2rem);
+}
+
+html[data-theme="light"] .city-heading {
+  font-size: clamp(1.6rem, 3vw, 2.125rem); /* 34px */
+  font-weight: 700;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .current-temp {
+  font-size: clamp(3.6rem, 6.4vw, 4.75rem); /* 76px */
+  font-weight: 700;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .pin-badge,
+html[data-theme="light"] .favorite-btn,
+html[data-theme="light"] .hero-pill,
+html[data-theme="light"] .condition-badge,
+html[data-theme="light"] .tip-box,
+html[data-theme="light"] .hero-expand-btn,
+html[data-theme="light"] .extra-stat,
+html[data-theme="light"] .weather-visual-orb {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .weather-visual-orb {
+  box-shadow: 0 14px 34px rgba(12, 22, 38, 0.22), 0 0 28px rgba(245, 199, 126, 0.2);
+}
+
+html[data-theme="light"] .tip-icon {
+  color: #f5c77e;
+}
+
+/* ==========================================================================
+   6. ClimaCast "Overview" Trio (Humidity, UV Index, Visibility)
+   ========================================================================== */
+html[data-theme="light"] .behance-overview-wrap {
+  margin-top: 1.5rem;
+}
+
+html[data-theme="light"] .behance-overview-title {
+  margin: 0 0 0.95rem;
+}
+
+html[data-theme="light"] .behance-overview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+html[data-theme="light"] .behance-ov-card {
+  padding: 1.25rem 1.35rem;
+  min-height: 196px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+html[data-theme="light"] .behance-ov-label {
+  margin: 0;
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .behance-ov-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding-block: 0.25rem;
+}
+
+html[data-theme="light"] .behance-ov-svg {
+  width: 60px;
+  height: 60px;
+  color: #ffffff;
+  filter: drop-shadow(0 4px 12px rgba(12, 22, 38, 0.22));
+}
+
+html[data-theme="light"] .behance-uv-meter {
+  position: relative;
+  width: 22px;
+  height: 82px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 3px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+html[data-theme="light"] .behance-uv-fill {
+  width: 100%;
+  min-height: 18%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffd447 0%, #f59e0b 65%, #ea580c 100%);
+  box-shadow: 0 0 12px rgba(245, 199, 126, 0.55);
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="light"] .behance-ov-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+html[data-theme="light"] .behance-ov-footer-center {
+  justify-content: center;
+}
+
+html[data-theme="light"] .behance-ov-value {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+html[data-theme="light"] .behance-ov-note {
+  margin: 0;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  color: #dce7f5;
+  text-align: right;
+  line-height: 1.35;
+}
+
+@media (min-width: 640px) {
+  html[data-theme="light"] .behance-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  html[data-theme="light"] .behance-overview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   7. Hourly Capsules, 7-Day, Analytics, Smart Insights, About & Footer Text
+   ========================================================================== */
+html[data-theme="light"] .hourly-card {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="light"] .hourly-card.is-now {
+  background: rgba(57, 120, 232, 0.42);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+html[data-theme="light"] .seven-day-card.is-today {
+  background: rgba(57, 120, 232, 0.32);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+html[data-theme="light"] .seven-day-card.is-selected {
+  border-color: #f5c77e;
+  box-shadow: 0 0 0 2px rgba(245, 199, 126, 0.45), 0 18px 38px rgba(10, 18, 34, 0.3);
+}
+
+html[data-theme="light"] .today-pill,
+html[data-theme="light"] .chart-tab.active {
+  background: #3978e8;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .chart-tab,
+html[data-theme="light"] .scroll-ctrl-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .chart-tab:hover,
+html[data-theme="light"] .scroll-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+html[data-theme="light"] .hourly-time,
+html[data-theme="light"] .hourly-cond,
+html[data-theme="light"] .seven-day-date,
+html[data-theme="light"] .seven-day-cond,
+html[data-theme="light"] .seven-day-min,
+html[data-theme="light"] .detail-stat-label,
+html[data-theme="light"] .seven-day-detail-caption,
+html[data-theme="light"] .seven-day-detail-cond,
+html[data-theme="light"] .about-card-desc,
+html[data-theme="light"] .forecast-empty,
+html[data-theme="light"] .state-desc,
+html[data-theme="light"] .footer-note,
+html[data-theme="light"] .chip-label {
+  color: #dce7f5;
+}
+
+html[data-theme="light"] .hourly-temp,
+html[data-theme="light"] .seven-day-day,
+html[data-theme="light"] .seven-day-max,
+html[data-theme="light"] .seven-day-detail-day,
+html[data-theme="light"] .seven-day-detail-temps,
+html[data-theme="light"] .detail-stat-value,
+html[data-theme="light"] .about-card-title,
+html[data-theme="light"] .state-title,
+html[data-theme="light"] .site-footer {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .detail-icon-orb,
+html[data-theme="light"] .seven-day-detail-temp-summary {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+html[data-theme="light"] .detail-stat-label svg {
+  color: #f5c77e !important;
+}
+
+/* Smart Weather Insights Trio in Behance Frosted Light Mode */
+html[data-theme="light"] .swi-section {
+  --swi-navy: #ffffff;
+  --swi-border: rgba(255, 255, 255, 0.22);
+  --swi-subtle-bg: rgba(255, 255, 255, 0.13);
+}
+
+html[data-theme="light"] .swi-card-aqi,
+html[data-theme="light"] .swi-card-sun,
+html[data-theme="light"] .swi-card-daily {
+  background: rgba(46, 65, 90, 0.44);
+}
+
+html[data-theme="light"] .swi-aqi-scale,
+html[data-theme="light"] .swi-aqi-sub,
+html[data-theme="light"] .swi-stage-label,
+html[data-theme="light"] .swi-sun-stat span,
+html[data-theme="light"] .swi-aqi-advice-box .smart-guidance,
+html[data-theme="light"] .swi-compare-text,
+html[data-theme="light"] .swi-tip-copy span {
+  color: #dce7f5;
+}
+
+html[data-theme="light"] .swi-phase-pill,
+html[data-theme="light"] .swi-delta-pill,
+html[data-theme="light"] .swi-sun-pill {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .swi-head-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .site-footer {
+  background: rgba(16, 30, 52, 0.46);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+html[data-theme="light"] .site-footer a {
+  color: #f5c77e;
+}
+
+/* Mobile backdrop performance tuning */
+@media (max-width: 767px) {
+  html[data-theme="light"] body {
+    background-attachment: scroll;
+  }
+
+  html[data-theme="light"] .site-header {
+    border-radius: 22px;
+  }
+
+  html[data-theme="light"] .card,
+  html[data-theme="light"] .behance-ov-card,
+  html[data-theme="light"] .hourly-card,
+  html[data-theme="light"] .seven-day-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] .card,
+  html[data-theme="light"] .behance-uv-fill {
+    transition: none !important;
+  }
+}

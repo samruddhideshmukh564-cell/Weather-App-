@@ -1,0 +1,589 @@
+/* ==========================================================================
+   WeatherWise – Realistic Hero Sky, Transparent Clouds, Sunlight & Parallax
+   Non-blocking atmospheric layers behind hero UI; light & dark mode aware.
+   ========================================================================== */
+
+:root {
+  --px: 0;
+  --py: 0;
+}
+
+.hero-with-sky {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 2.15rem;
+  background: linear-gradient(
+    180deg,
+    rgba(166, 206, 248, 0.42) 0%,
+    rgba(217, 234, 242, 0.28) 54%,
+    rgba(233, 229, 245, 0.08) 84%,
+    transparent 100%
+  );
+}
+
+html[data-theme="dark"] .hero-with-sky {
+  background: none;
+}
+
+.hero-foreground {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-with-sky .search-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 42px rgba(41, 59, 86, 0.1);
+}
+
+html[data-theme="dark"] .hero-with-sky .search-panel {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 14px 36px rgba(4, 9, 24, 0.52),
+    0 0 24px rgba(79, 140, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.hero-sky-atmosphere {
+  position: absolute;
+  inset: -12% 0 -6% 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  opacity: 0;
+  animation: heroSkyFadeIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 0%, #000000 76%, transparent 100%);
+}
+
+/* ==========================================================================
+   Subtle Mouse Parallax Depth Wrappers (Desktop Fine Pointer Only)
+   ========================================================================== */
+.sky-parallax {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .sky-parallax-sun {
+    transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -7px), 0);
+  }
+  .sky-parallax-cloud-1 {
+    transform: translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 8px), 0);
+  }
+  .sky-parallax-cloud-2 {
+    transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 6px), 0);
+  }
+  .sky-parallax-cloud-3 {
+    transform: translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 4px), 0);
+  }
+  .sky-parallax-cloud-4 {
+    transform: translate3d(calc(var(--px, 0) * 16px), calc(var(--py, 0) * 9px), 0);
+  }
+  .sky-parallax-cloud-5 {
+    transform: translate3d(calc(var(--px, 0) * 11px), calc(var(--py, 0) * 6px), 0);
+  }
+
+  .weather-visual {
+    transform: translate3d(calc(var(--px, 0) * 7px), calc(var(--py, 0) * 5px), 0);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* ==========================================================================
+   Natural Golden Sunlight (and Moonlight Glow in Dark Mode)
+   ========================================================================== */
+.sky-sunlight-layer {
+  position: absolute;
+  top: -42px;
+  right: max(4%, 1.5rem);
+  width: clamp(230px, 34vw, 430px);
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: heroSunFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+  transition: opacity 0.6s ease;
+}
+
+.sky-sun-core {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 240, 0.98) 0%,
+    rgba(255, 222, 173, 0.78) 28%,
+    rgba(246, 182, 107, 0.36) 54%,
+    transparent 76%
+  );
+  animation: skySunBreathe 8s ease-in-out infinite;
+}
+
+.sky-sun-rays {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 10deg,
+    transparent 0deg 24deg,
+    rgba(255, 220, 172, 0.38) 34deg,
+    transparent 46deg 80deg,
+    rgba(255, 255, 255, 0.34) 92deg,
+    transparent 106deg 150deg,
+    rgba(255, 215, 168, 0.34) 164deg,
+    transparent 178deg 230deg,
+    rgba(255, 240, 216, 0.32) 244deg,
+    transparent 260deg 310deg,
+    rgba(255, 218, 170, 0.32) 324deg,
+    transparent 342deg 360deg
+  );
+  filter: blur(15px);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 74%);
+  mask-image: radial-gradient(circle, #000 18%, transparent 74%);
+  animation: skyRaysSpin 68s linear infinite;
+}
+
+html[data-theme="dark"] .sky-sun-core {
+  background: radial-gradient(
+    circle,
+    rgba(220, 230, 247, 0.45) 0%,
+    rgba(85, 214, 255, 0.2) 30%,
+    rgba(146, 117, 255, 0.14) 54%,
+    transparent 74%
+  );
+}
+
+html[data-theme="dark"] .sky-sun-rays {
+  background: conic-gradient(
+    from 20deg,
+    transparent 0deg 32deg,
+    rgba(85, 214, 255, 0.16) 44deg,
+    transparent 58deg 140deg,
+    rgba(146, 117, 255, 0.16) 154deg,
+    transparent 170deg 250deg,
+    rgba(220, 230, 247, 0.12) 264deg,
+    transparent 282deg 360deg
+  );
+  opacity: 0.72;
+}
+
+body.weather-bg-rainy .sky-sunlight-layer,
+body.weather-bg-stormy .sky-sunlight-layer,
+body.weather-bg-mist .sky-sunlight-layer {
+  opacity: 0.28 !important;
+}
+
+body.weather-bg-cloudy .sky-sunlight-layer {
+  opacity: 0.55 !important;
+}
+
+/* ==========================================================================
+   Realistic Layered Transparent Cloud Movement (Left -> Right Continuous Drift)
+   Negative delays position clouds naturally across the sky immediately on load.
+   ========================================================================== */
+.sky-cloud-track {
+  position: absolute;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.sky-cloud-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+/* 1. Large cloud near upper-left background */
+.sky-cloud-slot-1 {
+  top: 4%;
+  width: clamp(260px, 35vw, 500px);
+  animation: skyCloudDrift 86s linear -18s infinite;
+}
+.sky-cloud-large {
+  opacity: 0.94;
+  filter: drop-shadow(0 16px 28px rgba(41, 59, 86, 0.14));
+  animation: skyCloudBobA 11s ease-in-out infinite;
+}
+
+/* 2. Medium cloud near upper-right background */
+.sky-cloud-slot-2 {
+  top: 8%;
+  width: clamp(220px, 28vw, 410px);
+  animation: skyCloudDrift 108s linear -68s infinite;
+}
+.sky-cloud-medium {
+  opacity: 0.88;
+  filter: blur(0.3px) drop-shadow(0 14px 24px rgba(41, 59, 86, 0.12));
+  animation: skyCloudBobB 14s ease-in-out infinite;
+}
+
+/* 3. Small wispy cloud drifting slowly behind hero heading */
+.sky-cloud-slot-3 {
+  top: 20%;
+  width: clamp(170px, 21vw, 300px);
+  animation: skyCloudDrift 68s linear -31s infinite;
+}
+.sky-cloud-small {
+  opacity: 0.74;
+  filter: blur(1px) drop-shadow(0 10px 18px rgba(41, 59, 86, 0.1));
+  animation: skyCloudBobA 9.5s ease-in-out -2s infinite;
+}
+
+/* 4 & 5. Subtle low cloud layers near bottom of hero section */
+.sky-cloud-slot-4 {
+  bottom: 1%;
+  width: clamp(290px, 39vw, 550px);
+  animation: skyCloudDrift 122s linear -44s infinite;
+}
+.sky-cloud-low {
+  opacity: 0.78;
+  filter: blur(1.2px) drop-shadow(0 12px 22px rgba(41, 59, 86, 0.1));
+  animation: skyCloudBobB 16s ease-in-out -3s infinite;
+}
+
+.sky-cloud-slot-5 {
+  bottom: 6%;
+  width: clamp(250px, 33vw, 470px);
+  animation: skyCloudDrift 96s linear -84s infinite;
+}
+.sky-cloud-low-b {
+  opacity: 0.66;
+  filter: blur(1.6px) drop-shadow(0 10px 18px rgba(41, 59, 86, 0.08));
+  animation: skyCloudBobA 13.5s ease-in-out -5s infinite;
+}
+
+/* Dark Mode: Soft Moonlit Cloud Shading */
+html[data-theme="dark"] .sky-cloud-img {
+  filter: brightness(0.48) contrast(1.08) blur(0.8px) drop-shadow(0 10px 26px rgba(79, 140, 255, 0.16));
+}
+html[data-theme="dark"] .sky-cloud-large { opacity: 0.52; }
+html[data-theme="dark"] .sky-cloud-medium { opacity: 0.44; }
+html[data-theme="dark"] .sky-cloud-small { opacity: 0.34; }
+html[data-theme="dark"] .sky-cloud-low { opacity: 0.4; }
+html[data-theme="dark"] .sky-cloud-low-b { opacity: 0.3; }
+
+/* Cloudy / Stormy conditions gently enrich cloud coverage */
+body.weather-bg-cloudy .sky-cloud-small,
+body.weather-bg-stormy .sky-cloud-small,
+body.weather-bg-rainy .sky-cloud-small {
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   Subtle Floating Atmospheric Light Specks
+   ========================================================================== */
+.sky-particles-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-dust {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96), rgba(246, 182, 107, 0.52) 68%, transparent 100%);
+  box-shadow: 0 0 10px rgba(246, 182, 107, 0.65);
+  animation: skyDustFloat 13s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .sky-dust {
+  background: radial-gradient(circle, #55d6ff, rgba(146, 117, 255, 0.28) 70%, transparent 100%);
+  box-shadow: 0 0 10px rgba(85, 214, 255, 0.55);
+}
+
+.sky-dust-1 { top: 22%; left: 16%; animation-delay: 0s; }
+.sky-dust-2 { top: 38%; left: 34%; animation-delay: 2.2s; width: 3px; height: 3px; }
+.sky-dust-3 { top: 18%; left: 58%; animation-delay: 4.1s; }
+.sky-dust-4 { top: 44%; left: 76%; animation-delay: 1.5s; width: 3px; height: 3px; }
+.sky-dust-5 { top: 62%; left: 24%; animation-delay: 3.4s; }
+.sky-dust-6 { top: 68%; left: 64%; animation-delay: 5.2s; width: 3px; height: 3px; }
+.sky-dust-7 { top: 52%; left: 88%; animation-delay: 2.8s; }
+.sky-dust-8 { top: 30%; left: 8%; animation-delay: 4.7s; width: 3px; height: 3px; }
+
+/* ==========================================================================
+   Weather-Reactive Scene Effects (Rain, Storm Lightning, Snow, Fog Mist)
+   Activated automatically via existing body.weather-bg-* class.
+   ========================================================================== */
+.hero-weather-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-rain-layer,
+.hero-snow-layer,
+.hero-fog-layer,
+.hero-storm-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+body.weather-bg-rainy .hero-rain-layer,
+body.weather-bg-stormy .hero-rain-layer {
+  opacity: 0.78;
+}
+
+.hero-drop {
+  position: absolute;
+  top: -15%;
+  width: 2px;
+  height: 38px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, transparent, rgba(37, 99, 235, 0.48));
+  animation: heroRainFall 1.05s linear infinite;
+}
+
+html[data-theme="dark"] .hero-drop {
+  background: linear-gradient(to bottom, transparent, rgba(85, 214, 255, 0.58));
+}
+
+.hr-1 { left: 7%; animation-delay: 0s; }
+.hr-2 { left: 15%; animation-delay: 0.35s; }
+.hr-3 { left: 23%; animation-delay: 0.72s; }
+.hr-4 { left: 32%; animation-delay: 0.18s; }
+.hr-5 { left: 41%; animation-delay: 0.55s; }
+.hr-6 { left: 49%; animation-delay: 0.88s; }
+.hr-7 { left: 58%; animation-delay: 0.28s; }
+.hr-8 { left: 66%; animation-delay: 0.65s; }
+.hr-9 { left: 74%; animation-delay: 0.12s; }
+.hr-10 { left: 82%; animation-delay: 0.48s; }
+.hr-11 { left: 89%; animation-delay: 0.79s; }
+.hr-12 { left: 95%; animation-delay: 0.38s; }
+
+body.weather-bg-snowy .hero-snow-layer {
+  opacity: 0.88;
+}
+
+.hero-flake {
+  position: absolute;
+  top: -8%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 8px rgba(217, 234, 242, 0.8);
+  animation: heroSnowFall 7s linear infinite;
+}
+
+.hf-1 { left: 10%; animation-delay: 0s; }
+.hf-2 { left: 22%; animation-delay: 1.4s; width: 5px; height: 5px; }
+.hf-3 { left: 35%; animation-delay: 3.1s; }
+.hf-4 { left: 48%; animation-delay: 0.8s; width: 4px; height: 4px; }
+.hf-5 { left: 61%; animation-delay: 2.3s; }
+.hf-6 { left: 73%; animation-delay: 4.2s; width: 5px; height: 5px; }
+.hf-7 { left: 84%; animation-delay: 1.9s; }
+.hf-8 { left: 93%; animation-delay: 3.7s; width: 4px; height: 4px; }
+
+body.weather-bg-mist .hero-fog-layer {
+  opacity: 0.68;
+  background:
+    radial-gradient(ellipse 65% 40% at 30% 65%, rgba(255, 255, 255, 0.52), transparent 72%),
+    radial-gradient(ellipse 60% 42% at 75% 58%, rgba(217, 234, 242, 0.45), transparent 72%);
+  animation: heroFogGlide 16s ease-in-out infinite alternate;
+}
+
+html[data-theme="dark"] body.weather-bg-mist .hero-fog-layer {
+  background:
+    radial-gradient(ellipse 65% 40% at 30% 65%, rgba(146, 117, 255, 0.16), transparent 72%),
+    radial-gradient(ellipse 60% 42% at 75% 58%, rgba(85, 214, 255, 0.14), transparent 72%);
+}
+
+body.weather-bg-stormy .hero-storm-flash {
+  background: radial-gradient(circle at 68% 22%, rgba(255, 255, 255, 0.5), rgba(146, 117, 255, 0.2) 45%, transparent 72%);
+  animation: heroStormFlash 7.5s ease-in-out infinite;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Enhanced Main Weather Card Icon Float + Condition Glow
+   ========================================================================== */
+.current-weather-icon {
+  animation: skyIconFloatTilt 5.2s ease-in-out infinite;
+}
+
+body.weather-bg-sunny .weather-visual-orb {
+  box-shadow: 0 18px 42px rgba(246, 182, 107, 0.28), 0 0 34px rgba(255, 215, 168, 0.42);
+}
+
+body.weather-bg-rainy .weather-visual-orb,
+body.weather-bg-stormy .weather-visual-orb {
+  box-shadow: 0 18px 42px rgba(37, 99, 235, 0.22), 0 0 28px rgba(118, 189, 235, 0.28);
+}
+
+/* ==========================================================================
+   Non-Blocking Staggered Page Entrance Animations
+   ========================================================================== */
+.hero-intro .hero-badge {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-intro .hero-title {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-intro .hero-subtitle {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.search-section .search-panel {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+.dashboard-section:not(.hidden) .current-hero-card {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes heroSkyFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes heroSunFadeIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes skySunBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.88; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+@keyframes skyRaysSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes skyCloudDrift {
+  0% {
+    transform: translate3d(-32vw, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(106vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes skyCloudBobA {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes skyCloudBobB {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes skyDustFloat {
+  0%, 100% { transform: translateY(0px) scale(0.9); opacity: 0.42; }
+  50% { transform: translateY(-18px) scale(1.15); opacity: 0.92; }
+}
+
+@keyframes heroRainFall {
+  0% { transform: translateY(-12%) translateX(0); opacity: 0; }
+  15% { opacity: 0.8; }
+  100% { transform: translateY(420px) translateX(-14px); opacity: 0.15; }
+}
+
+@keyframes heroSnowFall {
+  0% { transform: translateY(-10%) translateX(0); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translateY(390px) translateX(20px); opacity: 0.2; }
+}
+
+@keyframes heroFogGlide {
+  from { transform: translateX(-4%); }
+  to { transform: translateX(4%); }
+}
+
+@keyframes heroStormFlash {
+  0%, 88%, 94%, 100% { opacity: 0; }
+  90% { opacity: 0.65; }
+  92% { opacity: 0.18; }
+  95% { opacity: 0.48; }
+}
+
+@keyframes skyIconFloatTilt {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Mobile & Accessibility Optimizations
+   ========================================================================== */
+@media (max-width: 767px) {
+  .sky-parallax,
+  .weather-visual {
+    transform: none !important;
+  }
+
+  .sky-particles-layer {
+    display: none;
+  }
+
+  .sky-sunlight-layer {
+    top: -54px;
+    right: -12%;
+    width: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky-atmosphere,
+  .sky-sunlight-layer,
+  .sky-sun-core,
+  .sky-sun-rays,
+  .sky-cloud-track,
+  .sky-cloud-img,
+  .sky-dust,
+  .hero-drop,
+  .hero-flake,
+  .hero-fog-layer,
+  .hero-storm-flash,
+  .current-weather-icon,
+  .hero-intro .hero-badge,
+  .hero-intro .hero-title,
+  .hero-intro .hero-subtitle,
+  .search-section .search-panel,
+  .dashboard-section:not(.hidden) .current-hero-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sky-cloud-slot-1 { transform: translate3d(4vw, 0, 0) !important; }
+  .sky-cloud-slot-2 { transform: translate3d(62vw, 0, 0) !important; }
+  .sky-cloud-slot-3 { transform: translate3d(34vw, 0, 0) !important; }
+  .sky-cloud-slot-4 { transform: translate3d(12vw, 0, 0) !important; }
+  .sky-cloud-slot-5 { transform: translate3d(66vw, 0, 0) !important; }
+}

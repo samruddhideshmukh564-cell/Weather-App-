@@ -1376,3 +1376,61 @@ html[data-theme="dark"] .wm-toast {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Light Mode ClimaCast Behance Consistency (Leaves Dark Mode Untouched)
+   ========================================================================== */
+html[data-theme="light"] {
+  --wm-surface: rgba(46, 65, 90, 0.48);
+  --wm-surface-solid: rgba(40, 58, 82, 0.84);
+  --wm-surface-soft: rgba(255, 255, 255, 0.14);
+  --wm-text: #ffffff;
+  --wm-text-muted: #dce7f5;
+  --wm-border: rgba(255, 255, 255, 0.24);
+  --wm-blue: #3978e8;
+}
+
+html[data-theme="light"] .wm-body {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(16, 30, 52, 0.28) 0%,
+      rgba(22, 36, 58, 0.18) 50%,
+      rgba(14, 26, 46, 0.46) 100%
+    ),
+    url("../assets/images/climacast-sky-bg.jpg") center top / cover fixed no-repeat;
+}
+
+html[data-theme="light"] .wm-header {
+  background: rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+html[data-theme="light"] .wm-brand-accent {
+  color: #f5c77e;
+}
+
+html[data-theme="light"] .wm-page-badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+html[data-theme="light"] .wm-back-btn,
+html[data-theme="light"] .wm-icon-btn,
+html[data-theme="light"] .wm-btn-secondary {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .wm-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+html[data-theme="light"] .wm-layer-panel,
+html[data-theme="light"] .wm-search-form,
+html[data-theme="light"] .wm-weather-card {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
