@@ -3589,17 +3589,10 @@ body.intro-open {
   z-index: 200;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
   overflow: hidden;
-  background: linear-gradient(125deg, #DCEBFA 0%, #E9E3FA 45%, #FFDDBD 82%, #DCEBFA 100%);
-  background-size: 240% 240%;
-  animation: welcomeGradientDrift 14s ease infinite;
+  background: #0b1830;
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-html[data-theme="dark"] .intro-welcome {
-  background: linear-gradient(125deg, #17243B 0%, #292943 50%, #203457 85%, #17243B 100%);
-  background-size: 240% 240%;
 }
 
 .intro-welcome.is-exiting {
@@ -3615,109 +3608,115 @@ html[data-theme="dark"] .intro-welcome {
   overflow: hidden;
 }
 
-.welcome-bg-cloud {
+.welcome-sky-photo {
   position: absolute;
-  color: rgba(255, 255, 255, 0.55);
-  filter: blur(0.5px);
+  inset: 0;
+  background-image: url("../assets/images/climacast-sky-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: welcomeSkyFadeIn 0.85s ease both;
 }
 
-html[data-theme="dark"] .welcome-bg-cloud {
-  color: rgba(140, 203, 250, 0.09);
+.welcome-sky-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 24, 46, 0.44) 0%,
+    rgba(14, 30, 56, 0.28) 48%,
+    rgba(8, 18, 36, 0.58) 100%
+  );
+}
+
+.welcome-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 52% 48%, rgba(255, 215, 168, 0.18), transparent 58%);
+  animation: welcomeGlowBreathe 8s ease-in-out infinite;
+}
+
+.welcome-bg-cloud-img {
+  position: absolute;
+  height: auto;
+  opacity: 0.36;
+  filter: blur(1px);
+  pointer-events: none;
+  user-select: none;
 }
 
 .welcome-bg-cloud-1 {
-  top: 10%;
-  left: -12%;
-  width: clamp(140px, 22vw, 240px);
-  animation: cloudDriftSlow 34s linear infinite;
+  top: 7%;
+  left: 0;
+  width: clamp(220px, 30vw, 440px);
+  animation: cloudDriftSlow 74s linear -16s infinite;
 }
 
 .welcome-bg-cloud-2 {
-  top: 26%;
-  right: -14%;
-  width: clamp(120px, 18vw, 200px);
-  opacity: 0.75;
-  animation: cloudDriftReverse 42s linear infinite;
+  top: 22%;
+  right: 0;
+  width: clamp(190px, 24vw, 360px);
+  opacity: 0.3;
+  animation: cloudDriftReverse 88s linear -24s infinite;
 }
 
 .welcome-bg-cloud-3 {
-  bottom: 10%;
-  left: 10%;
-  width: clamp(160px, 25vw, 260px);
-  opacity: 0.6;
-  animation: cloudDriftSlow 48s linear infinite;
+  bottom: 6%;
+  left: 0;
+  width: clamp(200px, 26vw, 380px);
+  opacity: 0.28;
+  animation: cloudDriftSlow 96s linear -52s infinite;
 }
 
 .welcome-float-dot {
   position: absolute;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 221, 189, 0.65) 0%, rgba(118, 189, 235, 0.15) 70%, transparent 100%);
-  animation: orbFloat 8s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92), rgba(245, 199, 126, 0.4) 70%, transparent 100%);
+  box-shadow: 0 0 10px rgba(245, 199, 126, 0.55);
+  animation: orbFloat 9s ease-in-out infinite;
 }
 
-html[data-theme="dark"] .welcome-float-dot {
-  background: radial-gradient(circle, rgba(140, 203, 250, 0.28) 0%, rgba(41, 41, 67, 0.1) 70%, transparent 100%);
-}
+.welcome-float-dot-1 { top: 20%; right: 20%; animation-delay: 0s; }
+.welcome-float-dot-2 { bottom: 24%; left: 16%; animation-delay: 2s; width: 4px; height: 4px; }
+.welcome-float-dot-3 { top: 62%; right: 14%; animation-delay: 3.8s; }
+.welcome-float-dot-4 { top: 34%; left: 22%; animation-delay: 5.1s; width: 4px; height: 4px; }
 
-.welcome-float-dot-1 {
-  top: 18%;
-  right: 22%;
-  width: 68px;
-  height: 68px;
-}
-
-.welcome-float-dot-2 {
-  bottom: 22%;
-  left: 16%;
-  width: 92px;
-  height: 92px;
-  animation-delay: 1.8s;
-}
-
-.welcome-float-dot-3 {
-  top: 56%;
-  right: 14%;
-  width: 54px;
-  height: 54px;
-  animation-delay: 3.4s;
-}
-
+/* Central Glass Container */
 .welcome-stage {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: 540px;
-  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+  width: min(90vw, 680px);
+  padding: clamp(1.75rem, 4.2vw, 3rem) clamp(1.35rem, 4.5vw, 3rem);
   border-radius: 28px;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 24px 60px rgba(38, 54, 83, 0.12);
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 26px 64px rgba(6, 14, 30, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1rem;
+  gap: 0.95rem;
+  animation: welcomeStageIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
-html[data-theme="dark"] .welcome-stage {
-  background: rgba(23, 36, 59, 0.78);
-  border-color: rgba(140, 203, 250, 0.24);
-  box-shadow: 0 24px 60px rgba(5, 8, 18, 0.55);
-}
-
-/* 1. Logo: Fade + Slight Zoom */
+/* WeatherWise Logo */
 .welcome-logo-row {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  animation: welcomeLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: welcomeLogoIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 
 .welcome-logo-img {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 4px 12px rgba(8, 18, 36, 0.3));
 }
 
 .welcome-logo-text {
@@ -3725,77 +3724,162 @@ html[data-theme="dark"] .welcome-stage {
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--text-primary);
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(8, 18, 36, 0.28);
 }
 
-/* 2. 3D Sun & Cloud Illustration */
+.welcome-brand-accent {
+  background: linear-gradient(135deg, #60a5fa 0%, #f5c77e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Realistic Sun-and-Cloud Illustration */
 .welcome-illustration-box {
-  width: clamp(160px, 34vw, 205px);
-  animation: welcomeIllustrationIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  position: relative;
+  width: clamp(220px, 44vw, 310px);
+  height: clamp(132px, 24vw, 178px);
+  margin: 0.15rem auto;
+  display: grid;
+  place-items: center;
+  animation: welcomeIllustrationIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
 }
 
-.welcome-hero-svg {
-  width: 100%;
+.welcome-real-sun-rays {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 156px;
+  height: 156px;
+  transform: translateX(-34%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 174, 0.65) 0%,
+    rgba(245, 199, 126, 0.26) 44%,
+    transparent 74%
+  );
+  filter: blur(8px);
+  animation: sunPulse 4.6s ease-in-out infinite;
+}
+
+.welcome-real-sun {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  transform: translateX(-12%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 32%,
+    #fffaf0 0%,
+    #ffe2ab 42%,
+    #f5b04f 86%,
+    #ea9338 100%
+  );
+  box-shadow:
+    0 0 36px rgba(255, 212, 138, 0.8),
+    0 0 64px rgba(245, 199, 126, 0.45);
+  animation: welcomeSunGlow 5s ease-in-out infinite;
+}
+
+.welcome-real-cloud {
+  position: relative;
   height: auto;
-  animation: floatIcon 4.4s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
 }
 
-.hero-sun-glow {
-  transform-origin: 106px 54px;
-  animation: sunPulse 3.6s ease-in-out infinite;
+.welcome-real-cloud-back {
+  position: absolute;
+  top: 24%;
+  left: 8%;
+  width: 66%;
+  opacity: 0.84;
+  filter: drop-shadow(0 8px 18px rgba(10, 22, 42, 0.22));
+  animation: welcomeCloudFloatBack 6.5s ease-in-out infinite;
 }
 
-.hero-cloud-back {
-  animation: cloudSwayLeft 6s ease-in-out infinite;
+.welcome-real-cloud-front {
+  position: absolute;
+  bottom: 4%;
+  right: 8%;
+  width: 78%;
+  opacity: 0.96;
+  filter: drop-shadow(0 14px 26px rgba(8, 18, 36, 0.28));
+  animation: welcomeCloudFloatFront 5.4s ease-in-out infinite;
 }
 
-.hero-cloud-front {
-  animation: cloudSwayRight 5.2s ease-in-out infinite;
-}
-
-/* 3. Main Heading: Smooth Slide-Up */
+/* Main Heading */
 .welcome-heading {
-  margin: 0;
-  font-size: clamp(1.9rem, 5vw, 2.7rem);
-  font-weight: 800;
+  margin: 0.15rem 0 0;
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-  animation: welcomeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(8, 16, 32, 0.36);
+  animation: welcomeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
 }
 
-/* 4. Description: Gradual Fade-In */
+@media (min-width: 640px) {
+  .welcome-heading {
+    font-size: 38px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .welcome-heading {
+    font-size: 46px;
+  }
+}
+
+/* Description */
 .welcome-description {
-  margin: 0;
-  max-width: 40ch;
-  font-size: clamp(0.95rem, 2.2vw, 1.06rem);
-  line-height: 1.6;
-  color: var(--text-secondary);
+  margin: 0 auto;
+  max-width: 48ch;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 2px 10px rgba(8, 16, 32, 0.24);
   animation: welcomeFadeIn 0.65s ease 0.68s both;
 }
 
-/* 5. Visit Website Button: Scale-Up + Glowing Hover + Click Feedback */
+@media (min-width: 768px) {
+  .welcome-description {
+    font-size: 17px;
+  }
+}
+
+/* Visit Website Button */
 .welcome-cta-btn {
-  margin-top: 0.45rem;
+  margin-top: 0.55rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   min-height: 52px;
-  padding: 0.8rem 1.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  padding: 0.85rem 2.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.38);
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--accent-primary) 0%, #98CEF2 55%, var(--accent-peach) 100%);
-  color: var(--accent-on-primary);
+  background: linear-gradient(135deg, #2563eb 0%, #4f8cff 56%, #f5c77e 100%);
+  background-size: 140% 140%;
+  background-position: 0% 50%;
+  color: #ffffff;
   font-family: "Manrope", "Inter", sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  box-shadow: 0 10px 26px rgba(118, 189, 235, 0.36);
+  font-size: 0.98rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38);
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s ease,
-    filter 0.25s ease;
-  animation: welcomeButtonIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.88s backwards;
+    background-position 0.35s ease;
+  animation: welcomeButtonIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.86s backwards;
 }
 
 .welcome-cta-btn svg {
@@ -3806,51 +3890,85 @@ html[data-theme="dark"] .welcome-stage {
 
 @media (hover: hover) and (pointer: fine) {
   .welcome-cta-btn:hover {
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 14px 34px rgba(118, 189, 235, 0.55), 0 0 24px rgba(255, 221, 189, 0.58);
-    filter: brightness(1.03);
+    transform: translateY(-2px);
+    background-position: 100% 50%;
+    box-shadow:
+      0 16px 36px rgba(79, 140, 255, 0.48),
+      0 0 26px rgba(245, 199, 126, 0.48);
   }
 
   .welcome-cta-btn:hover svg {
-    transform: translateX(3px);
+    transform: translateX(4px);
   }
 }
 
 .welcome-cta-btn:active,
 .welcome-cta-btn.is-clicked {
-  transform: scale(0.95);
-  box-shadow: 0 6px 14px rgba(118, 189, 235, 0.3);
+  transform: scale(0.96);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
   transition-duration: 0.12s;
 }
 
 /* ==========================================================================
-   Animations
+   Welcome Animations
    ========================================================================== */
-@keyframes welcomeGradientDrift {
-  0%,
-  100% {
-    background-position: 0% 50%;
+@keyframes welcomeSkyFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes welcomeGlowBreathe {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes welcomeStageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes welcomeSunGlow {
+  0%, 100% {
+    transform: translateX(-12%) scale(1);
+    filter: brightness(1);
   }
   50% {
-    background-position: 100% 50%;
+    transform: translateX(-12%) scale(1.04);
+    filter: brightness(1.08);
   }
+}
+
+@keyframes welcomeCloudFloatBack {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-6px, -6px, 0); }
+}
+
+@keyframes welcomeCloudFloatFront {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(6px, 5px, 0); }
 }
 
 @keyframes cloudDriftSlow {
   0% {
-    transform: translateX(-15vw);
+    transform: translateX(-28vw);
   }
   100% {
-    transform: translateX(125vw);
+    transform: translateX(118vw);
   }
 }
 
 @keyframes cloudDriftReverse {
   0% {
-    transform: translateX(15vw);
+    transform: translateX(28vw);
   }
   100% {
-    transform: translateX(-125vw);
+    transform: translateX(-118vw);
   }
 }
 
@@ -3858,48 +3976,30 @@ html[data-theme="dark"] .welcome-stage {
   0%,
   100% {
     transform: translateY(0) scale(1);
+    opacity: 0.5;
   }
   50% {
-    transform: translateY(-14px) scale(1.06);
+    transform: translateY(-14px) scale(1.12);
+    opacity: 0.95;
   }
 }
 
 @keyframes sunPulse {
   0%,
   100% {
-    transform: scale(1);
-    opacity: 0.88;
+    transform: translateX(-34%) scale(1);
+    opacity: 0.84;
   }
   50% {
-    transform: scale(1.08);
+    transform: translateX(-34%) scale(1.08);
     opacity: 1;
-  }
-}
-
-@keyframes cloudSwayLeft {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(-6px);
-  }
-}
-
-@keyframes cloudSwayRight {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(6px);
   }
 }
 
 @keyframes welcomeLogoIn {
   from {
     opacity: 0;
-    transform: scale(0.86);
+    transform: scale(0.9);
   }
   to {
     opacity: 1;
@@ -3910,7 +4010,7 @@ html[data-theme="dark"] .welcome-stage {
 @keyframes welcomeIllustrationIn {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.94);
+    transform: translateY(14px) scale(0.95);
   }
   to {
     opacity: 1;
@@ -3921,7 +4021,7 @@ html[data-theme="dark"] .welcome-stage {
 @keyframes welcomeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -3941,7 +4041,7 @@ html[data-theme="dark"] .welcome-stage {
 @keyframes welcomeButtonIn {
   from {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.93);
   }
   to {
     opacity: 1;
