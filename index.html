@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=17" />
+  <link rel="stylesheet" href="css/style.css?v=18" />
   <link rel="stylesheet" href="css/hero-sky.css?v=3" />
-  <link rel="stylesheet" href="css/light-behance.css?v=4" />
+  <link rel="stylesheet" href="css/light-behance.css?v=5" />
 </head>
 <body class="weather-bg-default">
   <!-- Dark-Mode Midnight Glassmorphism Weather Atmosphere (hidden in Light Mode) -->
@@ -781,10 +781,18 @@
           </div>
 
           <div id="analyticsCard" class="card analytics-card hidden">
+            <div class="analytics-summary-bar" aria-live="polite">
+              <strong id="analyticsSummaryTitle" class="analytics-summary-title">Temperature Trend</strong>
+              <div class="analytics-summary-pills">
+                <span class="analytics-stat-pill">Now <strong id="analyticsStatNow">--</strong></span>
+                <span class="analytics-stat-pill">Avg <strong id="analyticsStatAvg">--</strong></span>
+                <span class="analytics-stat-pill">Peak <strong id="analyticsStatPeak">--</strong></span>
+              </div>
+            </div>
             <div class="analytics-canvas-wrap">
               <canvas id="weatherChart" aria-label="24-hour weather analytics chart"></canvas>
             </div>
-            <p id="analyticsUnavailableMsg" class="analytics-fallback hidden">Chart visualization unavailable offline. Numeric forecast cards above remain live.</p>
+            <p id="analyticsUnavailableMsg" class="analytics-fallback hidden">Chart visualization unavailable offline. Numeric summary and forecast cards remain live.</p>
           </div>
         </div>
       </section>
@@ -1127,7 +1135,7 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="js/script.js?v=18"></script>
+  <script src="js/script.js?v=19"></script>
   <script src="js/hero-sky.js?v=1"></script>
 </body>
 </html>

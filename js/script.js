@@ -158,6 +158,10 @@
     chartTabs: document.getElementById("chartTabs"),
     analyticsPlaceholder: document.getElementById("analyticsPlaceholder"),
     analyticsCard: document.getElementById("analyticsCard"),
+    analyticsSummaryTitle: document.getElementById("analyticsSummaryTitle"),
+    analyticsStatNow: document.getElementById("analyticsStatNow"),
+    analyticsStatAvg: document.getElementById("analyticsStatAvg"),
+    analyticsStatPeak: document.getElementById("analyticsStatPeak"),
     weatherChart: document.getElementById("weatherChart"),
     analyticsUnavailableMsg: document.getElementById("analyticsUnavailableMsg"),
 
@@ -452,15 +456,22 @@
       el.chartTabs.addEventListener("click", (event) => {
         const tab = event.target.closest("[data-chart]");
         if (!tab) return;
-        const metric = tab.getAttribute("data-chart");
-        if (!metric || metric === state.activeChartMetric) return;
-        state.activeChartMetric = metric;
-        el.chartTabs.querySelectorAll(".chart-tab").forEach((btn) => {
-          const active = btn === tab;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-selected", String(active));
-        });
-        renderWeatherChart();
+        activateChartMetric(tab.getAttribute("data-chart"));
+      });
+
+      el.chartTabs.addEventListener("keydown", (event) => {
+        const tabs = Array.from(el.chartTabs.querySelectorAll(".chart-tab"));
+        const idx = tabs.indexOf(event.target);
+        if (idx === -1) return;
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          const nextIdx = event.key === "ArrowRight"
+            ? (idx + 1) % tabs.length
+            : (idx - 1 + tabs.length) % tabs.length;
+          const nextTab = tabs[nextIdx];
+          nextTab.focus();
+          activateChartMetric(nextTab.getAttribute("data-chart"));
+        }
       });
     }
 
@@ -1654,6 +1665,17 @@
     el.analyticsCard.classList.toggle("hidden", !hasData);
   }
 
+  function activateChartMetric(metric) {
+    if (!metric || metric === state.activeChartMetric) return;
+    state.activeChartMetric = metric;
+    el.chartTabs?.querySelectorAll(".chart-tab").forEach((btn) => {
+      const active = btn.getAttribute("data-chart") === metric;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    renderWeatherChart();
+  }
+
   function renderWeatherChart() {
     const hours = state.hourlyForecast;
     if (!hours || !hours.length) {
@@ -1663,12 +1685,6 @@
 
     setAnalyticsView(true);
 
-    if (typeof window.Chart !== "function" || !el.weatherChart) {
-      if (el.analyticsUnavailableMsg) el.analyticsUnavailableMsg.classList.remove("hidden");
-      return;
-    }
-    if (el.analyticsUnavailableMsg) el.analyticsUnavailableMsg.classList.add("hidden");
-
     const slice = hours.slice(0, 16);
     const labels = slice.map((h) => h.timeLabel);
     const isDark = state.theme === "dark";
@@ -1676,6 +1692,7 @@
     const gridColor = isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(255, 255, 255, 0.16)";
 
     let label = "";
+    let summaryHeading = "";
     let unitSuffix = "";
     let strokeColor = isDark ? "#55D6FF" : "#F5C77E";
     let fillColor = isDark ? "rgba(85, 214, 255, 0.18)" : "rgba(245, 199, 126, 0.24)";
@@ -1683,12 +1700,14 @@
 
     if (state.activeChartMetric === "temperature") {
       label = `Temperature (°${state.unit})`;
+      summaryHeading = "Hourly Temperature Trend";
       unitSuffix = `°${state.unit}`;
       strokeColor = isDark ? "#55D6FF" : "#F5C77E";
       fillColor = isDark ? "rgba(85, 214, 255, 0.18)" : "rgba(245, 199, 126, 0.24)";
       values = slice.map((h) => Math.round(state.unit === "F" ? (h.temp * 9) / 5 + 32 : h.temp));
     } else if (state.activeChartMetric === "humidity") {
       label = "Humidity (%)";
+      summaryHeading = "Hourly Humidity Levels";
       unitSuffix = "%";
       strokeColor = isDark ? "#9275FF" : "#93C5FD";
       fillColor = isDark ? "rgba(146, 117, 255, 0.2)" : "rgba(147, 197, 253, 0.22)";
@@ -1696,17 +1715,35 @@
     } else if (state.activeChartMetric === "wind") {
       const windUnit = state.unit === "F" ? "mph" : "km/h";
       label = `Wind Speed (${windUnit})`;
+      summaryHeading = "Hourly Wind Speed";
       unitSuffix = ` ${windUnit}`;
       strokeColor = isDark ? "#4F8CFF" : "#FFFFFF";
       fillColor = isDark ? "rgba(79, 140, 255, 0.2)" : "rgba(255, 255, 255, 0.2)";
       values = slice.map((h) => Number((state.unit === "F" ? h.windKmh * 0.621371 : h.windKmh).toFixed(1)));
     } else {
       label = "Rain Probability (%)";
+      summaryHeading = "Hourly Rain Probability";
       unitSuffix = "%";
       strokeColor = isDark ? "#55D6FF" : "#7DD3FC";
       fillColor = isDark ? "rgba(79, 140, 255, 0.34)" : "rgba(125, 211, 252, 0.34)";
       values = slice.map((h) => Math.round(h.rainChance));
     }
+
+    // Update live metric summary pills for the active tab (works both with and without Chart.js)
+    const nowVal = values[0];
+    const avgVal = values.reduce((sum, v) => sum + v, 0) / values.length;
+    const peakVal = Math.max(...values);
+    const fmt = (val) => (state.activeChartMetric === "wind" ? val.toFixed(1) : Math.round(val));
+    if (el.analyticsSummaryTitle) el.analyticsSummaryTitle.textContent = summaryHeading;
+    if (el.analyticsStatNow) el.analyticsStatNow.textContent = `${fmt(nowVal)}${unitSuffix}`;
+    if (el.analyticsStatAvg) el.analyticsStatAvg.textContent = `${fmt(avgVal)}${unitSuffix}`;
+    if (el.analyticsStatPeak) el.analyticsStatPeak.textContent = `${fmt(peakVal)}${unitSuffix}`;
+
+    if (typeof window.Chart !== "function" || !el.weatherChart) {
+      if (el.analyticsUnavailableMsg) el.analyticsUnavailableMsg.classList.remove("hidden");
+      return;
+    }
+    if (el.analyticsUnavailableMsg) el.analyticsUnavailableMsg.classList.add("hidden");
 
     if (state.weatherChartInstance) {
       state.weatherChartInstance.destroy();

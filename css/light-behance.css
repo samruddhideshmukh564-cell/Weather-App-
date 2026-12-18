@@ -354,20 +354,49 @@ html[data-theme="light"] .seven-day-card.is-selected {
   box-shadow: 0 0 0 2px rgba(245, 199, 126, 0.45), 0 18px 38px rgba(10, 18, 34, 0.3);
 }
 
-html[data-theme="light"] .today-pill,
-html[data-theme="light"] .chart-tab.active {
+html[data-theme="light"] .today-pill {
   background: #3978e8;
   color: #ffffff;
 }
 
-html[data-theme="light"] .chart-tab,
+html[data-theme="light"] .chart-tabs {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="light"] .chart-tab {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .chart-tab:not(.active):hover {
+    background: rgba(57, 120, 232, 0.34);
+    border-color: rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    box-shadow:
+      0 8px 20px rgba(10, 20, 38, 0.24),
+      0 0 18px rgba(57, 120, 232, 0.42);
+    transform: scale(1.02);
+  }
+}
+
+html[data-theme="light"] .chart-tab.active {
+  background: linear-gradient(135deg, #3978e8 0%, #2563eb 100%);
+  border-color: rgba(255, 255, 255, 0.62);
+  color: #ffffff;
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.46),
+    0 0 16px rgba(147, 197, 253, 0.35);
+}
+
 html[data-theme="light"] .scroll-ctrl-btn {
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
 }
 
-html[data-theme="light"] .chart-tab:hover,
 html[data-theme="light"] .scroll-ctrl-btn:hover {
   background: rgba(255, 255, 255, 0.24);
 }

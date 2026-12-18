@@ -2295,39 +2295,127 @@ html[data-theme="dark"] .detail-stat {
 }
 
 .chart-tabs {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  padding: 0.25rem;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(10, 20, 38, 0.16);
 }
 
 .chart-tab {
-  min-height: 38px;
-  padding: 0.4rem 0.85rem;
-  border: none;
-  border-radius: 0.6rem;
-  background: transparent;
+  min-height: 40px;
+  padding: 0.46rem 0.98rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
   color: var(--text-secondary);
-  font-size: 0.84rem;
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 0.86rem;
   font-weight: 700;
-  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease,
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.chart-tab:hover {
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .chart-tab:not(.active):hover {
+    background: rgba(57, 120, 232, 0.26);
+    border-color: rgba(147, 197, 253, 0.72);
+    color: #ffffff;
+    box-shadow:
+      0 6px 16px rgba(12, 22, 38, 0.2),
+      0 0 18px rgba(57, 120, 232, 0.38);
+    transform: scale(1.02);
+  }
+}
+
+.chart-tab:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.chart-tab:active {
+  transform: scale(0.98);
 }
 
 .chart-tab.active {
-  background: var(--accent-primary);
-  color: var(--accent-on-primary);
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(135deg, #3978e8 0%, #2563eb 100%);
+  border-color: rgba(255, 255, 255, 0.56);
+  color: #ffffff;
+  box-shadow:
+    0 8px 22px rgba(37, 99, 235, 0.45),
+    0 0 16px rgba(85, 214, 255, 0.28);
 }
 
 .analytics-card {
   padding: 1.25rem;
+}
+
+.analytics-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.analytics-summary-title {
+  font-family: "Manrope", "Inter", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.analytics-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.analytics-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.analytics-stat-pill strong {
+  font-family: "Manrope", "Inter", sans-serif;
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+@media (max-width: 580px) {
+  .chart-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .chart-tab {
+    width: 100%;
+    text-align: center;
+  }
 }
 
 .analytics-canvas-wrap {
@@ -4640,11 +4728,35 @@ html[data-theme="dark"] .btn-primary:hover {
   box-shadow: 0 14px 32px rgba(85, 214, 255, 0.38);
 }
 
+html[data-theme="dark"] .chart-tabs {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .chart-tab:not(.active):hover {
+    background: rgba(79, 140, 255, 0.3);
+    border-color: rgba(85, 214, 255, 0.65);
+    color: #ffffff;
+    box-shadow:
+      0 6px 16px rgba(4, 9, 24, 0.45),
+      0 0 18px rgba(85, 214, 255, 0.32);
+  }
+}
+
 html[data-theme="dark"] .unit-btn.active,
-html[data-theme="dark"] .chart-tab.active,
 html[data-theme="dark"] .today-pill {
   background: linear-gradient(135deg, #4f8cff 0%, #9275ff 100%);
   color: #ffffff;
+}
+
+html[data-theme="dark"] .chart-tab.active {
+  background: linear-gradient(135deg, #4f8cff 0%, #3978e8 100%);
+  border-color: rgba(255, 255, 255, 0.52);
+  color: #ffffff;
+  box-shadow:
+    0 8px 22px rgba(79, 140, 255, 0.48),
+    0 0 18px rgba(85, 214, 255, 0.3);
 }
 
 html[data-theme="dark"] .hourly-card.is-now,
