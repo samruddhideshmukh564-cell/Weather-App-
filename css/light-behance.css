@@ -105,30 +105,74 @@ html[data-theme="light"] .brand-accent {
   color: #f5c77e;
 }
 
-html[data-theme="light"] .nav-link:hover,
-html[data-theme="light"] .nav-link.active {
-  background: rgba(255, 255, 255, 0.22);
+html[data-theme="light"] .nav-link {
   color: #ffffff;
 }
 
-html[data-theme="light"] .unit-toggle {
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .nav-link:not(.active):hover {
+    background: rgba(57, 120, 232, 0.32);
+    border-color: rgba(255, 255, 255, 0.62);
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(57, 120, 232, 0.4);
+    transform: scale(1.02);
+  }
+}
+
+html[data-theme="light"] .nav-link.active {
+  background: linear-gradient(135deg, #3978e8 0%, #2563eb 100%);
+  border-color: rgba(255, 255, 255, 0.58);
+  color: #ffffff;
+  box-shadow:
+    0 8px 20px rgba(37, 99, 235, 0.44),
+    0 0 16px rgba(147, 197, 253, 0.32);
+}
+
+html[data-theme="light"] .unit-switch {
   background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="light"] .unit-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .unit-btn:not(.active):hover {
+    background: rgba(57, 120, 232, 0.34);
+    border-color: rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(57, 120, 232, 0.42);
+    transform: scale(1.02);
+  }
 }
 
 html[data-theme="light"] .unit-btn.active {
-  background: #ffffff;
-  color: #243550;
+  background: linear-gradient(135deg, #3978e8 0%, #2563eb 100%);
+  border-color: rgba(255, 255, 255, 0.62);
+  color: #ffffff;
+  box-shadow:
+    0 8px 20px rgba(37, 99, 235, 0.46),
+    0 0 16px rgba(147, 197, 253, 0.35);
 }
 
 html[data-theme="light"] .icon-btn {
   background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
-html[data-theme="light"] .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.24);
-  border-color: rgba(255, 255, 255, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .icon-btn:hover {
+    background: rgba(57, 120, 232, 0.34);
+    border-color: rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    box-shadow:
+      0 8px 20px rgba(10, 20, 38, 0.24),
+      0 0 18px rgba(57, 120, 232, 0.42);
+    transform: scale(1.02);
+  }
 }
 
 /* ==========================================================================
@@ -218,26 +262,41 @@ html[data-theme="light"] .btn {
 }
 
 html[data-theme="light"] .btn-primary {
-  background: #3978e8;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, #3978e8 0%, #2563eb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(57, 120, 232, 0.34);
+  box-shadow:
+    0 10px 24px rgba(57, 120, 232, 0.42),
+    0 0 16px rgba(147, 197, 253, 0.28);
 }
 
-html[data-theme="light"] .btn-primary:hover {
-  background: #2c67d1;
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .btn-primary:hover {
+    background: linear-gradient(135deg, #4b89f5 0%, #2f6ef0 100%);
+    border-color: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 12px 28px rgba(37, 99, 235, 0.52),
+      0 0 22px rgba(147, 197, 253, 0.42);
+    transform: scale(1.02);
+  }
 }
 
 html[data-theme="light"] .btn-secondary {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: #ffffff;
 }
 
-html[data-theme="light"] .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.26);
-  border-color: rgba(255, 255, 255, 0.55);
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .btn-secondary:hover {
+    background: rgba(57, 120, 232, 0.34);
+    border-color: rgba(255, 255, 255, 0.65);
+    color: #ffffff;
+    box-shadow:
+      0 8px 20px rgba(10, 20, 38, 0.24),
+      0 0 18px rgba(57, 120, 232, 0.42);
+    transform: scale(1.02);
+  }
 }
 
 html[data-theme="light"] .search-suggestions {
