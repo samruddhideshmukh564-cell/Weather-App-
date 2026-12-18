@@ -121,13 +121,6 @@
     extraGust: document.getElementById("extraGust"),
     extraCoords: document.getElementById("extraCoords"),
 
-    overviewHumidity: document.getElementById("overviewHumidity"),
-    overviewHumidityDesc: document.getElementById("overviewHumidityDesc"),
-    overviewUvText: document.getElementById("overviewUvText"),
-    overviewUvFill: document.getElementById("overviewUvFill"),
-    overviewVisibility: document.getElementById("overviewVisibility"),
-    overviewVisibilityDesc: document.getElementById("overviewVisibilityDesc"),
-
     favoritesSection: document.getElementById("favoritesSection"),
     favoritesEmpty: document.getElementById("favoritesEmpty"),
     favoritesGrid: document.getElementById("favoritesGrid"),
@@ -1169,62 +1162,7 @@
       el.extraCoords.textContent = `${loc.lat.toFixed(2)}, ${loc.lon.toFixed(2)}`;
     }
 
-    // Behance ClimaCast Overview Trio (live API Humidity, UV Index, Visibility)
-    if (el.overviewHumidity) {
-      const hum = data.main && typeof data.main.humidity === "number" ? data.main.humidity : null;
-      el.overviewHumidity.textContent = hum !== null ? `${hum}%` : "N/A";
-      if (el.overviewHumidityDesc) {
-        el.overviewHumidityDesc.textContent = hum === null
-          ? "Moisture data unavailable"
-          : hum < 35
-            ? "Dry atmospheric air"
-            : hum > 70
-              ? "High moisture in the air"
-              : "Amount of moisture in the air";
-      }
-    }
-
-    if (el.overviewVisibility) {
-      const visKm = typeof data.visibility === "number" ? data.visibility / 1000 : null;
-      el.overviewVisibility.textContent = visKm !== null ? `${visKm.toFixed(1)} km` : "N/A";
-      if (el.overviewVisibilityDesc) {
-        el.overviewVisibilityDesc.textContent = visKm === null
-          ? "Visibility unavailable"
-          : visKm >= 8
-            ? "Clear horizon visibility"
-            : visKm >= 3
-              ? "Haze is affecting visibility"
-              : "Dense mist or low visibility";
-      }
-    }
-
-    renderOverviewUv();
     updateFavoriteButtonUI();
-  }
-
-  function renderOverviewUv() {
-    if (!el.overviewUvText) return;
-    const uv = state.uvIndexNow;
-    if (typeof uv !== "number" || Number.isNaN(uv)) {
-      el.overviewUvText.textContent = "--";
-      if (el.overviewUvFill) el.overviewUvFill.style.height = "18%";
-      return;
-    }
-    const uvRounded = Math.round(uv);
-    const uvLabel = uv < 3
-      ? "Low"
-      : uv < 6
-        ? "Moderate"
-        : uv < 8
-          ? "High"
-          : uv < 11
-            ? "Very High"
-            : "Extreme";
-    el.overviewUvText.textContent = `${uvRounded} (${uvLabel})`;
-    if (el.overviewUvFill) {
-      const pct = Math.max(16, Math.min(100, (uv / 11) * 100));
-      el.overviewUvFill.style.height = `${pct.toFixed(0)}%`;
-    }
   }
 
   /* ========================================================================
