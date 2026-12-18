@@ -1,0 +1,9 @@
+# Local secrets & environment configuration
+js/maps-config.local.js
+.env
+.env.local
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
