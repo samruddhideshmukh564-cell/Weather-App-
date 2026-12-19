@@ -1,5 +1,4 @@
 # Local secrets & environment configuration
-js/maps-config.local.js
 .env
 .env.local
 
