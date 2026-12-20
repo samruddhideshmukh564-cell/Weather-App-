@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="css/weather-map.css?v=3" />
+  <link rel="stylesheet" href="css/weather-map.css?v=4" />
 </head>
 <body class="wm-body">
   <a class="wm-skip-link" href="#wmMain">Skip to weather map</a>
@@ -166,8 +166,24 @@
           <div id="wmLayerList" class="wm-layer-list" role="radiogroup" aria-label="Select weather map layer">
             <button type="button" class="wm-layer-btn active" role="radio" aria-checked="true" data-layer="temp_new">
               <span class="wm-layer-icon wm-icon-temp" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                <svg viewBox="0 0 32 32" fill="none">
+                  <defs>
+                    <linearGradient id="wmGradTempTube" x1="16" y1="3" x2="16" y2="27" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#7DB9F5" stop-opacity="0.45" />
+                      <stop offset="65%" stop-color="#FFE0C7" stop-opacity="0.7" />
+                      <stop offset="100%" stop-color="#FF8A3D" stop-opacity="0.3" />
+                    </linearGradient>
+                    <linearGradient id="wmGradTempMercury" x1="16" y1="10" x2="16" y2="26" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#7DB9F5" />
+                      <stop offset="48%" stop-color="#FFB169" />
+                      <stop offset="100%" stop-color="#FF8A3D" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12.5 7.5a3.5 3.5 0 1 1 7 0v10.1a5.75 5.75 0 1 1-7 0V7.5z" fill="url(#wmGradTempTube)" stroke="#7DB9F5" stroke-width="1.6" stroke-linejoin="round" />
+                  <rect x="14.6" y="10.2" width="2.8" height="9.4" rx="1.4" fill="url(#wmGradTempMercury)" />
+                  <circle cx="16" cy="22.1" r="3.6" fill="#FF8A3D" />
+                  <circle cx="14.9" cy="20.9" r="1.15" fill="#FFD9B8" opacity="0.9" />
+                  <path d="M22.2 9.2h2.4M22.2 12.6h1.7M22.2 16h2.4" stroke="#7DB9F5" stroke-width="1.6" stroke-linecap="round" />
                 </svg>
               </span>
               <span class="wm-layer-copy">
@@ -179,8 +195,21 @@
 
             <button type="button" class="wm-layer-btn" role="radio" aria-checked="false" data-layer="clouds_new">
               <span class="wm-layer-icon wm-icon-clouds" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                <svg viewBox="0 0 32 32" fill="none">
+                  <defs>
+                    <linearGradient id="wmGradCloudBack" x1="11" y1="6" x2="21" y2="19" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#B9DCFF" />
+                      <stop offset="100%" stop-color="#60A5FA" />
+                    </linearGradient>
+                    <linearGradient id="wmGradCloudFront" x1="8" y1="12" x2="22" y2="25" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#EEF6FF" />
+                      <stop offset="48%" stop-color="#9ACAFA" />
+                      <stop offset="100%" stop-color="#7DB9F5" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M12.2 14.5a4.6 4.6 0 0 1 8.8-1.4A3.7 3.7 0 0 1 25.5 16.7a3.6 3.6 0 0 1-3.6 3.6H12.5a3.1 3.1 0 0 1-.3-5.8z" fill="url(#wmGradCloudBack)" opacity="0.72" />
+                  <path d="M9.6 24.5h12.2a4.4 4.4 0 0 0 .8-8.73A5.8 5.8 0 0 0 11.4 14.3a4.6 4.6 0 0 0-1.8 10.2z" fill="url(#wmGradCloudFront)" stroke="#7DB9F5" stroke-width="1.35" stroke-linejoin="round" />
+                  <path d="M11 16.2a3.8 3.8 0 0 1 4.2-2.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
                 </svg>
               </span>
               <span class="wm-layer-copy">
@@ -192,11 +221,22 @@
 
             <button type="button" class="wm-layer-btn" role="radio" aria-checked="false" data-layer="precipitation_new">
               <span class="wm-layer-icon wm-icon-rain" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="16" y1="13" x2="16" y2="21"></line>
-                  <line x1="8" y1="13" x2="8" y2="21"></line>
-                  <line x1="12" y1="15" x2="12" y2="23"></line>
-                  <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+                <svg viewBox="0 0 32 32" fill="none">
+                  <defs>
+                    <linearGradient id="wmGradRainCloud" x1="8" y1="6" x2="22" y2="19" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#D7EBFF" />
+                      <stop offset="55%" stop-color="#7DB9F5" />
+                      <stop offset="100%" stop-color="#398BFF" />
+                    </linearGradient>
+                    <linearGradient id="wmGradRainDrop" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#7CC2FF" />
+                      <stop offset="100%" stop-color="#398BFF" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M9.6 18.8h12.1a4.2 4.2 0 0 0 .7-8.34A5.5 5.5 0 0 0 11.7 9.1a4.4 4.4 0 0 0-2.1 9.7z" fill="url(#wmGradRainCloud)" stroke="#398BFF" stroke-width="1.35" stroke-linejoin="round" />
+                  <path d="M11.2 21.6c0 0-1.9 2.4-1.9 3.6a1.9 1.9 0 0 0 3.8 0c0-1.2-1.9-3.6-1.9-3.6z" fill="url(#wmGradRainDrop)" />
+                  <path d="M16.2 20.6c0 0-1.9 2.5-1.9 3.8a1.9 1.9 0 0 0 3.8 0c0-1.3-1.9-3.8-1.9-3.8z" fill="url(#wmGradRainDrop)" />
+                  <path d="M21.2 21.6c0 0-1.9 2.4-1.9 3.6a1.9 1.9 0 0 0 3.8 0c0-1.2-1.9-3.6-1.9-3.6z" fill="url(#wmGradRainDrop)" />
                 </svg>
               </span>
               <span class="wm-layer-copy">
@@ -208,8 +248,20 @@
 
             <button type="button" class="wm-layer-btn" role="radio" aria-checked="false" data-layer="wind_new">
               <span class="wm-layer-icon wm-icon-wind" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                <svg viewBox="0 0 32 32" fill="none">
+                  <defs>
+                    <linearGradient id="wmGradWindMain" x1="4" y1="9" x2="28" y2="22" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#5EEAD4" />
+                      <stop offset="100%" stop-color="#35C9BD" />
+                    </linearGradient>
+                    <linearGradient id="wmGradWindAccent" x1="6" y1="15" x2="27" y2="26" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#38BDF8" />
+                      <stop offset="100%" stop-color="#35C9BD" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M5 12h12.6a3.1 3.1 0 1 0-2.9-4.1" stroke="url(#wmGradWindMain)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4.5 16.8h19.2a3.3 3.3 0 1 1-3.1 4.4" stroke="url(#wmGradWindAccent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7.5 21.6h8.2a2.4 2.4 0 1 1-2.2 3.2" stroke="#35C9BD" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
                 </svg>
               </span>
               <span class="wm-layer-copy">
@@ -221,9 +273,22 @@
 
             <button type="button" class="wm-layer-btn" role="radio" aria-checked="false" data-layer="pressure_new">
               <span class="wm-layer-icon wm-icon-pressure" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <path d="M12 6v6l4 2"></path>
+                <svg viewBox="0 0 32 32" fill="none">
+                  <defs>
+                    <linearGradient id="wmGradPressureFace" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#DDD6FE" stop-opacity="0.65" />
+                      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.28" />
+                    </linearGradient>
+                    <linearGradient id="wmGradPressureRing" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#C4B5FD" />
+                      <stop offset="100%" stop-color="#8B5CF6" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="16" cy="16" r="10.2" fill="url(#wmGradPressureFace)" stroke="url(#wmGradPressureRing)" stroke-width="2" />
+                  <path d="M9.6 18.8a6.8 6.8 0 1 1 12.8 0" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+                  <path d="M16 9.2v1.6M10.8 11.4l1.1 1.1M21.2 11.4l-1.1 1.1" stroke="#8B5CF6" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M16 17.2l4.4-4.8" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="16" cy="17.2" r="2.1" fill="#A78BFA" stroke="#FFFFFF" stroke-width="1" />
                 </svg>
               </span>
               <span class="wm-layer-copy">
@@ -293,19 +358,65 @@
 
           <div class="wm-card-metrics">
             <div class="wm-card-metric">
-              <span>Humidity</span>
+              <span class="wm-metric-label">
+                <span class="wm-metric-icon wm-icon-humidity" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <defs>
+                      <linearGradient id="wmGradHumidity" x1="12" y1="3" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#8EE8FF" />
+                        <stop offset="100%" stop-color="#42C5E8" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M12 2.8S6 9.6 6 14.2a6 6 0 0 0 12 0C18 9.6 12 2.8 12 2.8z" fill="url(#wmGradHumidity)" />
+                    <path d="M9.6 14.5a2.6 2.6 0 0 0 2.4 2.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+                  </svg>
+                </span>
+                Humidity
+              </span>
               <strong id="wmCardHumidity">--</strong>
             </div>
             <div class="wm-card-metric">
-              <span>Wind Speed</span>
+              <span class="wm-metric-label">
+                <span class="wm-metric-icon wm-icon-wind" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 9.5h10.2a2.3 2.3 0 1 0-2.1-3.1" stroke="#35C9BD" stroke-width="2" stroke-linecap="round" />
+                    <path d="M3.5 13.5h14.4a2.4 2.4 0 1 1-2.2 3.2" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                Wind Speed
+              </span>
               <strong id="wmCardWind">--</strong>
             </div>
             <div class="wm-card-metric">
-              <span>Pressure</span>
+              <span class="wm-metric-label">
+                <span class="wm-metric-icon wm-icon-pressure" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.2" fill="#A78BFA" fill-opacity="0.22" stroke="#A78BFA" stroke-width="1.8" />
+                    <path d="M12 12.6l3.4-3.6" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="12" cy="12.6" r="1.4" fill="#A78BFA" />
+                  </svg>
+                </span>
+                Pressure
+              </span>
               <strong id="wmCardPressure">--</strong>
             </div>
             <div class="wm-card-metric">
-              <span>Visibility</span>
+              <span class="wm-metric-label">
+                <span class="wm-metric-icon wm-icon-visibility" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <defs>
+                      <linearGradient id="wmGradVisibility" x1="3" y1="7" x2="21" y2="17" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#93D5FA" />
+                        <stop offset="100%" stop-color="#62B6E8" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6z" fill="#62B6E8" fill-opacity="0.2" stroke="url(#wmGradVisibility)" stroke-width="1.8" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="3" fill="#62B6E8" />
+                    <circle cx="11" cy="11" r="0.9" fill="#FFFFFF" opacity="0.9" />
+                  </svg>
+                </span>
+                Visibility
+              </span>
               <strong id="wmCardVisibility">--</strong>
             </div>
           </div>
