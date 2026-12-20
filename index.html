@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=19" />
+  <link rel="stylesheet" href="css/style.css?v=20" />
   <link rel="stylesheet" href="css/hero-sky.css?v=3" />
-  <link rel="stylesheet" href="css/light-behance.css?v=6" />
+  <link rel="stylesheet" href="css/light-behance.css?v=7" />
 </head>
 <body class="weather-bg-default">
   <!-- Dark-Mode Midnight Glassmorphism Weather Atmosphere (hidden in Light Mode) -->
@@ -467,20 +467,37 @@
                   <p id="cityLocalTime" class="local-time">--</p>
                 </div>
 
-                <button
-                  type="button"
-                  id="favoriteBtn"
-                  class="favorite-btn"
-                  aria-label="Add city to favorites"
-                  aria-pressed="false"
-                  title="Save to favorites"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                  </svg>
-                  <span class="favorite-btn-text">Save</span>
-                </button>
+                <div class="hero-top-actions">
+                  <button
+                    type="button"
+                    id="pinHomeBtn"
+                    class="favorite-btn pin-home-btn"
+                    aria-label="Set current city as My Location on this device"
+                    aria-pressed="false"
+                    title="Use this city for My Location when PC/ISP geolocation is inaccurate"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                    </svg>
+                    <span class="pin-home-btn-text">Set My Location</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="favoriteBtn"
+                    class="favorite-btn"
+                    aria-label="Add city to favorites"
+                    aria-pressed="false"
+                    title="Save to favorites"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span class="favorite-btn-text">Save</span>
+                  </button>
+                </div>
               </div>
+              <p id="geoNetworkHint" class="geo-network-hint hidden" role="status"></p>
 
               <div class="current-main">
                 <div class="temp-showcase">
@@ -1135,7 +1152,7 @@
   </button>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="js/script.js?v=19"></script>
+  <script src="js/script.js?v=21"></script>
   <script src="js/hero-sky.js?v=1"></script>
 </body>
 </html>

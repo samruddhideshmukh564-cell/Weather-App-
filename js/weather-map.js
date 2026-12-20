@@ -16,6 +16,7 @@
     recent: "weatherwise_recent",
     apiKey: "weatherwise_api_key",
     activeSessionKey: "weatherwise_active_key",
+    pinnedGeo: "weatherwise_pinned_geo",
   };
 
   const DEFAULT_VIEW = {
@@ -160,7 +161,8 @@
     const recent = loadRecentCities();
     if (recent.length > 0 && resolveApiKey() && navigator.onLine !== false) {
       const latest = recent[0];
-      const label = [latest.name, latest.country].filter(Boolean).join(", ");
+      const hasStaleMicroLabel = /housing society|co-?operative|\bchs\b/i.test(latest.name || "");
+      const label = hasStaleMicroLabel ? "" : [latest.name, latest.country].filter(Boolean).join(", ");
       inspectCoordinates(latest.lat, latest.lon, label, 6, false);
     }
   }
@@ -507,8 +509,10 @@
         query
       )}&limit=5&appid=${encodeURIComponent(apiKey)}`;
       const res = await fetch(url);
-      if (!res.ok) return;
-      const list = await res.json();
+      let list = res.ok ? await res.json() : [];
+      if (!Array.isArray(list) || list.length === 0) {
+        list = await searchMapPlaceCandidates(query, 5);
+      }
       if (!Array.isArray(list) || list.length === 0) {
         hideSuggestions();
         return;
@@ -516,6 +520,46 @@
       renderSuggestions(list);
     } catch {
       hideSuggestions();
+    }
+  }
+
+  async function searchMapPlaceCandidates(query, limit = 5) {
+    try {
+      const arcUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=pjson&outFields=PlaceName,District,City,Subregion,Region,Country&maxLocations=${limit}&SingleLine=${encodeURIComponent(
+        query
+      )}`;
+      const res = await fetch(arcUrl);
+      if (!res.ok) return [];
+      const data = await res.json();
+      const candidates = Array.isArray(data?.candidates) ? data.candidates : [];
+      const iso3To2 = { IND: "IN", USA: "US", GBR: "GB", CAN: "CA", AUS: "AU", DEU: "DE", FRA: "FR", JPN: "JP", ARE: "AE", SGP: "SG" };
+      const seen = new Set();
+      return candidates
+        .filter((c) => Number(c.score) >= 70 && c.location && Number.isFinite(Number(c.location.y)) && Number.isFinite(Number(c.location.x)))
+        .map((c) => {
+          const a = c.attributes || {};
+          const rawName = (a.PlaceName || a.District || a.City || c.address || query).trim();
+          const stateName = [a.Subregion, a.Region]
+            .filter((v, i, arr) => v && arr.indexOf(v) === i && v.toLowerCase() !== rawName.toLowerCase())
+            .join(", ");
+          const rawCountry = String(a.Country || "").trim().toUpperCase();
+          const country = iso3To2[rawCountry] || (rawCountry.length === 2 ? rawCountry : rawCountry);
+          return {
+            name: rawName,
+            state: stateName,
+            country,
+            lat: Number(c.location.y),
+            lon: Number(c.location.x)
+          };
+        })
+        .filter((item) => {
+          const key = `${item.name.toLowerCase()}|${item.state.toLowerCase()}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+    } catch {
+      return [];
     }
   }
 
@@ -632,7 +676,10 @@
       if (!res.ok) {
         throw new Error("Unable to search that city right now.");
       }
-      const results = await res.json();
+      let results = await res.json();
+      if (!Array.isArray(results) || results.length === 0) {
+        results = await searchMapPlaceCandidates(query, 1);
+      }
       if (!Array.isArray(results) || results.length === 0) {
         throw new Error(`No matching location found for "${query}".`);
       }
@@ -725,8 +772,10 @@
         const arcJson = await arcRes.json().catch(() => null);
         const addr = arcJson && arcJson.address ? arcJson.address : null;
         if (addr) {
+          const isMicroLabel = (val) => /housing society|co-?operative|\bchs\b|apartment|complex|enclave/i.test(val || "");
           const primary = (addr.District || addr.Neighborhood || addr.City || addr.Subregion || "").trim();
-          const parentCity = (addr.City && addr.City.toLowerCase() !== primary.toLowerCase() ? addr.City : addr.Subregion || "").trim();
+          const cityCandidate = (addr.City && !isMicroLabel(addr.City) ? addr.City : addr.Subregion || "").trim();
+          const parentCity = cityCandidate.toLowerCase() !== primary.toLowerCase() ? cityCandidate : (addr.Subregion || "").trim();
           const place = primary && parentCity && primary.toLowerCase() !== parentCity.toLowerCase()
             ? `${primary}, ${parentCity}`
             : primary || parentCity;
@@ -861,12 +910,29 @@
   // Exact Device Geolocation, Reset View & Fullscreen Controls
   // =========================================================================
   async function locateUserOnMap() {
+    try {
+      const rawPinned = localStorage.getItem(STORAGE_KEYS.pinnedGeo);
+      const pinned = rawPinned ? JSON.parse(rawPinned) : null;
+      if (pinned && typeof pinned.lat === "number" && typeof pinned.lon === "number" && pinned.name) {
+        const label = [pinned.name, pinned.country].filter(Boolean).join(", ");
+        await inspectCoordinates(pinned.lat, pinned.lon, label, 13, true);
+        showToast(`Centered on pinned My Location: ${label}.`, "success");
+        return;
+      }
+    } catch {
+      // Ignore storage error and continue with live device geolocation
+    }
+
     setLoading(true);
     try {
       const coords = await getExactBrowserCoordinates();
       await inspectCoordinates(coords.lat, coords.lon, "", 13, true);
-      const accMsg = typeof coords.accuracy === "number" ? ` (±${Math.round(coords.accuracy)}m)` : "";
-      showToast(`Centered map on your exact location${accMsg}.`, "success");
+      if (typeof coords.accuracy === "number" && coords.accuracy > 1000) {
+        showToast(`Network location (±${(coords.accuracy / 1000).toFixed(1)} km) — may reflect ISP hub. Search your town above if needed.`);
+      } else {
+        const accMsg = typeof coords.accuracy === "number" ? ` (±${Math.round(coords.accuracy)}m)` : "";
+        showToast(`Centered map on your exact location${accMsg}.`, "success");
+      }
     } catch (err) {
       showToast(err.message || "Exact location unavailable. Enable browser & OS Location Services.", "error");
     } finally {
@@ -931,7 +997,7 @@
     let pos;
     try {
       pos = await getPositionPromise({ enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
-      if (pos.coords && pos.coords.accuracy > 3000) {
+      if (pos.coords && pos.coords.accuracy > 500) {
         try {
           pos = await refineMapPositionViaWatch(3500);
         } catch {

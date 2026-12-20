@@ -29,7 +29,8 @@
     FAVORITES: "weatherwise_favorites",
     RECENT: "weatherwise_recent",
     API_KEY: "weatherwise_api_key",
-    WELCOME_SESSION: "weatherwise_welcomed"
+    WELCOME_SESSION: "weatherwise_welcomed",
+    PINNED_GEO: "weatherwise_pinned_geo"
   };
 
   const MAX_RECENT_CITIES = 6;
@@ -106,6 +107,9 @@
     weatherDashboard: document.getElementById("weatherDashboard"),
     cityName: document.getElementById("cityName"),
     cityLocalTime: document.getElementById("cityLocalTime"),
+    geoNetworkHint: document.getElementById("geoNetworkHint"),
+    pinHomeBtn: document.getElementById("pinHomeBtn"),
+    pinHomeBtnText: document.querySelector(".pin-home-btn-text"),
     favoriteBtn: document.getElementById("favoriteBtn"),
     favoriteBtnText: document.querySelector(".favorite-btn-text"),
     currentTemp: document.getElementById("currentTemp"),
@@ -237,9 +241,23 @@
 
     if (state.recent.length > 0) {
       const latest = state.recent[0];
-      fetchWeatherByCoords(latest.lat, latest.lon, {
-        name: latest.name,
-        country: latest.country
+      const hasStaleMicroLabel = /housing society|co-?operative|\bchs\b/i.test(latest.name || "");
+      fetchWeatherByCoords(
+        latest.lat,
+        latest.lon,
+        hasStaleMicroLabel
+          ? null
+          : {
+              name: latest.name,
+              country: latest.country
+            }
+      );
+    } else if (loadPinnedGeo()) {
+      const pinned = loadPinnedGeo();
+      fetchWeatherByCoords(pinned.lat, pinned.lon, {
+        name: pinned.name,
+        country: pinned.country,
+        state: pinned.state || ""
       });
     } else if (navigator.permissions && typeof navigator.permissions.query === "function") {
       showViewState("welcome");
@@ -420,6 +438,9 @@
     el.unitC.addEventListener("click", () => setUnit("C"));
     el.unitF.addEventListener("click", () => setUnit("F"));
     el.favoriteBtn.addEventListener("click", toggleCurrentFavorite);
+    if (el.pinHomeBtn) {
+      el.pinHomeBtn.addEventListener("click", togglePinnedGeoLocation);
+    }
 
     if (el.toggleHeroDetailsBtn && el.heroExtraDetails) {
       el.toggleHeroDetailsBtn.addEventListener("click", () => {
@@ -614,7 +635,10 @@
     state.suggestTimerId = setTimeout(async () => {
       try {
         const url = `${API_ENDPOINTS.GEO_DIRECT}?q=${encodeURIComponent(query)}&limit=5&appid=${encodeURIComponent(apiKey)}`;
-        const results = await fetchJson(url);
+        let results = await fetchJson(url);
+        if (!Array.isArray(results) || results.length === 0) {
+          results = await searchPlaceCandidates(query, 5);
+        }
         if (token !== state.suggestToken) return;
         renderSuggestions(Array.isArray(results) ? results : []);
       } catch {
@@ -623,6 +647,44 @@
         }
       }
     }, 280);
+  }
+
+  async function searchPlaceCandidates(query, limit = 5) {
+    try {
+      const arcUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=pjson&outFields=Addr_type,PlaceName,District,City,Subregion,Region,Country&maxLocations=${limit}&SingleLine=${encodeURIComponent(
+        query
+      )}`;
+      const data = await fetchJson(arcUrl);
+      const candidates = Array.isArray(data?.candidates) ? data.candidates : [];
+      const iso3To2 = { IND: "IN", USA: "US", GBR: "GB", CAN: "CA", AUS: "AU", DEU: "DE", FRA: "FR", JPN: "JP", ARE: "AE", SGP: "SG" };
+      const seen = new Set();
+      return candidates
+        .filter((c) => Number(c.score) >= 70 && c.location && Number.isFinite(Number(c.location.y)) && Number.isFinite(Number(c.location.x)))
+        .map((c) => {
+          const a = c.attributes || {};
+          const rawName = (a.PlaceName || a.District || a.City || c.address || query).trim();
+          const stateName = [a.Subregion, a.Region]
+            .filter((v, i, arr) => v && arr.indexOf(v) === i && v.toLowerCase() !== rawName.toLowerCase())
+            .join(", ");
+          const rawCountry = String(a.Country || "").trim().toUpperCase();
+          const country = iso3To2[rawCountry] || (rawCountry.length === 2 ? rawCountry : rawCountry);
+          return {
+            name: rawName,
+            state: stateName,
+            country,
+            lat: Number(c.location.y),
+            lon: Number(c.location.x)
+          };
+        })
+        .filter((item) => {
+          const key = `${item.name.toLowerCase()}|${item.state.toLowerCase()}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+    } catch {
+      return [];
+    }
   }
 
   function renderSuggestions(results) {
@@ -783,7 +845,11 @@
 
     try {
       const geoUrl = `${API_ENDPOINTS.GEO_DIRECT}?q=${encodeURIComponent(cityQuery)}&limit=1&appid=${encodeURIComponent(apiKey)}`;
-      const geoResults = await fetchJson(geoUrl);
+      let geoResults = await fetchJson(geoUrl);
+
+      if (!Array.isArray(geoResults) || geoResults.length === 0) {
+        geoResults = await searchPlaceCandidates(cityQuery, 1);
+      }
 
       if (!Array.isArray(geoResults) || geoResults.length === 0) {
         showError(
@@ -827,8 +893,10 @@
 
     const addr = arcRes && arcRes.address ? arcRes.address : null;
     if (addr) {
+      const isMicroLabel = (val) => /housing society|co-?operative|\bchs\b|apartment|complex|enclave/i.test(val || "");
       const primary = (addr.District || addr.Neighborhood || addr.City || addr.Subregion || "").trim();
-      const parentCity = (addr.City && addr.City.toLowerCase() !== primary.toLowerCase() ? addr.City : addr.Subregion || "").trim();
+      const cityCandidate = (addr.City && !isMicroLabel(addr.City) ? addr.City : addr.Subregion || "").trim();
+      const parentCity = cityCandidate.toLowerCase() !== primary.toLowerCase() ? cityCandidate : (addr.Subregion || "").trim();
       const formattedName = primary && parentCity && primary.toLowerCase() !== parentCity.toLowerCase()
         ? `${primary}, ${parentCity}`
         : primary || parentCity;
@@ -932,6 +1000,7 @@
     });
 
     el.apiKeyNotice.classList.add("hidden");
+    el.geoNetworkHint?.classList.add("hidden");
     addToRecentCities(state.resolvedLocation);
     renderWeatherDashboard();
     renderFavoritePreviewCards();
@@ -1151,8 +1220,8 @@
         timeout: 15000,
         maximumAge: 0
       });
-      // Only run brief watch refinement if the initial reading is very coarse (>3000m)
-      if (highAcc.coords && highAcc.coords.accuracy > 3000) {
+      // Refine via watchPosition if the initial fix is coarse (>500m)
+      if (highAcc.coords && highAcc.coords.accuracy > 500) {
         try {
           return await refinePositionViaWatch(3500);
         } catch {
@@ -1177,8 +1246,75 @@
     }
   }
 
+  function loadPinnedGeo() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.PINNED_GEO);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed.lat === "number" && typeof parsed.lon === "number" && parsed.name) {
+        return parsed;
+      }
+    } catch {
+      // Ignore storage error
+    }
+    return null;
+  }
+
+  function updatePinHomeButtonUI() {
+    if (!el.pinHomeBtn || !el.pinHomeBtnText || !state.resolvedLocation) return;
+    const pinned = loadPinnedGeo();
+    const isPinned = Boolean(pinned && isSameLocation(pinned, state.resolvedLocation));
+    el.pinHomeBtn.classList.toggle("is-pinned", isPinned);
+    el.pinHomeBtn.setAttribute("aria-pressed", String(isPinned));
+    el.pinHomeBtnText.textContent = isPinned ? "Pinned Location" : "Set My Location";
+    el.pinHomeBtn.title = isPinned
+      ? "Pinned for My Location on this device — click to return to live browser GPS"
+      : "Set this city as My Location on this device";
+  }
+
+  function togglePinnedGeoLocation() {
+    if (!state.resolvedLocation) return;
+    const pinned = loadPinnedGeo();
+    if (pinned && isSameLocation(pinned, state.resolvedLocation)) {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.PINNED_GEO);
+      } catch {
+        // Ignore storage error
+      }
+      updatePinHomeButtonUI();
+      showToast("Device pin cleared — My Location will use live browser GPS.");
+      return;
+    }
+
+    const record = {
+      name: state.resolvedLocation.name,
+      country: state.resolvedLocation.country || "",
+      state: state.resolvedLocation.state || "",
+      lat: state.resolvedLocation.lat,
+      lon: state.resolvedLocation.lon
+    };
+    try {
+      localStorage.setItem(STORAGE_KEYS.PINNED_GEO, JSON.stringify(record));
+    } catch {
+      // Ignore storage error
+    }
+    updatePinHomeButtonUI();
+    el.geoNetworkHint?.classList.add("hidden");
+    showToast(`Pinned ${record.name} as My Location on this device.`);
+  }
+
   async function handleGeolocation() {
     state.lastRequest = { type: "geo" };
+
+    const pinned = loadPinnedGeo();
+    if (pinned) {
+      await fetchWeatherByCoords(pinned.lat, pinned.lon, {
+        name: pinned.name,
+        country: pinned.country || "",
+        state: pinned.state || ""
+      });
+      showToast(`Using pinned My Location: ${pinned.name}. Click "Pinned Location" to switch back to GPS.`);
+      return;
+    }
 
     if (!navigator.geolocation) {
       showError(
@@ -1195,7 +1331,18 @@
       const { latitude, longitude, accuracy } = position.coords;
       await fetchWeatherByCoords(latitude, longitude);
       if (typeof accuracy === "number" && Number.isFinite(accuracy)) {
-        showToast(`Exact location loaded (±${Math.round(accuracy)}m).`);
+        if (accuracy > 300) {
+          if (el.geoNetworkHint) {
+            el.geoNetworkHint.textContent = `Your browser/ISP reported an approximate network location (±${Math.round(
+              accuracy
+            )}m). If you are in another town or village (e.g., Pimpalgaon Renukai), search it above and click "Set My Location".`;
+            el.geoNetworkHint.classList.remove("hidden");
+          }
+          showToast(`Network location (±${Math.round(accuracy)}m). Search your real town & click "Set My Location" if inaccurate.`);
+        } else {
+          el.geoNetworkHint?.classList.add("hidden");
+          showToast(`Exact location loaded (±${Math.round(accuracy)}m).`);
+        }
       }
     } catch (geoError) {
       if (geoError && geoError.code === 1) {
@@ -1275,6 +1422,7 @@
     }
 
     updateFavoriteButtonUI();
+    updatePinHomeButtonUI();
   }
 
   /* ========================================================================
