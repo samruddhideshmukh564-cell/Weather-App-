@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="WeatherWise favicon">
+  <defs>
+    <radialGradient id="wwFavSun" cx="0.35" cy="0.35" r="0.72">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="58%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </radialGradient>
+    <linearGradient id="wwFavCloud" x1="12" y1="22" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#EFF6FF" />
+      <stop offset="100%" stop-color="#BFDBFE" />
+    </linearGradient>
+    <linearGradient id="wwFavStroke" x1="10" y1="22" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+
+  <!-- Partial sun peeking behind top-right of cloud -->
+  <circle cx="42" cy="22" r="11.5" fill="url(#wwFavSun)" />
+  <g stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round">
+    <line x1="42" y1="5" x2="42" y2="7.5" />
+    <line x1="54" y1="10" x2="52" y2="12" />
+    <line x1="59" y1="22" x2="56.5" y2="22" />
+    <line x1="30" y1="10" x2="32" y2="12" />
+  </g>
+
+  <!-- Bold, recognizable cloud silhouette for small favicon sizes -->
+  <path
+    d="M17.5 52H46.5A10.5 10.5 0 0 0 48.2 31.3A14.5 14.5 0 0 0 20.6 27.6A11.5 11.5 0 0 0 17.5 52Z"
+    fill="url(#wwFavCloud)"
+    stroke="url(#wwFavStroke)"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+</svg>

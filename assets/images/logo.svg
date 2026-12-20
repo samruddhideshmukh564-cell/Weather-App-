@@ -1,21 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="WeatherWise logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="WeatherWise logo symbol">
   <defs>
-    <linearGradient id="ww-sun" x1="12" y1="8" x2="36" y2="34" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFDDBD"/>
-      <stop offset="55%" stop-color="#FBBF24"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
+    <radialGradient id="wwLogoSun" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="55%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </radialGradient>
+    <linearGradient id="wwLogoW" x1="12" y1="18" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="55%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#38BDF8" />
     </linearGradient>
-    <linearGradient id="ww-cloud" x1="16" y1="24" x2="54" y2="54" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#DCEBFA"/>
+    <linearGradient id="wwLogoCloud" x1="16" y1="30" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#F0F7FF" />
+      <stop offset="100%" stop-color="#D4E8FF" />
     </linearGradient>
   </defs>
-  <circle cx="24" cy="22" r="12" fill="url(#ww-sun)"/>
-  <g stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round">
-    <line x1="24" y1="4" x2="24" y2="7"/>
-    <line x1="11.3" y1="9.3" x2="13.4" y2="11.4"/>
-    <line x1="6" y1="22" x2="9" y2="22"/>
-    <line x1="36.7" y1="9.3" x2="34.6" y2="11.4"/>
+
+  <!-- Partial sunshine behind upper-right cloud & W peak -->
+  <circle cx="44.5" cy="18.5" r="9.5" fill="url(#wwLogoSun)" />
+  <g stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round">
+    <line x1="44.5" y1="4.5" x2="44.5" y2="6.8" />
+    <line x1="54.4" y1="8.6" x2="52.8" y2="10.2" />
+    <line x1="58.5" y1="18.5" x2="56.2" y2="18.5" />
+    <line x1="34.6" y1="8.6" x2="36.2" y2="10.2" />
+    <line x1="54.4" y1="28.4" x2="52.8" y2="26.8" />
   </g>
-  <path d="M22 50h24a10 10 0 0 0 1.4-19.9A13 13 0 0 0 22.3 26a11 11 0 0 0-.3 24Z" fill="url(#ww-cloud)" stroke="#76BDEB" stroke-width="1.5"/>
+
+  <!-- Stylized smooth geometric W monogram -->
+  <path
+    d="M14 21.5L22.2 44.5L32 27.2L41.8 44.5L50 21.5"
+    stroke="#FFFFFF"
+    stroke-width="10.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.9"
+  />
+  <path
+    d="M14 21.5L22.2 44.5L32 27.2L41.8 44.5L50 21.5"
+    stroke="url(#wwLogoW)"
+    stroke-width="7.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Soft white foreground cloud -->
+  <path
+    d="M18.5 55.5H46.2A8.8 8.8 0 0 0 47.4 38.1A11.4 11.4 0 0 0 25.6 35.1A8.9 8.9 0 0 0 18.5 55.5Z"
+    fill="url(#wwLogoCloud)"
+    stroke="#93C5FD"
+    stroke-width="1.4"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M21 41.2A7.2 7.2 0 0 1 30.8 36.8"
+    stroke="#FFFFFF"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
 </svg>

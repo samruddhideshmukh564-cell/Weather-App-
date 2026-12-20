@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="WeatherWise circular app icon">
+  <defs>
+    <linearGradient id="wwAppBg" x1="18" y1="14" x2="110" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="52%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <radialGradient id="wwAppSun" cx="0.35" cy="0.35" r="0.72">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="55%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </radialGradient>
+    <linearGradient id="wwAppW" x1="36" y1="42" x2="90" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="wwAppCloud" x1="34" y1="62" x2="94" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DBEAFE" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="64" cy="64" r="58" fill="url(#wwAppBg)" />
+  <circle cx="64" cy="64" r="56.5" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <circle cx="84.5" cy="40" r="13.5" fill="url(#wwAppSun)" />
+  <g stroke="#FDE047" stroke-width="3" stroke-linecap="round">
+    <line x1="84.5" y1="20" x2="84.5" y2="23.2" />
+    <line x1="98.6" y1="25.9" x2="96.4" y2="28.1" />
+    <line x1="104.5" y1="40" x2="101.3" y2="40" />
+    <line x1="70.4" y1="25.9" x2="72.6" y2="28.1" />
+  </g>
+
+  <path
+    d="M36 44.5L49 80L64 53L79 80L92 44.5"
+    stroke="url(#wwAppW)"
+    stroke-width="10.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M41.5 96.5H86.5A13 13 0 0 0 88.2 70.8A16.8 16.8 0 0 0 55.6 66.4A13.2 13.2 0 0 0 41.5 96.5Z"
+    fill="url(#wwAppCloud)"
+    stroke="#93C5FD"
+    stroke-width="1.6"
+    stroke-linejoin="round"
+  />
+</svg>
