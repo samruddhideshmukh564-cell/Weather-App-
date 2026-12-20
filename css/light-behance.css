@@ -376,18 +376,6 @@ html[data-theme="light"] .condition-badge,
 html[data-theme="light"] .tip-box,
 html[data-theme="light"] .hero-expand-btn,
 html[data-theme="light"] .extra-stat,
-html[data-theme="light"] .pin-home-btn.is-pinned {
-  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-  border-color: rgba(255, 255, 255, 0.6);
-  color: #ffffff;
-}
-
-html[data-theme="light"] .geo-network-hint {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #f1f5f9;
-}
-
 html[data-theme="light"] .weather-visual-orb {
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.24);
@@ -395,9 +383,10 @@ html[data-theme="light"] .weather-visual-orb {
 }
 
 html[data-theme="light"] .pin-home-btn.is-pinned {
-  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.62);
   color: #ffffff;
+  box-shadow: 0 6px 18px rgba(12, 22, 38, 0.22);
 }
 
 html[data-theme="light"] .geo-network-hint {
